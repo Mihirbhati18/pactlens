@@ -42,5 +42,5 @@ the model reading the contracts are not measured yet.
 
 - Only six commercial terms are compared. Changes to liability, data protection, termination or renewal are
   not detected.
-- The agreed terms are typed in. They are not yet taken from a negotiation.
+- The command reads agreed terms from a file. A finished negotiation can be passed to `final_check` in code.
 - A contract that is only an image cannot be read.

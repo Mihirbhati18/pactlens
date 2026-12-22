@@ -1,7 +1,7 @@
 # Architecture
 
-Status: the benchmark, extraction, policy engine and final check are built. Scoring of the extraction is not finished.
-Everything marked *planned* does not exist yet.
+Status: the benchmark, extraction, policy engine, final check and negotiation engine are built. Scoring of the extraction is not finished.
+There is no web app or database yet.
 
 ```mermaid
 flowchart TD
@@ -9,10 +9,10 @@ flowchart TD
     B --> C[Hidden instruction screen, then term extraction]
     C --> D[Evidence check: quote is on the page]
     D --> E[Policy rules and whole-term cost]
-    E --> F[Counteroffer engine, planned]
-    F <--> G[Simulated vendor, planned]
-    F --> H[Human approval, planned]
-    H --> I[Saved commitments, planned]
+    E --> F[Counteroffer engine]
+    F <--> G[Simulated vendor]
+    F --> H[Human approval]
+    H --> I[Agreed terms]
     J[Final contract PDF] --> K[Final check]
     I --> K
     K --> L[Commitment, budget and cost report]
@@ -32,12 +32,15 @@ arithmetic, applies the policy and chooses offers. A person approves.
 | `src/pactlens/llm.py` | Cached, capped model client |
 | `src/pactlens/policy.py` | Policy rules and yearly cost, see [policy.md](policy.md) |
 | `src/pactlens/final_check.py` | Compare the final contract with the agreed deal, see [final-check.md](final-check.md) |
+| `src/pactlens/negotiation.py` | Counteroffers and approvals, see [negotiation.md](negotiation.md) |
 | `src/pactlens/check.py` | Command that checks a contract PDF |
 | `src/pactlens/cuad/` | Scoring on real contracts, see [cuad.md](cuad.md) |
 | `src/pactlens/benchmark/facts.py` | Answer-key arithmetic, kept apart from the product |
 | `src/pactlens/benchmark/cases.py` | The 60 case definitions |
 | `src/pactlens/benchmark/wording.py` | Contract language for the 5 templates |
 | `src/pactlens/benchmark/build.py` | Generates PDFs and `cases.json` |
+| `src/pactlens/benchmark/vendors.py` | Simulated vendors and scenarios |
+| `src/pactlens/benchmark/negotiate.py` | Compares negotiation strategies |
 | `src/pactlens/benchmark/demo.py` | Generates the demo contract |
 | `src/pactlens/benchmark/baseline.py` | Reference methods to beat |
 | `src/pactlens/benchmark/score.py` | Scoring |
