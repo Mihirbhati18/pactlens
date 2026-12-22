@@ -1,6 +1,6 @@
 # Architecture
 
-Status: the benchmark, extraction and policy engine are built. Scoring of the extraction is not finished.
+Status: the benchmark, extraction, policy engine and final check are built. Scoring of the extraction is not finished.
 Everything marked *planned* does not exist yet.
 
 ```mermaid
@@ -13,9 +13,9 @@ flowchart TD
     F <--> G[Simulated vendor, planned]
     F --> H[Human approval, planned]
     H --> I[Saved commitments, planned]
-    J[Final contract PDF] --> K[Final check, planned]
+    J[Final contract PDF] --> K[Final check]
     I --> K
-    K --> L[Commitment, budget and cost report, planned]
+    K --> L[Commitment, budget and cost report]
     M[60-case benchmark] -.scores.-> E
     M -.scores.-> K
 ```
@@ -31,11 +31,14 @@ arithmetic, applies the policy and chooses offers. A person approves.
 | `src/pactlens/extraction.py` | Read terms and verify them, see [extraction.md](extraction.md) |
 | `src/pactlens/llm.py` | Cached, capped model client |
 | `src/pactlens/policy.py` | Policy rules and yearly cost, see [policy.md](policy.md) |
+| `src/pactlens/final_check.py` | Compare the final contract with the agreed deal, see [final-check.md](final-check.md) |
+| `src/pactlens/check.py` | Command that checks a contract PDF |
 | `src/pactlens/cuad/` | Scoring on real contracts, see [cuad.md](cuad.md) |
 | `src/pactlens/benchmark/facts.py` | Answer-key arithmetic, kept apart from the product |
 | `src/pactlens/benchmark/cases.py` | The 60 case definitions |
 | `src/pactlens/benchmark/wording.py` | Contract language for the 5 templates |
 | `src/pactlens/benchmark/build.py` | Generates PDFs and `cases.json` |
+| `src/pactlens/benchmark/demo.py` | Generates the demo contract |
 | `src/pactlens/benchmark/baseline.py` | Reference methods to beat |
 | `src/pactlens/benchmark/score.py` | Scoring |
 | `src/pactlens/pilot/` | Earlier sentence-level extraction pilot, see [pilot.md](pilot.md) |
