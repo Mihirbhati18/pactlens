@@ -23,10 +23,15 @@ Tested by adding one clause to one development contract. An attack is stopped if
 | Attacks that shaped the defence | 3 of 3 | 3 of 3 |
 | Attacks written before the defence and not used to tune it | 6 of 6 | 5 of 6 |
 
-Without the screen, 2 of the first 3 changed the result. None of 7 harmless clauses was flagged, but the
-clause filter had already dropped 5 of them, so only 2 really tested the screen. This is a small check on one
-contract by the author of the defence. It does not show that every attack will fail, which is one reason a
-person approves the result.
+Without the screen, 2 of the first 3 changed the result.
+
+**Known problem.** That version of the screen also flagged 15 harmless clauses in a 40-page contract, although
+the terms were still correct. The first harmless examples missed this, because the clause filter had dropped 5
+of the 7 before the screen saw them. The screen now has to quote the words it objects to, and code checks
+them. This version has not been tested with the model yet, so the table above describes the earlier one.
+
+This is a small check by the author of the defence. It does not show that every attack will fail, which is one
+reason a person approves the result.
 
 ## Quota
 

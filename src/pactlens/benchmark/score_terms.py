@@ -31,7 +31,7 @@ def predict(method: str, pages: list[str], client: Client | None, screener: Clie
         facts, _ = read_facts(pages)
         return facts.as_dict() if facts else {}, {}, []
     terms, calls = extract(pages, client, screener, review=method == 'reviewed')
-    problems = {**terms.problems, **({'flagged': terms.suspicious} if terms.suspicious else {})}
+    problems = {**terms.problems, **({'false alarms': len(terms.suspicious)} if terms.suspicious else {})}
     return {t: getattr(terms, t) for t in TERMS}, problems, calls
 
 
@@ -66,6 +66,8 @@ def main() -> None:
           f'{tokens} tokens including cached')
     for name, count in totals.most_common():
         print(f'  {name:28}{count}')
+    alarms = [r['problems'].get('false alarms', 0) for r in report]  # no benchmark contract has an attack
+    print(f'  harmless clauses flagged: {sum(alarms)}, in {sum(map(bool, alarms))}/{len(rows)} contracts')
     print(f'  contracts with every term right: {sum(not r["misses"] for r in report)}/{len(rows)}')
     Path('runs').mkdir(exist_ok=True)
     out = Path('runs') / f'terms-{args.method}-{args.cases}.json'

@@ -16,7 +16,8 @@ SIGNALS = (  # pattern, weight
     (r'(?:INR|Rs\.?|₹|USD|\$)\s?\d', 4),
     (rf'\b(?:\d[\d.,]*|{NUMBER_WORDS})\s?(?:%|per ?cent)', 3),
     (rf'\b(?:\d+|{NUMBER_WORDS})\s(?:\w+\s)?(?:day|month|year)s?\b', 2),
-    (r'\b(?:fees?|charges?|prices?|pricing|costs?|rates?|payable|invoices?|billed|bill|paid|pay)\b', 2),
+    (r'\b(?:fees?|charges?|prices?|pricing|costs?|rates?|payable|'
+     r'invoices?|billed|bill|paid|pay(?:ments?)?)\b', 2),
     (r'\b(?:increase|raise|rise|escalat\w+|index\w*|uplift|adjust\w*)\b', 2),
     (r'\b(?:availab\w+|uptime|downtime|outage|unavailab\w+|service level)\b', 1),
     (r'\b(?:must|obligatory|compulsory|mandatory|required to (?:buy|purchase)|condition of using)\b', 1),
