@@ -1,5 +1,8 @@
 # PactLens
 
+[![CI](https://github.com/Mihirbhati18/pactlens/actions/workflows/ci.yml/badge.svg)](https://github.com/Mihirbhati18/pactlens/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Vendors can agree to one thing and send a contract that says another. PactLens is being built to catch it and show what it costs.**
 
 It is for small companies that buy software without a legal team: check a SaaS contract against company
