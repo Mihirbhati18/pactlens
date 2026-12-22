@@ -3,9 +3,11 @@ import argparse
 import json
 from pathlib import Path
 from urllib.error import HTTPError
-from extraction import FIELDS, read_pdf, norm, evidence_ok, keyword, live
 
-BASE = Path('fixtures')
+from pactlens.evidence import evidence_ok, norm, read_pdf
+from pactlens.pilot.extraction import FIELDS, keyword, live
+
+BASE = Path('data/pilot')
 
 
 def answer_key():
@@ -92,4 +94,4 @@ if __name__ == '__main__':
     except HTTPError as e:
         raise SystemExit(f'Provider error {e.code}. No score for incomplete runs. '
                          f'Retry-After: {e.headers.get("Retry-After", "unspecified")}. '
-                         'Check access, model availability and quota. Re-run to resume.')
+                         'Check access, model availability and quota. Re-run to resume.') from None

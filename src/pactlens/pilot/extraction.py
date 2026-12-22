@@ -5,7 +5,8 @@ import re
 import time
 import urllib.request
 from pathlib import Path
-from pypdf import PdfReader
+
+from pactlens.evidence import norm
 
 FIELDS = {
     'renewal': 'Automatic renewal duration, including an explicit statement of no auto-renewal.',
@@ -22,26 +23,6 @@ PATTERNS = [
     r'laws? of|jurisdiction', r'INR [\d,]+', r'payment|invoice', r'increase|raise|%'
 ]
 MODEL = 'openai/gpt-oss-20b'
-
-
-def norm(text):
-    return ' '.join(text.split())
-
-
-def read_pdf(path):
-    pages = [p.extract_text() or '' for p in PdfReader(path).pages]
-    if not pages or any(not norm(p) for p in pages):
-        raise ValueError('Empty or unreadable page. Text PDFs only.')
-    return pages
-
-
-def evidence_ok(pages, finding):
-    if not isinstance(finding, dict):
-        return False
-    page, quote = finding.get('page'), finding.get('quote')
-    return (type(page) is int and 1 <= page <= len(pages)
-            and isinstance(quote, str) and bool(norm(quote))
-            and norm(quote) in norm(pages[page - 1]))
 
 
 def keyword(pages):

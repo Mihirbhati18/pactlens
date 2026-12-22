@@ -1,11 +1,13 @@
 """Generate fictional PDF fixtures. Answer labels live in a separate file."""
 from pathlib import Path
-from reportlab.pdfgen import canvas
-from reportlab.lib.utils import simpleSplit
+
 from reportlab.lib.colors import HexColor
+from reportlab.lib.utils import simpleSplit
+from reportlab.pdfgen import canvas
+
 
 def build():
-    base = Path('fixtures')
+    base = Path('data/pilot')
     for block in (base/'source.txt').read_text(encoding='utf8').split('# ')[1:]:
         header, *pages = block.strip().split('@ ')
         key, name, title = header.strip().split(' | ')

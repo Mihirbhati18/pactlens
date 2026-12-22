@@ -3,8 +3,10 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from extraction import FIELDS, MODEL, read_pdf, norm, evidence_ok, live, payload
-from pilot import BASE, answer_key, judge, metrics, run
+
+from pactlens.evidence import evidence_ok, read_pdf
+from pactlens.pilot.extraction import FIELDS, MODEL, live
+from pactlens.pilot.run import BASE, answer_key, judge, metrics, run
 
 
 class Checks(unittest.TestCase):
@@ -71,7 +73,7 @@ class Checks(unittest.TestCase):
             data = dict.fromkeys(FIELDS)
             data['notice'] = dict(page=1, quote='Invented quote.')
             return dict(answers=data), False
-        with patch('pilot.live',side_effect=predict), patch('builtins.print'), \
+        with patch('pactlens.pilot.run.live',side_effect=predict), patch('builtins.print'), \
                 patch('pathlib.Path.write_text'):
             result = run(True)['metrics']
         self.assertEqual(result['single_raw']['all']['missing_quote'],5)
