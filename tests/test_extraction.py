@@ -1,0 +1,107 @@
+import copy
+from decimal import Decimal
+
+import pytest
+
+from pactlens.clauses import Clause
+from pactlens.extraction import check, extract, numbers_in
+
+CLAUSES = [
+    Clause('c1', 1, '1. Fee The fee is INR 75,000 per month.'),
+    Clause('c2', 1, '2. Rises Any rise is limited to five per cent a year.'),
+    Clause('c3', 2, '3. Payment Pay within 45 days of receipt.'),
+    Clause('c4', 2, '4. Service The service will not be down for more than 0.1% of a month.'),
+    Clause('c5', 3, '5. Term The term is three years.'),
+    Clause('c6', 9, '6. Care Every customer must buy care at INR 1.5 lakh per year.'),
+]
+
+
+def stated(clause, quote, **values):
+    return dict(status='stated', clause=clause, quote=quote, **values)
+
+
+ANSWER = dict(
+    replacements=[],
+    subscription=stated('c1', 'INR 75,000 per month', amount=75000, per='month'),
+    other_charges=[dict(name='care', compulsory=True, amount=150000, per='year', clause='c6',
+                        quote='INR 1.5 lakh per year'),
+                   dict(name='training', compulsory=False, amount=None, per='use', clause='', quote='')],
+    increase=stated('c2', 'limited to five per cent', percent=5),
+    payment=stated('c3', 'within 45 days', days=45),
+    uptime=stated('c4', 'more than 0.1% of a month', percent=0.1, measures='unavailable'),
+    length=stated('c5', 'three years', number=3, unit='years'),
+)
+
+
+def edited(term, **values):
+    answer = copy.deepcopy(ANSWER)
+    answer[term].update(values)
+    return answer
+
+
+def test_units_are_converted_by_code():
+    t = check(ANSWER, CLAUSES)
+    assert (t.base, t.extra, t.increase_bp, t.payment_days, t.uptime_bp, t.term_months) == (
+        900_000_00, 150_000_00, 500, 45, 9990, 36)
+    assert t.evidence['extra'] == [dict(page=9, quote='INR 1.5 lakh per year')]
+    assert not t.problems
+
+
+@pytest.mark.parametrize('values,reason', [
+    (dict(days=60), 'number not found'),                      # misread number
+    (dict(quote='within 60 days', days=60), 'quote not found'),   # invented quote
+    (dict(clause='c1'), 'quote not found'),                   # right quote, wrong clause
+    (dict(clause='c99'), 'quote not found'),                  # clause does not exist
+    (dict(quote=''), 'quote not found'),
+    (dict(days=None), 'no number'),
+])
+def test_unsupported_values_become_unsettled(values, reason):
+    t = check(edited('payment', **values), CLAUSES)
+    assert t.payment_days is None and reason in t.problems['payment_days']
+    assert t.base == 900_000_00  # other terms are unaffected
+
+
+def test_vague_and_absent_terms_stay_unsettled():
+    assert check(edited('uptime', status='vague'), CLAUSES).problems['uptime_bp'] == 'vague'
+    assert check(edited('uptime', status='absent', quote='', clause=''), CLAUSES).uptime_bp is None
+
+
+@pytest.mark.parametrize('values', [dict(amount=None), dict(per='once'), dict(quote='INR 9 lakh'),
+                                    dict(amount=15000)])
+def test_a_compulsory_charge_that_cannot_be_priced_is_never_treated_as_zero(values):
+    answer = copy.deepcopy(ANSWER)
+    answer['other_charges'][0].update(values)
+    assert check(answer, CLAUSES).extra is None
+
+
+def test_no_compulsory_charge_means_zero():
+    assert check({**ANSWER, 'other_charges': []}, CLAUSES).extra == 0
+
+
+@pytest.mark.parametrize('text,value', [
+    ('INR 9,00,000', 900000), ('INR 900,000.', 900000), ('9 lakh', 900000), ('21.6 lakh', 2160000),
+    ('1.2 crore', 12000000), ('forty-five days', 45), ('Thirty days', 30),
+    ('five per cent', 5), ('99.95%', '99.95'),
+])
+def test_numbers_in(text, value):
+    assert Decimal(str(value)) in numbers_in(text)
+
+
+def test_numbers_are_not_read_from_parts_of_others():
+    assert numbers_in('INR 800,000 at 15%') == {800000, 15}
+
+
+class FakeClient:
+    def __init__(self):
+        self.requests = []
+
+    def ask(self, system, data, schema):
+        self.requests.append(data)
+        return dict(answer=ANSWER, usage={}, cached=False)
+
+
+def test_review_pass_receives_the_draft():
+    client = FakeClient()
+    _, calls = extract(['1. Fee\nThe fee is INR 75,000 per month.'], client, review=True)
+    assert len(calls) == 2
+    assert 'draft' not in client.requests[0] and client.requests[1]['draft'] == ANSWER
