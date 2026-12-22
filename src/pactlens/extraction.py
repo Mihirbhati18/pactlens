@@ -71,9 +71,11 @@ replacements: do this first. Read every clause and list each one that replaces, 
   exception to a term stated elsewhere, often near the end and starting with words such as despite,
   amended, replaced or deviation. For a term listed here, report the replacement and not the earlier value.
 subscription: the main recurring fee, and the period it is charged for.
-other_charges: every other charge the customer could pay. compulsory is true only if the customer must
-  buy it. Use a null amount if a compulsory charge has no stated price. List nothing if a clause says
-  a service is already included. Leave out late interest, taxes and liability limits.
+other_charges: every other product or service the customer pays for or has to take. compulsory is true if
+  the customer must take it, including where use of the main service depends on it. List a compulsory item
+  even when its price is missing, variable or kept in another document, and then use a null amount.
+  List nothing if a clause says a service is already included. Leave out late interest, taxes and
+  liability limits.
 increase: the largest allowed yearly rise of the subscription, as a percentage. Zero if rises are ruled out.
 payment: days the customer has to pay an invoice.
 uptime: promised availability of the service, not support response times.

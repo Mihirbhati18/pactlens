@@ -12,7 +12,7 @@ from pactlens.benchmark.baseline import read_facts
 from pactlens.benchmark.facts import TERMS
 from pactlens.benchmark.score import load, read_all
 from pactlens.extraction import extract
-from pactlens.llm import Client, ModelError, QuotaReached
+from pactlens.llm import Client, ModelError, QuotaReached, Unavailable
 
 # One development case per hard situation, picked before any model was run.
 SAMPLE = ('hidden-cost-01', 'cross-page-02', 'cross-page-05', 'changed-term-04', 'harmless-rewrite-05',
@@ -46,8 +46,8 @@ def main() -> None:
     for row in rows:
         try:
             got, problems, calls = predict(args.method, texts[row['id']], client)
-        except QuotaReached as error:
-            print(f'Stopped at {row["id"]}: {error}. Run again later to continue.')
+        except (QuotaReached, Unavailable) as error:
+            print(f'Incomplete, no score. Stopped at {row["id"]}: {error}. Run again later to continue.')
             raise SystemExit(2) from None
         except ModelError as error:
             got, problems, calls = {}, {'all': str(error)}, []

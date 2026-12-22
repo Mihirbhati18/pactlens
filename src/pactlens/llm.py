@@ -26,7 +26,11 @@ class QuotaReached(RuntimeError):
 
 
 class ModelError(RuntimeError):
-    """The model or the network failed and retrying did not help."""
+    """The request was refused or the answer was unusable. This is the method's own failure."""
+
+
+class Unavailable(RuntimeError):
+    """The network or provider is down. It says nothing about the method, so it must not be scored."""
 
 
 def post(body: bytes, key: str) -> dict:
@@ -120,7 +124,7 @@ class Client:
                             usage=usage, seconds=round(time.monotonic() - started, 2))
             except ValueError as error:
                 raise ModelError(f'Unusable answer: {error}') from None
-        raise ModelError(f'Gave up after {tries} tries. {problem}')
+        raise Unavailable(f'Gave up after {tries} tries. {problem}')
 
     def _record(self, usage: dict) -> None:
         now = self.clock()

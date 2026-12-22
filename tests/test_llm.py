@@ -5,7 +5,7 @@ from urllib.error import HTTPError, URLError
 
 import pytest
 
-from pactlens.llm import Client, ModelError, QuotaReached
+from pactlens.llm import Client, ModelError, QuotaReached, Unavailable
 
 
 def reply(content='{"ok": true}', tokens=100, finish='stop'):
@@ -80,7 +80,7 @@ def test_short_rate_limit_is_retried_and_long_one_stops(make):
 
 def test_server_and_network_errors_are_retried_then_reported(make):
     client, state = make(http_error(503), URLError('down'), http_error(500))
-    with pytest.raises(ModelError, match='Gave up'):
+    with pytest.raises(Unavailable, match='Gave up'):
         client.ask('one', {}, {})
     assert state['sent'] == 3
 
