@@ -58,7 +58,7 @@ class Scorer:
         if not 0 <= goals.minimum_score <= FULL:
             raise ValueError(f'minimum_score must be from 0 to {FULL}')
         if assess(goals.target.terms(), policy).outcome != PASS:
-            raise ValueError('The target deal does not meet the policy')
+            raise ValueError('The deal you hope for is already outside your limits')
         self.policy, self.goals = policy, goals
         self.best_cost = average_cost(goals.target)
 
@@ -244,8 +244,7 @@ class Negotiation:
             elif not self.scorer.acceptable(offer.terms()):
                 raise RuntimeError('The strategy proposed an offer outside the policy')
             else:
-                self.pending = Decision('counter', offer.terms(), f'Round {self.round} of {self.rounds}. '
-                                                                  'It meets your policy.')
+                self.pending = Decision('counter', offer.terms(), 'It meets your policy in every year.')
         self.status = 'waiting_for_approval'
         return self.pending
 
