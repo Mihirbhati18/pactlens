@@ -1,0 +1,66 @@
+# cedar | Cedar Lane | Software subscription
+@ Order details
+Access | The customer receives hosted reporting services for up to 60 named users.
+Service fee | The base subscription price is INR 900,000 per year, including maintenance.
+Invoice cycle | Payment is due within 30 days of receipt of a valid invoice.
+Adjustment | The supplier may increase the annual subscription fee by up to 5% at each anniversary.
+Service window | Support tickets marked urgent receive a reply within four hours.
+@ Duration and risk
+Term | After the initial three years, the subscription renews automatically for successive periods of 12 months.
+Opting out | Either party may prevent renewal by giving written notice at least 60 days before expiry.
+Early exit | The customer may terminate for convenience on 45 days of written notice.
+Remedies | Aggregate liability is capped at the fees paid during the previous 12 months.
+Applicable law | This agreement is governed by the laws of India.
+# harbor | Harbor Index | Enterprise service order
+@ Commercial schedule
+One-time setup | A nonrecurring setup fee of INR 25,000 is payable on activation.
+Plan | The annual licence fee is INR 980,000 excluding the services listed in Schedule B.
+Settlement | Undisputed invoices are payable within 15 calendar days of receipt.
+Fee review | At renewal the supplier may raise subscription rates by no more than 8%.
+Expiry | The licence expires after 36 months and does not renew automatically.
+@ Schedule B
+Service charges | The customer must purchase maintenance for INR 75,000 each year in addition to the licence fee.
+Breach | Either party may terminate for an uncured material breach after 30 days of written notice.
+Remedy limit | Total liability shall not exceed INR 2,000,000 for all claims combined.
+Forum | The courts in Mumbai have exclusive jurisdiction over disputes.
+Change requests | Additional development requires a separate written order.
+# juniper | Juniper Desk | Workspace agreement
+@ Rules of use
+Access | The service is provided to the subscribers listed on the order form.
+Service changes | We give 30 days of notice before a material interface change.
+Extension | On expiry this agreement rolls over for six months at a time unless either side opts out.
+Deadline | Written notice of non-renewal must reach the other party 20 days before the current term ends.
+Exit | The subscriber can end the agreement without cause by providing 14 days of notice.
+@ Billing and remedies
+Billing | The account is billed according to a separate quotation that is not attached.
+Credit terms | The customer must settle each invoice no later than 45 days after receipt.
+Continuity | Downtime exceeding 5% of a billing period qualifies for service credits.
+Support | Customers may report technical issues by email.
+Choice of law | The laws of England and Wales govern this agreement.
+# quartz | Quartz Grove | Analytics order
+@ Order form
+Volume | The maximum number of concurrent sessions is 100.
+Subscription | Annual access costs INR 800,000 for the first year, subject to the rider on page 2.
+Payment schedule | The customer pays each invoice within 30 days of receipt.
+Rate protection | The standard price increase ceiling is 3% per year unless expressly replaced by the rider.
+Renewal | The order renews automatically for one year at the end of each term.
+Notice | To stop renewal, the customer must notify the provider 90 days before expiry.
+@ Signed rider
+Priority | This rider prevails over inconsistent terms in the order form.
+Replacement | For this order only, the annual increase limit is 6% in place of the standard 3% ceiling.
+Termination | The provider may terminate only if the customer fails to remedy a material breach.
+Damages | The combined liability of the parties is limited to INR 500,000.
+Governing law | The laws of Singapore govern the order and this rider.
+# saffron | Saffron Works | Platform agreement
+@ Customer terms
+Fees | The subscription fee is INR 40,000 per month for the entire term.
+Billing | Payment is due 10 days after the invoice date.
+Price changes | Subscription charges shall remain fixed with no increases during the term.
+Optional service | The customer may purchase data migration for INR 80,000 as a one-time service.
+Updates | A reminder is sent 30 days before the subscription expires.
+@ General conditions
+Duration | The subscription lasts 24 months from the activation date.
+Exit rights | Either side may cancel at any time for any reason with 60 days of written notice.
+Limits | API requests are capped at 20,000 per day for every workspace.
+Insurance | The supplier must maintain insurance cover of INR 3,000,000.
+Applicable law | This contract is governed by the laws of the State of New York.

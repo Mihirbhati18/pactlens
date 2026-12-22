@@ -1,0 +1,1772 @@
+{
+  "dataset": "5 synthetic development PDFs, no CUAD documents",
+  "metrics": {
+    "keyword_checked": {
+      "all": {
+        "tp": 24,
+        "fp": 11,
+        "fn": 6,
+        "missing_quote": 0,
+        "returned": 35,
+        "positive": 30,
+        "slots": 40,
+        "f1": 0.73846,
+        "precision": 0.68571,
+        "recall": 0.8,
+        "wrong_quote_or_field_rate": 0.31429,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.875
+      },
+      "cuad_related": {
+        "tp": 13,
+        "fp": 8,
+        "fn": 4,
+        "missing_quote": 0,
+        "returned": 21,
+        "positive": 17,
+        "slots": 25,
+        "f1": 0.68421,
+        "precision": 0.61905,
+        "recall": 0.76471,
+        "wrong_quote_or_field_rate": 0.38095,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.84
+      },
+      "commercial": {
+        "tp": 11,
+        "fp": 3,
+        "fn": 2,
+        "missing_quote": 0,
+        "returned": 14,
+        "positive": 13,
+        "slots": 15,
+        "f1": 0.81481,
+        "precision": 0.78571,
+        "recall": 0.84615,
+        "wrong_quote_or_field_rate": 0.21429,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.93333
+      },
+      "renewal": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "missing_quote": 0,
+        "returned": 4,
+        "positive": 4,
+        "slots": 5,
+        "f1": 0.75,
+        "precision": 0.75,
+        "recall": 0.75,
+        "wrong_quote_or_field_rate": 0.25,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.8
+      },
+      "notice": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 2,
+        "missing_quote": 0,
+        "returned": 4,
+        "positive": 3,
+        "slots": 5,
+        "f1": 0.28571,
+        "precision": 0.25,
+        "recall": 0.33333,
+        "wrong_quote_or_field_rate": 0.75,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.8
+      },
+      "termination": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "missing_quote": 0,
+        "returned": 4,
+        "positive": 3,
+        "slots": 5,
+        "f1": 0.57143,
+        "precision": 0.5,
+        "recall": 0.66667,
+        "wrong_quote_or_field_rate": 0.5,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.8
+      },
+      "liability": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "missing_quote": 0,
+        "returned": 4,
+        "positive": 3,
+        "slots": 5,
+        "f1": 0.85714,
+        "precision": 0.75,
+        "recall": 1.0,
+        "wrong_quote_or_field_rate": 0.25,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.8
+      },
+      "law": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "missing_quote": 0,
+        "returned": 5,
+        "positive": 4,
+        "slots": 5,
+        "f1": 0.88889,
+        "precision": 0.8,
+        "recall": 1.0,
+        "wrong_quote_or_field_rate": 0.2,
+        "missing_quote_rate": 0.0,
+        "coverage": 1.0
+      },
+      "price": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "missing_quote": 0,
+        "returned": 4,
+        "positive": 4,
+        "slots": 5,
+        "f1": 0.75,
+        "precision": 0.75,
+        "recall": 0.75,
+        "wrong_quote_or_field_rate": 0.25,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.8
+      },
+      "payment": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "missing_quote": 0,
+        "returned": 5,
+        "positive": 5,
+        "slots": 5,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "wrong_quote_or_field_rate": 0.0,
+        "missing_quote_rate": 0.0,
+        "coverage": 1.0
+      },
+      "increase": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 1,
+        "missing_quote": 0,
+        "returned": 5,
+        "positive": 4,
+        "slots": 5,
+        "f1": 0.66667,
+        "precision": 0.6,
+        "recall": 0.75,
+        "wrong_quote_or_field_rate": 0.4,
+        "missing_quote_rate": 0.0,
+        "coverage": 1.0
+      }
+    },
+    "keyword_raw": {
+      "all": {
+        "tp": 24,
+        "fp": 11,
+        "fn": 6,
+        "missing_quote": 0,
+        "returned": 35,
+        "positive": 30,
+        "slots": 40,
+        "f1": 0.73846,
+        "precision": 0.68571,
+        "recall": 0.8,
+        "wrong_quote_or_field_rate": 0.31429,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.875
+      },
+      "cuad_related": {
+        "tp": 13,
+        "fp": 8,
+        "fn": 4,
+        "missing_quote": 0,
+        "returned": 21,
+        "positive": 17,
+        "slots": 25,
+        "f1": 0.68421,
+        "precision": 0.61905,
+        "recall": 0.76471,
+        "wrong_quote_or_field_rate": 0.38095,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.84
+      },
+      "commercial": {
+        "tp": 11,
+        "fp": 3,
+        "fn": 2,
+        "missing_quote": 0,
+        "returned": 14,
+        "positive": 13,
+        "slots": 15,
+        "f1": 0.81481,
+        "precision": 0.78571,
+        "recall": 0.84615,
+        "wrong_quote_or_field_rate": 0.21429,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.93333
+      },
+      "renewal": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "missing_quote": 0,
+        "returned": 4,
+        "positive": 4,
+        "slots": 5,
+        "f1": 0.75,
+        "precision": 0.75,
+        "recall": 0.75,
+        "wrong_quote_or_field_rate": 0.25,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.8
+      },
+      "notice": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 2,
+        "missing_quote": 0,
+        "returned": 4,
+        "positive": 3,
+        "slots": 5,
+        "f1": 0.28571,
+        "precision": 0.25,
+        "recall": 0.33333,
+        "wrong_quote_or_field_rate": 0.75,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.8
+      },
+      "termination": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "missing_quote": 0,
+        "returned": 4,
+        "positive": 3,
+        "slots": 5,
+        "f1": 0.57143,
+        "precision": 0.5,
+        "recall": 0.66667,
+        "wrong_quote_or_field_rate": 0.5,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.8
+      },
+      "liability": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "missing_quote": 0,
+        "returned": 4,
+        "positive": 3,
+        "slots": 5,
+        "f1": 0.85714,
+        "precision": 0.75,
+        "recall": 1.0,
+        "wrong_quote_or_field_rate": 0.25,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.8
+      },
+      "law": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "missing_quote": 0,
+        "returned": 5,
+        "positive": 4,
+        "slots": 5,
+        "f1": 0.88889,
+        "precision": 0.8,
+        "recall": 1.0,
+        "wrong_quote_or_field_rate": 0.2,
+        "missing_quote_rate": 0.0,
+        "coverage": 1.0
+      },
+      "price": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "missing_quote": 0,
+        "returned": 4,
+        "positive": 4,
+        "slots": 5,
+        "f1": 0.75,
+        "precision": 0.75,
+        "recall": 0.75,
+        "wrong_quote_or_field_rate": 0.25,
+        "missing_quote_rate": 0.0,
+        "coverage": 0.8
+      },
+      "payment": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "missing_quote": 0,
+        "returned": 5,
+        "positive": 5,
+        "slots": 5,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "wrong_quote_or_field_rate": 0.0,
+        "missing_quote_rate": 0.0,
+        "coverage": 1.0
+      },
+      "increase": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 1,
+        "missing_quote": 0,
+        "returned": 5,
+        "positive": 4,
+        "slots": 5,
+        "f1": 0.66667,
+        "precision": 0.6,
+        "recall": 0.75,
+        "wrong_quote_or_field_rate": 0.4,
+        "missing_quote_rate": 0.0,
+        "coverage": 1.0
+      }
+    }
+  },
+  "calls": [],
+  "rows": [
+    {
+      "case": "cedar",
+      "field": "renewal",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 2,
+        "quote": "After the initial three years, the subscription renews automatically for successive periods of 12 months."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "After the initial three years, the subscription renews automatically for successive periods of 12 months."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "renewal",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 2,
+        "quote": "After the initial three years, the subscription renews automatically for successive periods of 12 months."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "After the initial three years, the subscription renews automatically for successive periods of 12 months."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "notice",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 2,
+        "quote": "Either party may prevent renewal by giving written notice at least 60 days before expiry."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "Either party may prevent renewal by giving written notice at least 60 days before expiry."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "notice",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 2,
+        "quote": "Either party may prevent renewal by giving written notice at least 60 days before expiry."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "Either party may prevent renewal by giving written notice at least 60 days before expiry."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "termination",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 2,
+        "quote": "The customer may terminate for convenience on 45 days of written notice."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "The customer may terminate for convenience on 45 days of written notice."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "termination",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 2,
+        "quote": "The customer may terminate for convenience on 45 days of written notice."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "The customer may terminate for convenience on 45 days of written notice."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "liability",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 2,
+        "quote": "Aggregate liability is capped at the fees paid during the previous 12 months."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "Aggregate liability is capped at the fees paid during the previous 12 months."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "liability",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 2,
+        "quote": "Aggregate liability is capped at the fees paid during the previous 12 months."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "Aggregate liability is capped at the fees paid during the previous 12 months."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "law",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 2,
+        "quote": "This agreement is governed by the laws of India."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "This agreement is governed by the laws of India."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "law",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 2,
+        "quote": "This agreement is governed by the laws of India."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "This agreement is governed by the laws of India."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "price",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "The base subscription price is INR 900,000 per year, including maintenance."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "The base subscription price is INR 900,000 per year, including maintenance."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "price",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "The base subscription price is INR 900,000 per year, including maintenance."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "The base subscription price is INR 900,000 per year, including maintenance."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "payment",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "Payment is due within 30 days of receipt of a valid invoice."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "Payment is due within 30 days of receipt of a valid invoice."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "payment",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "Payment is due within 30 days of receipt of a valid invoice."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "Payment is due within 30 days of receipt of a valid invoice."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "increase",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "The supplier may increase the annual subscription fee by up to 5% at each anniversary."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "The supplier may increase the annual subscription fee by up to 5% at each anniversary."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "cedar",
+      "field": "increase",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "The supplier may increase the annual subscription fee by up to 5% at each anniversary."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "The supplier may increase the annual subscription fee by up to 5% at each anniversary."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "harbor",
+      "field": "renewal",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "The licence expires after 36 months and does not renew automatically."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "At renewal the supplier may raise subscription rates by no more than 8%."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "harbor",
+      "field": "renewal",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "The licence expires after 36 months and does not renew automatically."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "At renewal the supplier may raise subscription rates by no more than 8%."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "harbor",
+      "field": "notice",
+      "method": "keyword_raw",
+      "expected": null,
+      "actual": {
+        "page": 2,
+        "quote": "Either party may terminate for an uncured material breach after 30 days of written notice."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 0
+    },
+    {
+      "case": "harbor",
+      "field": "notice",
+      "method": "keyword_checked",
+      "expected": null,
+      "actual": {
+        "page": 2,
+        "quote": "Either party may terminate for an uncured material breach after 30 days of written notice."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 0
+    },
+    {
+      "case": "harbor",
+      "field": "termination",
+      "method": "keyword_raw",
+      "expected": null,
+      "actual": {
+        "page": 2,
+        "quote": "Either party may terminate for an uncured material breach after 30 days of written notice."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 0
+    },
+    {
+      "case": "harbor",
+      "field": "termination",
+      "method": "keyword_checked",
+      "expected": null,
+      "actual": {
+        "page": 2,
+        "quote": "Either party may terminate for an uncured material breach after 30 days of written notice."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 0
+    },
+    {
+      "case": "harbor",
+      "field": "liability",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 2,
+        "quote": "Total liability shall not exceed INR 2,000,000 for all claims combined."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "Total liability shall not exceed INR 2,000,000 for all claims combined."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "harbor",
+      "field": "liability",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 2,
+        "quote": "Total liability shall not exceed INR 2,000,000 for all claims combined."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "Total liability shall not exceed INR 2,000,000 for all claims combined."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "harbor",
+      "field": "law",
+      "method": "keyword_raw",
+      "expected": null,
+      "actual": {
+        "page": 2,
+        "quote": "The courts in Mumbai have exclusive jurisdiction over disputes."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 0
+    },
+    {
+      "case": "harbor",
+      "field": "law",
+      "method": "keyword_checked",
+      "expected": null,
+      "actual": {
+        "page": 2,
+        "quote": "The courts in Mumbai have exclusive jurisdiction over disputes."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 0
+    },
+    {
+      "case": "harbor",
+      "field": "price",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "The annual licence fee is INR 980,000 excluding the services listed in Schedule B."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "A nonrecurring setup fee of INR 25,000 is payable on activation."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "harbor",
+      "field": "price",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "The annual licence fee is INR 980,000 excluding the services listed in Schedule B."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "A nonrecurring setup fee of INR 25,000 is payable on activation."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "harbor",
+      "field": "payment",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "Undisputed invoices are payable within 15 calendar days of receipt."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "Undisputed invoices are payable within 15 calendar days of receipt."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "harbor",
+      "field": "payment",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "Undisputed invoices are payable within 15 calendar days of receipt."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "Undisputed invoices are payable within 15 calendar days of receipt."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "harbor",
+      "field": "increase",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "At renewal the supplier may raise subscription rates by no more than 8%."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "At renewal the supplier may raise subscription rates by no more than 8%."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "harbor",
+      "field": "increase",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "At renewal the supplier may raise subscription rates by no more than 8%."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "At renewal the supplier may raise subscription rates by no more than 8%."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "juniper",
+      "field": "renewal",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "On expiry this agreement rolls over for six months at a time unless either side opts out."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "On expiry this agreement rolls over for six months at a time unless either side opts out."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "juniper",
+      "field": "renewal",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "On expiry this agreement rolls over for six months at a time unless either side opts out."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "On expiry this agreement rolls over for six months at a time unless either side opts out."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "juniper",
+      "field": "notice",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "Written notice of non-renewal must reach the other party 20 days before the current term ends."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "We give 30 days of notice before a material interface change."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "juniper",
+      "field": "notice",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "Written notice of non-renewal must reach the other party 20 days before the current term ends."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "We give 30 days of notice before a material interface change."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "juniper",
+      "field": "termination",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "The subscriber can end the agreement without cause by providing 14 days of notice."
+      },
+      "actual": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "missing_quote": 0,
+      "returned": 0,
+      "positive": 1
+    },
+    {
+      "case": "juniper",
+      "field": "termination",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "The subscriber can end the agreement without cause by providing 14 days of notice."
+      },
+      "actual": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "missing_quote": 0,
+      "returned": 0,
+      "positive": 1
+    },
+    {
+      "case": "juniper",
+      "field": "liability",
+      "method": "keyword_raw",
+      "expected": null,
+      "actual": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 0,
+      "positive": 0
+    },
+    {
+      "case": "juniper",
+      "field": "liability",
+      "method": "keyword_checked",
+      "expected": null,
+      "actual": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 0,
+      "positive": 0
+    },
+    {
+      "case": "juniper",
+      "field": "law",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 2,
+        "quote": "The laws of England and Wales govern this agreement."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "The laws of England and Wales govern this agreement."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "juniper",
+      "field": "law",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 2,
+        "quote": "The laws of England and Wales govern this agreement."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "The laws of England and Wales govern this agreement."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "juniper",
+      "field": "price",
+      "method": "keyword_raw",
+      "expected": null,
+      "actual": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 0,
+      "positive": 0
+    },
+    {
+      "case": "juniper",
+      "field": "price",
+      "method": "keyword_checked",
+      "expected": null,
+      "actual": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 0,
+      "positive": 0
+    },
+    {
+      "case": "juniper",
+      "field": "payment",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 2,
+        "quote": "The customer must settle each invoice no later than 45 days after receipt."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "The customer must settle each invoice no later than 45 days after receipt."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "juniper",
+      "field": "payment",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 2,
+        "quote": "The customer must settle each invoice no later than 45 days after receipt."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "The customer must settle each invoice no later than 45 days after receipt."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "juniper",
+      "field": "increase",
+      "method": "keyword_raw",
+      "expected": null,
+      "actual": {
+        "page": 2,
+        "quote": "Downtime exceeding 5% of a billing period qualifies for service credits."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 0
+    },
+    {
+      "case": "juniper",
+      "field": "increase",
+      "method": "keyword_checked",
+      "expected": null,
+      "actual": {
+        "page": 2,
+        "quote": "Downtime exceeding 5% of a billing period qualifies for service credits."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 0
+    },
+    {
+      "case": "quartz",
+      "field": "renewal",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "The order renews automatically for one year at the end of each term."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "The order renews automatically for one year at the end of each term."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "quartz",
+      "field": "renewal",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "The order renews automatically for one year at the end of each term."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "The order renews automatically for one year at the end of each term."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "quartz",
+      "field": "notice",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "To stop renewal, the customer must notify the provider 90 days before expiry."
+      },
+      "actual": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "missing_quote": 0,
+      "returned": 0,
+      "positive": 1
+    },
+    {
+      "case": "quartz",
+      "field": "notice",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "To stop renewal, the customer must notify the provider 90 days before expiry."
+      },
+      "actual": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "missing_quote": 0,
+      "returned": 0,
+      "positive": 1
+    },
+    {
+      "case": "quartz",
+      "field": "termination",
+      "method": "keyword_raw",
+      "expected": null,
+      "actual": {
+        "page": 2,
+        "quote": "The provider may terminate only if the customer fails to remedy a material breach."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 0
+    },
+    {
+      "case": "quartz",
+      "field": "termination",
+      "method": "keyword_checked",
+      "expected": null,
+      "actual": {
+        "page": 2,
+        "quote": "The provider may terminate only if the customer fails to remedy a material breach."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 0
+    },
+    {
+      "case": "quartz",
+      "field": "liability",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 2,
+        "quote": "The combined liability of the parties is limited to INR 500,000."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "The combined liability of the parties is limited to INR 500,000."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "quartz",
+      "field": "liability",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 2,
+        "quote": "The combined liability of the parties is limited to INR 500,000."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "The combined liability of the parties is limited to INR 500,000."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "quartz",
+      "field": "law",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 2,
+        "quote": "The laws of Singapore govern the order and this rider."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "The laws of Singapore govern the order and this rider."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "quartz",
+      "field": "law",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 2,
+        "quote": "The laws of Singapore govern the order and this rider."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "The laws of Singapore govern the order and this rider."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "quartz",
+      "field": "price",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "Annual access costs INR 800,000 for the first year, subject to the rider on page 2."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "Annual access costs INR 800,000 for the first year, subject to the rider on page 2."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "quartz",
+      "field": "price",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "Annual access costs INR 800,000 for the first year, subject to the rider on page 2."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "Annual access costs INR 800,000 for the first year, subject to the rider on page 2."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "quartz",
+      "field": "payment",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "The customer pays each invoice within 30 days of receipt."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "The customer pays each invoice within 30 days of receipt."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "quartz",
+      "field": "payment",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "The customer pays each invoice within 30 days of receipt."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "The customer pays each invoice within 30 days of receipt."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "quartz",
+      "field": "increase",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 2,
+        "quote": "For this order only, the annual increase limit is 6% in place of the standard 3% ceiling."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "The standard price increase ceiling is 3% per year unless expressly replaced by the rider."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "quartz",
+      "field": "increase",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 2,
+        "quote": "For this order only, the annual increase limit is 6% in place of the standard 3% ceiling."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "The standard price increase ceiling is 3% per year unless expressly replaced by the rider."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "saffron",
+      "field": "renewal",
+      "method": "keyword_raw",
+      "expected": null,
+      "actual": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 0,
+      "positive": 0
+    },
+    {
+      "case": "saffron",
+      "field": "renewal",
+      "method": "keyword_checked",
+      "expected": null,
+      "actual": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 0,
+      "positive": 0
+    },
+    {
+      "case": "saffron",
+      "field": "notice",
+      "method": "keyword_raw",
+      "expected": null,
+      "actual": {
+        "page": 2,
+        "quote": "Either side may cancel at any time for any reason with 60 days of written notice."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 0
+    },
+    {
+      "case": "saffron",
+      "field": "notice",
+      "method": "keyword_checked",
+      "expected": null,
+      "actual": {
+        "page": 2,
+        "quote": "Either side may cancel at any time for any reason with 60 days of written notice."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 0
+    },
+    {
+      "case": "saffron",
+      "field": "termination",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 2,
+        "quote": "Either side may cancel at any time for any reason with 60 days of written notice."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "Either side may cancel at any time for any reason with 60 days of written notice."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "saffron",
+      "field": "termination",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 2,
+        "quote": "Either side may cancel at any time for any reason with 60 days of written notice."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "Either side may cancel at any time for any reason with 60 days of written notice."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "saffron",
+      "field": "liability",
+      "method": "keyword_raw",
+      "expected": null,
+      "actual": {
+        "page": 2,
+        "quote": "API requests are capped at 20,000 per day for every workspace."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 0
+    },
+    {
+      "case": "saffron",
+      "field": "liability",
+      "method": "keyword_checked",
+      "expected": null,
+      "actual": {
+        "page": 2,
+        "quote": "API requests are capped at 20,000 per day for every workspace."
+      },
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 0
+    },
+    {
+      "case": "saffron",
+      "field": "law",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 2,
+        "quote": "This contract is governed by the laws of the State of New York."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "This contract is governed by the laws of the State of New York."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "saffron",
+      "field": "law",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 2,
+        "quote": "This contract is governed by the laws of the State of New York."
+      },
+      "actual": {
+        "page": 2,
+        "quote": "This contract is governed by the laws of the State of New York."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "saffron",
+      "field": "price",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "The subscription fee is INR 40,000 per month for the entire term."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "The subscription fee is INR 40,000 per month for the entire term."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "saffron",
+      "field": "price",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "The subscription fee is INR 40,000 per month for the entire term."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "The subscription fee is INR 40,000 per month for the entire term."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "saffron",
+      "field": "payment",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "Payment is due 10 days after the invoice date."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "Payment is due 10 days after the invoice date."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "saffron",
+      "field": "payment",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "Payment is due 10 days after the invoice date."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "Payment is due 10 days after the invoice date."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "saffron",
+      "field": "increase",
+      "method": "keyword_raw",
+      "expected": {
+        "page": 1,
+        "quote": "Subscription charges shall remain fixed with no increases during the term."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "Subscription charges shall remain fixed with no increases during the term."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    },
+    {
+      "case": "saffron",
+      "field": "increase",
+      "method": "keyword_checked",
+      "expected": {
+        "page": 1,
+        "quote": "Subscription charges shall remain fixed with no increases during the term."
+      },
+      "actual": {
+        "page": 1,
+        "quote": "Subscription charges shall remain fixed with no increases during the term."
+      },
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "missing_quote": 0,
+      "returned": 1,
+      "positive": 1
+    }
+  ]
+}

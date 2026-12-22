@@ -1,0 +1,13 @@
+name: Stage 1 offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build -t pactlens:pilot .
+      - run: docker run --rm pactlens:pilot
