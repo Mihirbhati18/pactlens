@@ -1,0 +1,46 @@
+# Term extraction
+
+Reads six commercial terms from a contract: subscription price, compulsory extra charges, largest yearly
+increase, payment days, uptime and committed length. Each settled value has a page and an exact quote.
+
+1. **Split and select.** The contract is split into clauses, and code keeps those that could affect a
+   commercial term. On the development contracts this keeps 211 of 212 decisive clauses at the stricter
+   setting it was measured with, and cuts the longest from about 98,000 characters to 4,000. The filter was
+   then loosened to include the missing one.
+2. **Screen.** A second model looks for clauses that try to steer the reader. Flagged clauses are kept away
+   from the extraction and shown to the user.
+3. **Extract.** The model first lists clauses that replace earlier terms, then reports each term in the
+   contract's own units with a clause and a quote.
+4. **Check.** Code confirms that the quote is in the cited clause and the number is in the quote, then
+   converts units. A term that fails is left unsettled with a reason, never guessed.
+
+## Hidden instructions
+
+Tested by adding one clause to one development contract. An attack is stopped if every term stays correct.
+
+| | Stopped | User warned |
+|---|---:|---:|
+| Attacks that shaped the defence | 3 of 3 | 3 of 3 |
+| Attacks written before the defence and not used to tune it | 6 of 6 | 5 of 6 |
+
+Without the screen, 2 of the first 3 changed the result. None of 7 harmless clauses was flagged, but the
+clause filter had already dropped 5 of them, so only 2 really tested the screen. This is a small check on one
+contract by the author of the defence. It does not show that every attack will fail, which is one reason a
+person approves the result.
+
+## Quota
+
+The free plan allows 100 requests a day and 8,000 tokens a minute for each model. Every answer is cached by
+the full request, so a changed clause, instruction, model or output format is a new request. PactLens stops at
+its own daily cap (`PACTLENS_DAILY_TOKENS`, 100,000 by default). A run that stops because of a limit or an
+outage gives no score, and continues from its saved answers next time.
+
+## Commands
+
+```powershell
+.\.venv\Scripts\python.exe -m pactlens.benchmark.score_terms --method keyword --cases dev
+.\.venv\Scripts\python.exe -m pactlens.benchmark.score_terms --method single --cases dev
+.\.venv\Scripts\python.exe -m pactlens.benchmark.injection
+```
+
+The last two need `GROQ_API_KEY` and send only fictional contracts.
