@@ -52,13 +52,14 @@ class Client:
         self.cache.mkdir(parents=True, exist_ok=True)
 
     def used(self, seconds: float | None = None) -> int:
-        """Tokens used today (UTC), or in the last given number of seconds."""
+        """Tokens used today (UTC) by all models, or by this model in the last given seconds."""
         if not self.log.exists():
             return 0
         now = self.clock()
         start = now - seconds if seconds else now - now % 86_400
         rows = map(json.loads, self.log.read_text(encoding='utf8').splitlines())
-        return sum(r['tokens'] for r in rows if r['time'] >= start)
+        return sum(r['tokens'] for r in rows
+                   if r['time'] >= start and (seconds is None or r['model'] == self.model))
 
     def _reserve(self, need: int) -> None:
         if need > TOKENS_PER_MINUTE:

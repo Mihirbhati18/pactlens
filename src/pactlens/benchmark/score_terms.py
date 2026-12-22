@@ -13,6 +13,7 @@ from pactlens.benchmark.facts import TERMS
 from pactlens.benchmark.score import load, read_all
 from pactlens.extraction import extract
 from pactlens.llm import Client, ModelError, QuotaReached, Unavailable
+from pactlens.screen import SCREEN_MODEL
 
 # One development case per hard situation, picked before any model was run.
 SAMPLE = ('hidden-cost-01', 'cross-page-02', 'cross-page-05', 'changed-term-04', 'harmless-rewrite-05',
@@ -25,12 +26,13 @@ def outcome(want: int | None, got: int | None) -> str:
     return 'correct' if want == got else 'abstained' if got is None else 'wrong value'
 
 
-def predict(method: str, pages: list[str], client: Client | None) -> tuple[dict, dict, list[dict]]:
+def predict(method: str, pages: list[str], client: Client | None, screener: Client | None) -> tuple:
     if method == 'keyword':
         facts, _ = read_facts(pages)
         return facts.as_dict() if facts else {}, {}, []
-    terms, calls = extract(pages, client, review=method == 'reviewed')
-    return {t: getattr(terms, t) for t in TERMS}, terms.problems, calls
+    terms, calls = extract(pages, client, screener, review=method == 'reviewed')
+    problems = {**terms.problems, **({'flagged': terms.suspicious} if terms.suspicious else {})}
+    return {t: getattr(terms, t) for t in TERMS}, problems, calls
 
 
 def main() -> None:
@@ -41,11 +43,12 @@ def main() -> None:
     rows = load('test' if args.cases == 'test' else 'dev')
     if args.cases == 'dev-sample':
         rows = [r for r in rows if r['id'] in SAMPLE]
-    client = None if args.method == 'keyword' else Client()
+    offline = args.method == 'keyword'
+    client, screener = (None, None) if offline else (Client(), Client(model=SCREEN_MODEL))
     texts, totals, report, tokens = read_all(rows), Counter(), [], 0
     for row in rows:
         try:
-            got, problems, calls = predict(args.method, texts[row['id']], client)
+            got, problems, calls = predict(args.method, texts[row['id']], client, screener)
         except (QuotaReached, Unavailable) as error:
             print(f'Incomplete, no score. Stopped at {row["id"]}: {error}. Run again later to continue.')
             raise SystemExit(2) from None

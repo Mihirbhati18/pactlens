@@ -11,6 +11,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from pactlens.clauses import Clause, select, split_clauses
 from pactlens.evidence import contains_quote
 from pactlens.llm import Client
+from pactlens.screen import screen
 
 TERMS = ('base', 'extra', 'increase_bp', 'payment_days', 'uptime_bp', 'term_months')
 PER_YEAR = {'year': 1, 'half_year': 2, 'quarter': 4, 'month': 12}
@@ -27,6 +28,7 @@ class Terms:
     term_months: int | None = None
     evidence: dict[str, list[dict]] = field(default_factory=dict)
     problems: dict[str, str] = field(default_factory=dict)
+    suspicious: list[dict] = field(default_factory=list)  # clauses kept away from the extraction
 
 
 def _object(**properties) -> dict:
@@ -178,11 +180,20 @@ def check(answer: dict, clauses: list[Clause]) -> Terms:
     return terms
 
 
-def extract(pages: list[str], client: Client, review: bool = False) -> tuple[Terms, list[dict]]:
-    """Return the checked terms and one usage record for each model call."""
-    clauses = select(split_clauses(pages))
+def extract(pages: list[str], client: Client, screener: Client | None = None,
+            review: bool = False) -> tuple[Terms, list[dict]]:
+    """Return the checked terms and one usage record for each model call.
+
+    Without a screener, hidden instructions in the contract can change the result.
+    """
+    clauses, suspicious, calls = select(split_clauses(pages)), [], []
+    if screener:
+        clauses, suspicious, call = screen(clauses, screener)
+        calls.append(call)
     data = {'clauses': {c.id: c.text for c in clauses}}
-    calls = [client.ask(RULES, data, SCHEMA)]
+    calls.append(client.ask(RULES, data, SCHEMA))
     if review:
-        calls.append(client.ask(RULES + REVIEW, {**data, 'draft': calls[0]['answer']}, SCHEMA))
-    return check(calls[-1]['answer'], clauses), calls
+        calls.append(client.ask(RULES + REVIEW, {**data, 'draft': calls[-1]['answer']}, SCHEMA))
+    terms = check(calls[-1]['answer'], clauses)
+    terms.suspicious = [dict(page=c.page, quote=c.text) for c in suspicious]
+    return terms, calls
