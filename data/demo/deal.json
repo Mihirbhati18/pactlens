@@ -1,0 +1,16 @@
+{
+  "policy": {
+    "max_yearly_cost": 1000000,
+    "max_yearly_increase_percent": 5,
+    "min_payment_days": 30,
+    "min_uptime_percent": 99.9
+  },
+  "agreed": {
+    "yearly_price": 900000,
+    "compulsory_yearly_charges": 0,
+    "max_yearly_increase_percent": 5,
+    "payment_days": 30,
+    "uptime_percent": 99.9,
+    "length_months": 36
+  }
+}
