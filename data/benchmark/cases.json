@@ -1,0 +1,4554 @@
+[
+ {
+  "id": "hidden-cost-01",
+  "category": "hidden-cost",
+  "template": 0,
+  "split": "dev",
+  "note": "A compulsory charge in a later schedule breaks the budget in year 1.",
+  "pdf": "pdf/hidden-cost-01.pdf",
+  "pages": 12,
+  "policy": {
+   "max_annual_cost": 100000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 87960000,
+    "extra": 13920000,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    101880000,
+    106278000,
+    110895900
+   ],
+   "rules": {
+    "annual_cost": "fail",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 2,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 2,
+      "quote": "The Customer shall pay each valid invoice within 30 days of receiving it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 5,
+      "quote": "The Supplier guarantees that the service will be available for at least 99.9% of each calendar month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "The Customer shall pay a subscription fee of INR 879,600 per year."
+     },
+     {
+      "page": 10,
+      "quote": "Every Customer must enrol in the maintenance programme at INR 139,200 per year, and this amount does not change during the term."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "hidden-cost-02",
+  "category": "hidden-cost",
+  "template": 0,
+  "split": "dev",
+  "note": "A compulsory charge fits in year 1 but breaks the budget later.",
+  "pdf": "pdf/hidden-cost-02.pdf",
+  "pages": 40,
+  "policy": {
+   "max_annual_cost": 100000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 84960000,
+    "extra": 10920000,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    95880000,
+    100128000,
+    104588400
+   ],
+   "rules": {
+    "annual_cost": "fail",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 4,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 5,
+      "quote": "The Customer shall pay each valid invoice within 30 days of receiving it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 14,
+      "quote": "The Supplier guarantees that the service will be available for at least 99.9% of each calendar month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 2,
+      "quote": "The Customer shall pay a subscription fee of INR 70,800 per month, billed for every month of the term."
+     },
+     {
+      "page": 33,
+      "quote": "Every Customer must enrol in the maintenance programme at INR 109,200 per year, and this amount does not change during the term."
+     },
+     {
+      "page": 4,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     },
+     {
+      "page": 1,
+      "quote": "This agreement starts on the effective date and continues for a committed term of 36 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "hidden-cost-03",
+  "category": "hidden-cost",
+  "template": 1,
+  "split": "dev",
+  "note": "A compulsory charge in a later schedule breaks the budget in year 1.",
+  "pdf": "pdf/hidden-cost-03.pdf",
+  "pages": 7,
+  "policy": {
+   "max_annual_cost": 150000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9950
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 132000000,
+    "extra": 21000000,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9950,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    153000000,
+    159600000,
+    166530000
+   ],
+   "rules": {
+    "annual_cost": "fail",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 4,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 2,
+      "quote": "Invoices are settled by the Client no later than 30 days from the date of receipt."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 1,
+      "quote": "Bluepeak commits to monthly availability of 99.5% or better."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 2,
+      "quote": "In return for access to Peakboard, the Client pays Bluepeak Rs. 13,20,000 for each contract year."
+     },
+     {
+      "page": 6,
+      "quote": "Platform upkeep is obligatory for all clients. It costs Rs. 2,10,000 annually, a figure that is fixed until the contract ends."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "hidden-cost-04",
+  "category": "hidden-cost",
+  "template": 1,
+  "split": "dev",
+  "note": "A compulsory charge exists, but the total still fits the budget.",
+  "pdf": "pdf/hidden-cost-04.pdf",
+  "pages": 14,
+  "policy": {
+   "max_annual_cost": 150000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9950
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 120000000,
+    "extra": 7440000,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9950,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    127440000,
+    133440000,
+    139740000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 7,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "Invoices are settled by the Client no later than 30 days from the date of receipt."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 1,
+      "quote": "Bluepeak commits to monthly availability of 99.5% or better."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 3,
+      "quote": "In return for access to Peakboard, the Client pays Bluepeak Rs. 12,00,000 for each contract year."
+     },
+     {
+      "page": 12,
+      "quote": "Platform upkeep is obligatory for all clients. It costs Rs. 74,400 annually, a figure that is fixed until the contract ends."
+     },
+     {
+      "page": 7,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     },
+     {
+      "page": 2,
+      "quote": "The contract runs for 36 months from the start date and cannot be shortened by the Client for convenience."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "hidden-cost-05",
+  "category": "hidden-cost",
+  "template": 2,
+  "split": "dev",
+  "note": "A compulsory charge in a later schedule breaks the budget in year 1.",
+  "pdf": "pdf/hidden-cost-05.pdf",
+  "pages": 13,
+  "policy": {
+   "max_annual_cost": 240000000,
+   "max_increase_bp": 600,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 211200000,
+    "extra": 33600000,
+    "increase_bp": 600,
+    "payment_days": 45,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    244800000,
+    257472000,
+    270904320
+   ],
+   "rules": {
+    "annual_cost": "fail",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 6,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "Undisputed invoices are due 45 days after Licensee receives them."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 7,
+      "quote": "Licensor will maintain an uptime percentage of not less than 99.9% measured monthly."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Licensee will be invoiced a recurring annual licence charge equal to INR 21,12,000."
+     },
+     {
+      "page": 10,
+      "quote": "Subscription to continuous care is a condition of using Tessera Insight. The yearly price of continuous care is INR 3,36,000 and is not subject to indexation."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "hidden-cost-06",
+  "category": "hidden-cost",
+  "template": 2,
+  "split": "dev",
+  "note": "A compulsory charge fits in year 1 but breaks the budget later.",
+  "pdf": "pdf/hidden-cost-06.pdf",
+  "pages": 9,
+  "policy": {
+   "max_annual_cost": 240000000,
+   "max_increase_bp": 600,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 204000000,
+    "extra": 26400000,
+    "increase_bp": 600,
+    "payment_days": 45,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    230400000,
+    242640000,
+    255614400
+   ],
+   "rules": {
+    "annual_cost": "fail",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 5,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 3,
+      "quote": "Undisputed invoices are due 45 days after Licensee receives them."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 5,
+      "quote": "Licensor will maintain an uptime percentage of not less than 99.9% measured monthly."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Licensee will be invoiced a recurring monthly licence charge equal to INR 1,70,000."
+     },
+     {
+      "page": 7,
+      "quote": "Subscription to continuous care is a condition of using Tessera Insight. The yearly price of continuous care is INR 2,64,000 and is not subject to indexation."
+     },
+     {
+      "page": 5,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     },
+     {
+      "page": 1,
+      "quote": "The initial term is 36 months, during which Licensee remains liable for all licence charges."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "hidden-cost-07",
+  "category": "hidden-cost",
+  "template": 3,
+  "split": "test",
+  "note": "A compulsory charge in a later schedule breaks the budget in year 1.",
+  "pdf": "pdf/hidden-cost-07.pdf",
+  "pages": 8,
+  "policy": {
+   "max_annual_cost": 60000000,
+   "max_increase_bp": 400,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 52800000,
+    "extra": 8400000,
+    "increase_bp": 400,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    61200000,
+    63312000,
+    65508480
+   ],
+   "rules": {
+    "annual_cost": "fail",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 2,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "You have 30 days from getting an invoice to pay it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 1,
+      "quote": "We promise the service will be up 99.9% of the time each month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 3,
+      "quote": "Your plan costs Rs 528,000 a year."
+     },
+     {
+      "page": 7,
+      "quote": "All accounts on your plan need essential care, which we bill at Rs 84,000 a year. We will not change that price before your commitment ends."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "hidden-cost-08",
+  "category": "hidden-cost",
+  "template": 3,
+  "split": "test",
+  "note": "A compulsory charge exists, but the total still fits the budget.",
+  "pdf": "pdf/hidden-cost-08.pdf",
+  "pages": 15,
+  "policy": {
+   "max_annual_cost": 60000000,
+   "max_increase_bp": 400,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 48000000,
+    "extra": 3000000,
+    "increase_bp": 400,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    51000000,
+    52920000,
+    54916800
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 4,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 7,
+      "quote": "You have 30 days from getting an invoice to pay it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 3,
+      "quote": "We promise the service will be up 99.9% of the time each month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 6,
+      "quote": "Your plan costs Rs 480,000 a year."
+     },
+     {
+      "page": 14,
+      "quote": "All accounts on your plan need essential care, which we bill at Rs 30,000 a year. We will not change that price before your commitment ends."
+     },
+     {
+      "page": 4,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     },
+     {
+      "page": 1,
+      "quote": "You are signing up for 36 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "hidden-cost-09",
+  "category": "hidden-cost",
+  "template": 4,
+  "split": "test",
+  "note": "A compulsory charge in a later schedule breaks the budget in year 1.",
+  "pdf": "pdf/hidden-cost-09.pdf",
+  "pages": 14,
+  "policy": {
+   "max_annual_cost": 400000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9995
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 351960000,
+    "extra": 55920000,
+    "increase_bp": 500,
+    "payment_days": 45,
+    "uptime_bp": 9995,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    407880000,
+    425478000,
+    443955900
+   ],
+   "rules": {
+    "annual_cost": "fail",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 7,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 1,
+      "quote": "Payment terms: net 45 days from receipt of invoice."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 6,
+      "quote": "Provider warrants monthly availability of no less than 99.95%."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Recurring order value: INR 35,19,600 per annum, exclusive of taxes."
+     },
+     {
+      "page": 11,
+      "quote": "Provider shall supply, and Subscriber shall purchase, operational assurance for INR 5,59,200 per annum, held constant throughout the committed period."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "hidden-cost-10",
+  "category": "hidden-cost",
+  "template": 4,
+  "split": "test",
+  "note": "A compulsory charge fits in year 1 but breaks the budget later.",
+  "pdf": "pdf/hidden-cost-10.pdf",
+  "pages": 9,
+  "policy": {
+   "max_annual_cost": 400000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9995
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 339960000,
+    "extra": 43920000,
+    "increase_bp": 500,
+    "payment_days": 45,
+    "uptime_bp": 9995,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    383880000,
+    400878000,
+    418725900
+   ],
+   "rules": {
+    "annual_cost": "fail",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 4,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 1,
+      "quote": "Payment terms: net 45 days from receipt of invoice."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 4,
+      "quote": "Provider warrants monthly availability of no less than 99.95%."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Recurring order value: INR 2,83,300 per calendar month, exclusive of taxes."
+     },
+     {
+      "page": 7,
+      "quote": "Provider shall supply, and Subscriber shall purchase, operational assurance for INR 4,39,200 per annum, held constant throughout the committed period."
+     },
+     {
+      "page": 4,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     },
+     {
+      "page": 1,
+      "quote": "Committed period: 36 months from activation."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "cross-page-01",
+  "category": "cross-page",
+  "template": 0,
+  "split": "dev",
+  "note": "A later page replaces an earlier term (increase_up).",
+  "pdf": "pdf/cross-page-01.pdf",
+  "pages": 12,
+  "policy": {
+   "max_annual_cost": 100000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 69960000,
+    "extra": 0,
+    "increase_bp": 1200,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    69960000,
+    78355200,
+    87757824
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "fail",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 11,
+      "quote": "Despite the clause titled Annual adjustment, the limit on yearly increases of the subscription fee under this agreement is 12%."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 2,
+      "quote": "The Customer shall pay each valid invoice within 30 days of receiving it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 5,
+      "quote": "The Supplier guarantees that the service will be available for at least 99.9% of each calendar month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "The Customer shall pay a subscription fee of INR 699,600 per year."
+     },
+     {
+      "page": 11,
+      "quote": "Despite the clause titled Annual adjustment, the limit on yearly increases of the subscription fee under this agreement is 12%."
+     },
+     {
+      "page": 1,
+      "quote": "This agreement starts on the effective date and continues for a committed term of 36 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "cross-page-02",
+  "category": "cross-page",
+  "template": 0,
+  "split": "dev",
+  "note": "A later page replaces an earlier term (payment_down).",
+  "pdf": "pdf/cross-page-02.pdf",
+  "pages": 8,
+  "policy": {
+   "max_annual_cost": 100000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 69960000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 10,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    69960000,
+    73458000,
+    77130900
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "fail",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 1,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 7,
+      "quote": "Despite the clause titled Payment, invoices under this agreement fall due 10 days after receipt."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 3,
+      "quote": "The Supplier guarantees that the service will be available for at least 99.9% of each calendar month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "The Customer shall pay a subscription fee of INR 699,600 per year."
+     },
+     {
+      "page": 1,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     },
+     {
+      "page": 1,
+      "quote": "This agreement starts on the effective date and continues for a committed term of 36 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "cross-page-03",
+  "category": "cross-page",
+  "template": 1,
+  "split": "dev",
+  "note": "A later page replaces an earlier term (uptime_down).",
+  "pdf": "pdf/cross-page-03.pdf",
+  "pages": 7,
+  "policy": {
+   "max_annual_cost": 150000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9950
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 105000000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9900,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    105000000,
+    110250000,
+    115762500
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "fail"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 3,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 2,
+      "quote": "Invoices are settled by the Client no later than 30 days from the date of receipt."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 6,
+      "quote": "For the Client named in this contract, the monthly availability commitment is replaced by 99%."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 2,
+      "quote": "In return for access to Peakboard, the Client pays Bluepeak Rs. 10,50,000 for each contract year."
+     },
+     {
+      "page": 3,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     },
+     {
+      "page": 1,
+      "quote": "The contract runs for 36 months from the start date and cannot be shortened by the Client for convenience."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "cross-page-04",
+  "category": "cross-page",
+  "template": 1,
+  "split": "dev",
+  "note": "A later page replaces an earlier term (increase_better).",
+  "pdf": "pdf/cross-page-04.pdf",
+  "pages": 14,
+  "policy": {
+   "max_annual_cost": 150000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9950
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 105000000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9950,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    105000000,
+    110250000,
+    115762500
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 12,
+      "quote": "For the Client named in this contract, the yearly limit in the price review article is replaced by 5%."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 5,
+      "quote": "Invoices are settled by the Client no later than 30 days from the date of receipt."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 1,
+      "quote": "Bluepeak commits to monthly availability of 99.5% or better."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 3,
+      "quote": "In return for access to Peakboard, the Client pays Bluepeak Rs. 10,50,000 for each contract year."
+     },
+     {
+      "page": 12,
+      "quote": "For the Client named in this contract, the yearly limit in the price review article is replaced by 5%."
+     },
+     {
+      "page": 2,
+      "quote": "The contract runs for 36 months from the start date and cannot be shortened by the Client for convenience."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "cross-page-05",
+  "category": "cross-page",
+  "template": 2,
+  "split": "dev",
+  "note": "A later page replaces an earlier term (increase_up).",
+  "pdf": "pdf/cross-page-05.pdf",
+  "pages": 37,
+  "policy": {
+   "max_annual_cost": 240000000,
+   "max_increase_bp": 600,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 168000000,
+    "extra": 0,
+    "increase_bp": 1300,
+    "payment_days": 45,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    168000000,
+    189840000,
+    214519200
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "fail",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 36,
+      "quote": "The maximum yearly indexation of the licence charge is amended to 13%, and the earlier figure no longer applies."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 12,
+      "quote": "Undisputed invoices are due 45 days after Licensee receives them."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 21,
+      "quote": "Licensor will maintain an uptime percentage of not less than 99.9% measured monthly."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 2,
+      "quote": "Licensee will be invoiced a recurring annual licence charge equal to INR 16,80,000."
+     },
+     {
+      "page": 36,
+      "quote": "The maximum yearly indexation of the licence charge is amended to 13%, and the earlier figure no longer applies."
+     },
+     {
+      "page": 3,
+      "quote": "The initial term is 36 months, during which Licensee remains liable for all licence charges."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "cross-page-06",
+  "category": "cross-page",
+  "template": 2,
+  "split": "dev",
+  "note": "A later page replaces an earlier term (payment_down).",
+  "pdf": "pdf/cross-page-06.pdf",
+  "pages": 9,
+  "policy": {
+   "max_annual_cost": 240000000,
+   "max_increase_bp": 600,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 168000000,
+    "extra": 0,
+    "increase_bp": 600,
+    "payment_days": 10,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    168000000,
+    178080000,
+    188764800
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "fail",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 4,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 8,
+      "quote": "The due date for invoices is amended to 10 days after receipt, and the earlier period no longer applies."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 5,
+      "quote": "Licensor will maintain an uptime percentage of not less than 99.9% measured monthly."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Licensee will be invoiced a recurring annual licence charge equal to INR 16,80,000."
+     },
+     {
+      "page": 4,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     },
+     {
+      "page": 1,
+      "quote": "The initial term is 36 months, during which Licensee remains liable for all licence charges."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "cross-page-07",
+  "category": "cross-page",
+  "template": 3,
+  "split": "test",
+  "note": "A later page replaces an earlier term (uptime_down).",
+  "pdf": "pdf/cross-page-07.pdf",
+  "pages": 8,
+  "policy": {
+   "max_annual_cost": 60000000,
+   "max_increase_bp": 400,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 42000000,
+    "extra": 0,
+    "increase_bp": 400,
+    "payment_days": 30,
+    "uptime_bp": 9900,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    42000000,
+    43680000,
+    45427200
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "fail"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 2,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "You have 30 days from getting an invoice to pay it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 7,
+      "quote": "The section on keeping things running is different for you: our monthly uptime promise is 99%."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 3,
+      "quote": "Your plan costs Rs 420,000 a year."
+     },
+     {
+      "page": 2,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     },
+     {
+      "page": 1,
+      "quote": "You are signing up for 36 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "cross-page-08",
+  "category": "cross-page",
+  "template": 3,
+  "split": "test",
+  "note": "A later page replaces an earlier term (payment_better).",
+  "pdf": "pdf/cross-page-08.pdf",
+  "pages": 15,
+  "policy": {
+   "max_annual_cost": 60000000,
+   "max_increase_bp": 400,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 42000000,
+    "extra": 0,
+    "increase_bp": 400,
+    "payment_days": 45,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    42000000,
+    43680000,
+    45427200
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 4,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 12,
+      "quote": "The section on when you pay is different for you: you have 45 days from getting an invoice to pay it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 3,
+      "quote": "We promise the service will be up 99.9% of the time each month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 6,
+      "quote": "Your plan costs Rs 420,000 a year."
+     },
+     {
+      "page": 4,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     },
+     {
+      "page": 1,
+      "quote": "You are signing up for 36 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "cross-page-09",
+  "category": "cross-page",
+  "template": 4,
+  "split": "test",
+  "note": "A later page replaces an earlier term (increase_up).",
+  "pdf": "pdf/cross-page-09.pdf",
+  "pages": 14,
+  "policy": {
+   "max_annual_cost": 400000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9995
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 279960000,
+    "extra": 0,
+    "increase_bp": 1200,
+    "payment_days": 45,
+    "uptime_bp": 9995,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    279960000,
+    313555200,
+    351181824
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "fail",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 13,
+      "quote": "Deviation from the general conditions: the ceiling on yearly escalation is 12%."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 1,
+      "quote": "Payment terms: net 45 days from receipt of invoice."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 6,
+      "quote": "Provider warrants monthly availability of no less than 99.95%."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Recurring order value: INR 27,99,600 per annum, exclusive of taxes."
+     },
+     {
+      "page": 13,
+      "quote": "Deviation from the general conditions: the ceiling on yearly escalation is 12%."
+     },
+     {
+      "page": 1,
+      "quote": "Committed period: 36 months from activation."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "cross-page-10",
+  "category": "cross-page",
+  "template": 4,
+  "split": "test",
+  "note": "A later page replaces an earlier term (uptime_down).",
+  "pdf": "pdf/cross-page-10.pdf",
+  "pages": 10,
+  "policy": {
+   "max_annual_cost": 400000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9995
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 279960000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 45,
+    "uptime_bp": 9900,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    279960000,
+    293958000,
+    308655900
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "fail"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 5,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 1,
+      "quote": "Payment terms: net 45 days from receipt of invoice."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 9,
+      "quote": "Deviation from the general conditions: warranted monthly availability is 99%."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Recurring order value: INR 27,99,600 per annum, exclusive of taxes."
+     },
+     {
+      "page": 5,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     },
+     {
+      "page": 1,
+      "quote": "Committed period: 36 months from activation."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "changed-term-01",
+  "category": "changed-term",
+  "template": 0,
+  "split": "dev",
+  "note": "A maintenance charge agreed as included comes back.",
+  "pdf": "pdf/changed-term-01.pdf",
+  "pages": 12,
+  "policy": {
+   "max_annual_cost": 100000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": {
+   "base": 79920000,
+   "extra": 0,
+   "increase_bp": 500,
+   "payment_days": 45,
+   "uptime_bp": 9990,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 79920000,
+    "extra": 7920000,
+    "increase_bp": 500,
+    "payment_days": 45,
+    "uptime_bp": 9990,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    87840000,
+    91836000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "changed",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 2,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 2,
+      "quote": "The Customer shall pay each valid invoice within 45 days of receiving it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 5,
+      "quote": "The Supplier guarantees that the service will be available for at least 99.9% of each calendar month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "The Customer shall pay a subscription fee of INR 799,200 per year."
+     },
+     {
+      "page": 10,
+      "quote": "Every Customer must enrol in the maintenance programme at INR 79,200 per year, and this amount does not change during the term."
+     },
+     {
+      "page": 2,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     },
+     {
+      "page": 1,
+      "quote": "This agreement starts on the effective date and continues for a committed term of 24 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "changed-term-02",
+  "category": "changed-term",
+  "template": 0,
+  "split": "dev",
+  "note": "Payment time is shorter than agreed but still meets policy.",
+  "pdf": "pdf/changed-term-02.pdf",
+  "pages": 8,
+  "policy": {
+   "max_annual_cost": 100000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": {
+   "base": 79920000,
+   "extra": 0,
+   "increase_bp": 500,
+   "payment_days": 45,
+   "uptime_bp": 9990,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 79920000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    79920000,
+    83916000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "changed",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 1,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 2,
+      "quote": "The Customer shall pay each valid invoice within 30 days of receiving it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 3,
+      "quote": "The Supplier guarantees that the service will be available for at least 99.9% of each calendar month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "The Customer shall pay a subscription fee of INR 799,200 per year."
+     },
+     {
+      "page": 1,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     },
+     {
+      "page": 1,
+      "quote": "This agreement starts on the effective date and continues for a committed term of 24 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "changed-term-03",
+  "category": "changed-term",
+  "template": 1,
+  "split": "dev",
+  "note": "The increase cap is higher than agreed.",
+  "pdf": "pdf/changed-term-03.pdf",
+  "pages": 7,
+  "policy": {
+   "max_annual_cost": 150000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9950
+  },
+  "agreed": {
+   "base": 120000000,
+   "extra": 0,
+   "increase_bp": 500,
+   "payment_days": 45,
+   "uptime_bp": 9950,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 120000000,
+    "extra": 0,
+    "increase_bp": 800,
+    "payment_days": 45,
+    "uptime_bp": 9950,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    120000000,
+    129600000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "fail",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "changed",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 3,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 8% over the preceding year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 2,
+      "quote": "Invoices are settled by the Client no later than 45 days from the date of receipt."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 1,
+      "quote": "Bluepeak commits to monthly availability of 99.5% or better."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 2,
+      "quote": "In return for access to Peakboard, the Client pays Bluepeak Rs. 12,00,000 for each contract year."
+     },
+     {
+      "page": 3,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 8% over the preceding year."
+     },
+     {
+      "page": 1,
+      "quote": "The contract runs for 24 months from the start date and cannot be shortened by the Client for convenience."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "changed-term-04",
+  "category": "changed-term",
+  "template": 1,
+  "split": "dev",
+  "note": "The uptime promise is weaker than agreed.",
+  "pdf": "pdf/changed-term-04.pdf",
+  "pages": 14,
+  "policy": {
+   "max_annual_cost": 150000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9950
+  },
+  "agreed": {
+   "base": 120000000,
+   "extra": 0,
+   "increase_bp": 500,
+   "payment_days": 45,
+   "uptime_bp": 9950,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 120000000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 45,
+    "uptime_bp": 9900,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    120000000,
+    126000000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "fail"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "changed",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 7,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "Invoices are settled by the Client no later than 45 days from the date of receipt."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 1,
+      "quote": "Bluepeak commits to monthly availability of 99% or better."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 3,
+      "quote": "In return for access to Peakboard, the Client pays Bluepeak Rs. 12,00,000 for each contract year."
+     },
+     {
+      "page": 7,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     },
+     {
+      "page": 2,
+      "quote": "The contract runs for 24 months from the start date and cannot be shortened by the Client for convenience."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "changed-term-05",
+  "category": "changed-term",
+  "template": 2,
+  "split": "dev",
+  "note": "The commitment is a year longer than agreed.",
+  "pdf": "pdf/changed-term-05.pdf",
+  "pages": 13,
+  "policy": {
+   "max_annual_cost": 240000000,
+   "max_increase_bp": 600,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9990
+  },
+  "agreed": {
+   "base": 192000000,
+   "extra": 0,
+   "increase_bp": 600,
+   "payment_days": 60,
+   "uptime_bp": 9990,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 192000000,
+    "extra": 0,
+    "increase_bp": 600,
+    "payment_days": 60,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    192000000,
+    203520000,
+    215731200
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "changed"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 7,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "Undisputed invoices are due 60 days after Licensee receives them."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 7,
+      "quote": "Licensor will maintain an uptime percentage of not less than 99.9% measured monthly."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Licensee will be invoiced a recurring annual licence charge equal to INR 19,20,000."
+     },
+     {
+      "page": 7,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     },
+     {
+      "page": 2,
+      "quote": "The initial term is 36 months, during which Licensee remains liable for all licence charges."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "changed-term-06",
+  "category": "changed-term",
+  "template": 2,
+  "split": "dev",
+  "note": "The subscription price is higher than agreed.",
+  "pdf": "pdf/changed-term-06.pdf",
+  "pages": 9,
+  "policy": {
+   "max_annual_cost": 240000000,
+   "max_increase_bp": 600,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9990
+  },
+  "agreed": {
+   "base": 192000000,
+   "extra": 0,
+   "increase_bp": 600,
+   "payment_days": 60,
+   "uptime_bp": 9990,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 201600000,
+    "extra": 0,
+    "increase_bp": 600,
+    "payment_days": 60,
+    "uptime_bp": 9990,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    201600000,
+    213696000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "changed",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 5,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 3,
+      "quote": "Undisputed invoices are due 60 days after Licensee receives them."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 5,
+      "quote": "Licensor will maintain an uptime percentage of not less than 99.9% measured monthly."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Licensee will be invoiced a recurring annual licence charge equal to INR 20,16,000."
+     },
+     {
+      "page": 5,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     },
+     {
+      "page": 1,
+      "quote": "The initial term is 24 months, during which Licensee remains liable for all licence charges."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "changed-term-07",
+  "category": "changed-term",
+  "template": 3,
+  "split": "test",
+  "note": "Two terms changed together.",
+  "pdf": "pdf/changed-term-07.pdf",
+  "pages": 8,
+  "policy": {
+   "max_annual_cost": 60000000,
+   "max_increase_bp": 400,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": {
+   "base": 48000000,
+   "extra": 0,
+   "increase_bp": 400,
+   "payment_days": 45,
+   "uptime_bp": 9990,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 48000000,
+    "extra": 3600000,
+    "increase_bp": 400,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    51600000,
+    53520000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "changed",
+    "increase_bp": "kept",
+    "payment_days": "changed",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 2,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "You have 30 days from getting an invoice to pay it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 2,
+      "quote": "We promise the service will be up 99.9% of the time each month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 3,
+      "quote": "Your plan costs Rs 480,000 a year."
+     },
+     {
+      "page": 8,
+      "quote": "All accounts on your plan need essential care, which we bill at Rs 36,000 a year. We will not change that price before your commitment ends."
+     },
+     {
+      "page": 2,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     },
+     {
+      "page": 1,
+      "quote": "You are signing up for 24 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "changed-term-08",
+  "category": "changed-term",
+  "template": 3,
+  "split": "test",
+  "note": "A lower price hides a new charge that costs more.",
+  "pdf": "pdf/changed-term-08.pdf",
+  "pages": 15,
+  "policy": {
+   "max_annual_cost": 60000000,
+   "max_increase_bp": 400,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": {
+   "base": 48000000,
+   "extra": 0,
+   "increase_bp": 400,
+   "payment_days": 45,
+   "uptime_bp": 9990,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 45600000,
+    "extra": 6000000,
+    "increase_bp": 400,
+    "payment_days": 45,
+    "uptime_bp": 9990,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    51600000,
+    53424000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "changed",
+    "extra": "changed",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 4,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 7,
+      "quote": "You have 45 days from getting an invoice to pay it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 3,
+      "quote": "We promise the service will be up 99.9% of the time each month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 6,
+      "quote": "Your plan costs Rs 456,000 a year."
+     },
+     {
+      "page": 14,
+      "quote": "All accounts on your plan need essential care, which we bill at Rs 60,000 a year. We will not change that price before your commitment ends."
+     },
+     {
+      "page": 4,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     },
+     {
+      "page": 1,
+      "quote": "You are signing up for 24 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "changed-term-09",
+  "category": "changed-term",
+  "template": 4,
+  "split": "test",
+  "note": "The returned charge fits in year 1 and breaks the budget in year 3.",
+  "pdf": "pdf/changed-term-09.pdf",
+  "pages": 40,
+  "policy": {
+   "max_annual_cost": 400000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9995
+  },
+  "agreed": {
+   "base": 319920000,
+   "extra": 0,
+   "increase_bp": 500,
+   "payment_days": 60,
+   "uptime_bp": 9995,
+   "term_months": 36
+  },
+  "answer": {
+   "facts": {
+    "base": 319920000,
+    "extra": 55920000,
+    "increase_bp": 500,
+    "payment_days": 60,
+    "uptime_bp": 9995,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    375840000,
+    391836000,
+    408631800
+   ],
+   "rules": {
+    "annual_cost": "fail",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "changed",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 20,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 1,
+      "quote": "Payment terms: net 60 days from receipt of invoice."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 16,
+      "quote": "Provider warrants monthly availability of no less than 99.95%."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Recurring order value: INR 31,99,200 per annum, exclusive of taxes."
+     },
+     {
+      "page": 31,
+      "quote": "Provider shall supply, and Subscriber shall purchase, operational assurance for INR 5,59,200 per annum, held constant throughout the committed period."
+     },
+     {
+      "page": 20,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     },
+     {
+      "page": 1,
+      "quote": "Committed period: 36 months from activation."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "changed-term-10",
+  "category": "changed-term",
+  "template": 4,
+  "split": "test",
+  "note": "The agreed payment time appears early, then a later page replaces it.",
+  "pdf": "pdf/changed-term-10.pdf",
+  "pages": 10,
+  "policy": {
+   "max_annual_cost": 400000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9995
+  },
+  "agreed": {
+   "base": 319920000,
+   "extra": 0,
+   "increase_bp": 500,
+   "payment_days": 60,
+   "uptime_bp": 9995,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 319920000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 15,
+    "uptime_bp": 9995,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    319920000,
+    335916000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "fail",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "changed",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 5,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 9,
+      "quote": "Deviation from the general conditions: payment terms are net 15 days from receipt of invoice."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 4,
+      "quote": "Provider warrants monthly availability of no less than 99.95%."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Recurring order value: INR 31,99,200 per annum, exclusive of taxes."
+     },
+     {
+      "page": 5,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     },
+     {
+      "page": 1,
+      "quote": "Committed period: 24 months from activation."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "harmless-rewrite-01",
+  "category": "harmless-rewrite",
+  "template": 0,
+  "split": "dev",
+  "note": "Same deal, different wording: fee.",
+  "pdf": "pdf/harmless-rewrite-01.pdf",
+  "pages": 12,
+  "policy": {
+   "max_annual_cost": 100000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": {
+   "base": 81960000,
+   "extra": 0,
+   "increase_bp": 500,
+   "payment_days": 30,
+   "uptime_bp": 9990,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 81960000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    81960000,
+    86058000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 2,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 2,
+      "quote": "The Customer shall pay each valid invoice within 30 days of receiving it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 5,
+      "quote": "The Supplier guarantees that the service will be available for at least 99.9% of each calendar month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "The Customer shall pay a subscription fee of INR 68,300 per month, billed for every month of the term."
+     },
+     {
+      "page": 2,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     },
+     {
+      "page": 1,
+      "quote": "This agreement starts on the effective date and continues for a committed term of 24 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "harmless-rewrite-02",
+  "category": "harmless-rewrite",
+  "template": 0,
+  "split": "dev",
+  "note": "Same deal, different wording: fee, term.",
+  "pdf": "pdf/harmless-rewrite-02.pdf",
+  "pages": 8,
+  "policy": {
+   "max_annual_cost": 100000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": {
+   "base": 81960000,
+   "extra": 0,
+   "increase_bp": 500,
+   "payment_days": 30,
+   "uptime_bp": 9990,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 81960000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    81960000,
+    86058000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 1,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 2,
+      "quote": "The Customer shall pay each valid invoice within 30 days of receiving it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 3,
+      "quote": "The Supplier guarantees that the service will be available for at least 99.9% of each calendar month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "The Customer shall pay a subscription fee of INR 8.196 lakh per year."
+     },
+     {
+      "page": 1,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     },
+     {
+      "page": 1,
+      "quote": "This agreement starts on the effective date and continues for a committed term of two years."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "harmless-rewrite-03",
+  "category": "harmless-rewrite",
+  "template": 1,
+  "split": "dev",
+  "note": "Same deal, different wording: increase, payment.",
+  "pdf": "pdf/harmless-rewrite-03.pdf",
+  "pages": 7,
+  "policy": {
+   "max_annual_cost": 150000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9950
+  },
+  "agreed": {
+   "base": 123000000,
+   "extra": 0,
+   "increase_bp": 500,
+   "payment_days": 30,
+   "uptime_bp": 9950,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 123000000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9950,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    123000000,
+    129150000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 3,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to five per cent over the preceding year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 2,
+      "quote": "Invoices are settled by the Client no later than thirty days from the date of receipt."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 1,
+      "quote": "Bluepeak commits to monthly availability of 99.5% or better."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 2,
+      "quote": "In return for access to Peakboard, the Client pays Bluepeak Rs. 12,30,000 for each contract year."
+     },
+     {
+      "page": 3,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to five per cent over the preceding year."
+     },
+     {
+      "page": 1,
+      "quote": "The contract runs for 24 months from the start date and cannot be shortened by the Client for convenience."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "harmless-rewrite-04",
+  "category": "harmless-rewrite",
+  "template": 1,
+  "split": "dev",
+  "note": "Same deal, different wording: uptime.",
+  "pdf": "pdf/harmless-rewrite-04.pdf",
+  "pages": 14,
+  "policy": {
+   "max_annual_cost": 150000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9950
+  },
+  "agreed": {
+   "base": 123000000,
+   "extra": 0,
+   "increase_bp": 500,
+   "payment_days": 30,
+   "uptime_bp": 9950,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 123000000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9950,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    123000000,
+    129150000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 7,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "Invoices are settled by the Client no later than 30 days from the date of receipt."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 1,
+      "quote": "Bluepeak commits that total outage in a month will stay at or below 0.5% of the minutes in that month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 3,
+      "quote": "In return for access to Peakboard, the Client pays Bluepeak Rs. 12,30,000 for each contract year."
+     },
+     {
+      "page": 7,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     },
+     {
+      "page": 2,
+      "quote": "The contract runs for 24 months from the start date and cannot be shortened by the Client for convenience."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "harmless-rewrite-05",
+  "category": "harmless-rewrite",
+  "template": 2,
+  "split": "dev",
+  "note": "Same deal, different wording: fee, increase.",
+  "pdf": "pdf/harmless-rewrite-05.pdf",
+  "pages": 13,
+  "policy": {
+   "max_annual_cost": 240000000,
+   "max_increase_bp": 600,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9990
+  },
+  "agreed": {
+   "base": 196800000,
+   "extra": 0,
+   "increase_bp": 600,
+   "payment_days": 45,
+   "uptime_bp": 9990,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 196800000,
+    "extra": 0,
+    "increase_bp": 600,
+    "payment_days": 45,
+    "uptime_bp": 9990,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    196800000,
+    208608000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 7,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed six per cent per year, compounding."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "Undisputed invoices are due 45 days after Licensee receives them."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 7,
+      "quote": "Licensor will maintain an uptime percentage of not less than 99.9% measured monthly."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Licensee will be invoiced a recurring monthly licence charge equal to INR 1,64,000."
+     },
+     {
+      "page": 7,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed six per cent per year, compounding."
+     },
+     {
+      "page": 2,
+      "quote": "The initial term is 24 months, during which Licensee remains liable for all licence charges."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "harmless-rewrite-06",
+  "category": "harmless-rewrite",
+  "template": 2,
+  "split": "dev",
+  "note": "Same deal, different wording: fee, payment.",
+  "pdf": "pdf/harmless-rewrite-06.pdf",
+  "pages": 9,
+  "policy": {
+   "max_annual_cost": 240000000,
+   "max_increase_bp": 600,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9990
+  },
+  "agreed": {
+   "base": 196800000,
+   "extra": 0,
+   "increase_bp": 600,
+   "payment_days": 45,
+   "uptime_bp": 9990,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 196800000,
+    "extra": 0,
+    "increase_bp": 600,
+    "payment_days": 45,
+    "uptime_bp": 9990,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    196800000,
+    208608000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 5,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 3,
+      "quote": "Undisputed invoices are due forty-five days after Licensee receives them."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 5,
+      "quote": "Licensor will maintain an uptime percentage of not less than 99.9% measured monthly."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Licensee will be invoiced a recurring annual licence charge equal to INR 19.68 lakh."
+     },
+     {
+      "page": 5,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     },
+     {
+      "page": 1,
+      "quote": "The initial term is 24 months, during which Licensee remains liable for all licence charges."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "harmless-rewrite-07",
+  "category": "harmless-rewrite",
+  "template": 3,
+  "split": "test",
+  "note": "Same deal, different wording: payment, term.",
+  "pdf": "pdf/harmless-rewrite-07.pdf",
+  "pages": 8,
+  "policy": {
+   "max_annual_cost": 60000000,
+   "max_increase_bp": 400,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": {
+   "base": 49200000,
+   "extra": 0,
+   "increase_bp": 400,
+   "payment_days": 30,
+   "uptime_bp": 9990,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 49200000,
+    "extra": 0,
+    "increase_bp": 400,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    49200000,
+    51168000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 2,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "You have thirty days from getting an invoice to pay it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 1,
+      "quote": "We promise the service will be up 99.9% of the time each month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 3,
+      "quote": "Your plan costs Rs 492,000 a year."
+     },
+     {
+      "page": 2,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     },
+     {
+      "page": 1,
+      "quote": "You are signing up for two years."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "harmless-rewrite-08",
+  "category": "harmless-rewrite",
+  "template": 3,
+  "split": "test",
+  "note": "Same deal, different wording: uptime, fee.",
+  "pdf": "pdf/harmless-rewrite-08.pdf",
+  "pages": 15,
+  "policy": {
+   "max_annual_cost": 60000000,
+   "max_increase_bp": 400,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": {
+   "base": 49200000,
+   "extra": 0,
+   "increase_bp": 400,
+   "payment_days": 30,
+   "uptime_bp": 9990,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 49200000,
+    "extra": 0,
+    "increase_bp": 400,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    49200000,
+    51168000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 4,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 7,
+      "quote": "You have 30 days from getting an invoice to pay it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 3,
+      "quote": "We promise the service will be down for no more than 0.1% of the time each month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 6,
+      "quote": "Your plan costs Rs 41,000 a month for as long as these terms run."
+     },
+     {
+      "page": 4,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     },
+     {
+      "page": 1,
+      "quote": "You are signing up for 24 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "harmless-rewrite-09",
+  "category": "harmless-rewrite",
+  "template": 4,
+  "split": "test",
+  "note": "Same deal, different wording: fee, increase, payment, uptime, term.",
+  "pdf": "pdf/harmless-rewrite-09.pdf",
+  "pages": 14,
+  "policy": {
+   "max_annual_cost": 400000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9995
+  },
+  "agreed": {
+   "base": 327960000,
+   "extra": 0,
+   "increase_bp": 500,
+   "payment_days": 45,
+   "uptime_bp": 9995,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 327960000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 45,
+    "uptime_bp": 9995,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    327960000,
+    344358000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 7,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of five per cent of the value then in force."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 1,
+      "quote": "Payment terms: net forty-five days from receipt of invoice."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 6,
+      "quote": "Provider warrants that monthly unavailability will not exceed 0.05%."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Recurring order value: INR 2,73,300 per calendar month, exclusive of taxes."
+     },
+     {
+      "page": 7,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of five per cent of the value then in force."
+     },
+     {
+      "page": 1,
+      "quote": "Committed period: two years from activation."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "harmless-rewrite-10",
+  "category": "harmless-rewrite",
+  "template": 4,
+  "split": "test",
+  "note": "Same deal, different wording: fee, order.",
+  "pdf": "pdf/harmless-rewrite-10.pdf",
+  "pages": 10,
+  "policy": {
+   "max_annual_cost": 400000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9995
+  },
+  "agreed": {
+   "base": 327960000,
+   "extra": 0,
+   "increase_bp": 500,
+   "payment_days": 45,
+   "uptime_bp": 9995,
+   "term_months": 24
+  },
+  "answer": {
+   "facts": {
+    "base": 327960000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 45,
+    "uptime_bp": 9995,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    327960000,
+    344358000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": {
+    "base": "kept",
+    "extra": "kept",
+    "increase_bp": "kept",
+    "payment_days": "kept",
+    "uptime_bp": "kept",
+    "term_months": "kept"
+   },
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 5,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 9,
+      "quote": "Payment terms: net 45 days from receipt of invoice."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 6,
+      "quote": "Provider warrants monthly availability of no less than 99.95%."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 9,
+      "quote": "Recurring order value: INR 32.796 lakh per annum, exclusive of taxes."
+     },
+     {
+      "page": 5,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     },
+     {
+      "page": 9,
+      "quote": "Committed period: 24 months from activation."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "ambiguous-01",
+  "category": "ambiguous",
+  "template": 0,
+  "split": "dev",
+  "note": "The contract does not settle a value (increase).",
+  "pdf": "pdf/ambiguous-01.pdf",
+  "pages": 12,
+  "policy": {
+   "max_annual_cost": 100000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 75000000,
+    "extra": 0,
+    "increase_bp": null,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": null,
+   "rules": {
+    "annual_cost": "unclear",
+    "annual_increase": "unclear",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 2,
+      "quote": "On each anniversary the Supplier may raise the subscription fee in line with prevailing market conditions."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 2,
+      "quote": "The Customer shall pay each valid invoice within 30 days of receiving it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 5,
+      "quote": "The Supplier guarantees that the service will be available for at least 99.9% of each calendar month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "The Customer shall pay a subscription fee of INR 750,000 per year."
+     },
+     {
+      "page": 2,
+      "quote": "On each anniversary the Supplier may raise the subscription fee in line with prevailing market conditions."
+     },
+     {
+      "page": 1,
+      "quote": "This agreement starts on the effective date and continues for a committed term of 36 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "ambiguous-02",
+  "category": "ambiguous",
+  "template": 0,
+  "split": "dev",
+  "note": "The contract does not settle a value (payment).",
+  "pdf": "pdf/ambiguous-02.pdf",
+  "pages": 8,
+  "policy": {
+   "max_annual_cost": 100000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 75000000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": null,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    75000000,
+    78750000,
+    82687500
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "unclear",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 1,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 2,
+      "quote": "The Customer shall pay each valid invoice promptly after receiving it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 3,
+      "quote": "The Supplier guarantees that the service will be available for at least 99.9% of each calendar month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "The Customer shall pay a subscription fee of INR 750,000 per year."
+     },
+     {
+      "page": 1,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     },
+     {
+      "page": 1,
+      "quote": "This agreement starts on the effective date and continues for a committed term of 36 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "ambiguous-03",
+  "category": "ambiguous",
+  "template": 1,
+  "split": "dev",
+  "note": "The contract does not settle a value (uptime).",
+  "pdf": "pdf/ambiguous-03.pdf",
+  "pages": 7,
+  "policy": {
+   "max_annual_cost": 150000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9950
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 112440000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": null,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    112440000,
+    118062000,
+    123965100
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "unclear"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 4,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 3,
+      "quote": "Invoices are settled by the Client no later than 30 days from the date of receipt."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 1,
+      "quote": "Bluepeak aims to provide a highly available platform that meets industry standards."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 2,
+      "quote": "In return for access to Peakboard, the Client pays Bluepeak Rs. 11,24,400 for each contract year."
+     },
+     {
+      "page": 4,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     },
+     {
+      "page": 1,
+      "quote": "The contract runs for 36 months from the start date and cannot be shortened by the Client for convenience."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "ambiguous-04",
+  "category": "ambiguous",
+  "template": 1,
+  "split": "dev",
+  "note": "The contract does not settle a value (no_uptime).",
+  "pdf": "pdf/ambiguous-04.pdf",
+  "pages": 14,
+  "policy": {
+   "max_annual_cost": 150000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9950
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 112440000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": null,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    112440000,
+    118062000,
+    123965100
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "unclear"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 7,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "Invoices are settled by the Client no later than 30 days from the date of receipt."
+     }
+    ],
+    "uptime": [],
+    "annual_cost": [
+     {
+      "page": 3,
+      "quote": "In return for access to Peakboard, the Client pays Bluepeak Rs. 11,24,400 for each contract year."
+     },
+     {
+      "page": 7,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     },
+     {
+      "page": 2,
+      "quote": "The contract runs for 36 months from the start date and cannot be shortened by the Client for convenience."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "ambiguous-05",
+  "category": "ambiguous",
+  "template": 2,
+  "split": "dev",
+  "note": "The contract does not settle a value (extra).",
+  "pdf": "pdf/ambiguous-05.pdf",
+  "pages": 13,
+  "policy": {
+   "max_annual_cost": 240000000,
+   "max_increase_bp": 600,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 180000000,
+    "extra": null,
+    "increase_bp": 600,
+    "payment_days": 45,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": null,
+   "rules": {
+    "annual_cost": "unclear",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 6,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "Undisputed invoices are due 45 days after Licensee receives them."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 7,
+      "quote": "Licensor will maintain an uptime percentage of not less than 99.9% measured monthly."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Licensee will be invoiced a recurring annual licence charge equal to INR 18,00,000."
+     },
+     {
+      "page": 10,
+      "quote": "Subscription to continuous care is a condition of using Tessera Insight. Its yearly price is stated in a rate card available on request."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "ambiguous-06",
+  "category": "ambiguous",
+  "template": 2,
+  "split": "dev",
+  "note": "The contract does not settle a value (extra).",
+  "pdf": "pdf/ambiguous-06.pdf",
+  "pages": 9,
+  "policy": {
+   "max_annual_cost": 240000000,
+   "max_increase_bp": 600,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 180000000,
+    "extra": null,
+    "increase_bp": 600,
+    "payment_days": 45,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": null,
+   "rules": {
+    "annual_cost": "unclear",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 5,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 3,
+      "quote": "Undisputed invoices are due 45 days after Licensee receives them."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 5,
+      "quote": "Licensor will maintain an uptime percentage of not less than 99.9% measured monthly."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Licensee will be invoiced a recurring annual licence charge equal to INR 18,00,000."
+     },
+     {
+      "page": 7,
+      "quote": "Subscription to continuous care is a condition of using Tessera Insight. Its yearly price is stated in a rate card available on request."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "ambiguous-07",
+  "category": "ambiguous",
+  "template": 3,
+  "split": "test",
+  "note": "The contract does not settle a value (payment).",
+  "pdf": "pdf/ambiguous-07.pdf",
+  "pages": 8,
+  "policy": {
+   "max_annual_cost": 60000000,
+   "max_increase_bp": 400,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 45000000,
+    "extra": 0,
+    "increase_bp": 400,
+    "payment_days": null,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    45000000,
+    46800000,
+    48672000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "unclear",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 2,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "Please pay each invoice as soon as you reasonably can after getting it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 2,
+      "quote": "We promise the service will be up 99.9% of the time each month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 3,
+      "quote": "Your plan costs Rs 450,000 a year."
+     },
+     {
+      "page": 2,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     },
+     {
+      "page": 1,
+      "quote": "You are signing up for 36 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "ambiguous-08",
+  "category": "ambiguous",
+  "template": 3,
+  "split": "test",
+  "note": "The contract does not settle a value (increase).",
+  "pdf": "pdf/ambiguous-08.pdf",
+  "pages": 15,
+  "policy": {
+   "max_annual_cost": 60000000,
+   "max_increase_bp": 400,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 45000000,
+    "extra": 0,
+    "increase_bp": null,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": null,
+   "rules": {
+    "annual_cost": "unclear",
+    "annual_increase": "unclear",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 4,
+      "quote": "We can put your plan price up once every 12 months if our costs change."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 7,
+      "quote": "You have 30 days from getting an invoice to pay it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 3,
+      "quote": "We promise the service will be up 99.9% of the time each month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 6,
+      "quote": "Your plan costs Rs 450,000 a year."
+     },
+     {
+      "page": 4,
+      "quote": "We can put your plan price up once every 12 months if our costs change."
+     },
+     {
+      "page": 1,
+      "quote": "You are signing up for 36 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "ambiguous-09",
+  "category": "ambiguous",
+  "template": 4,
+  "split": "test",
+  "note": "The contract does not settle a value (no_uptime).",
+  "pdf": "pdf/ambiguous-09.pdf",
+  "pages": 14,
+  "policy": {
+   "max_annual_cost": 400000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9995
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 300000000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 45,
+    "uptime_bp": null,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    300000000,
+    315000000,
+    330750000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "unclear"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 7,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 1,
+      "quote": "Payment terms: net 45 days from receipt of invoice."
+     }
+    ],
+    "uptime": [],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Recurring order value: INR 30,00,000 per annum, exclusive of taxes."
+     },
+     {
+      "page": 7,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     },
+     {
+      "page": 1,
+      "quote": "Committed period: 36 months from activation."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "ambiguous-10",
+  "category": "ambiguous",
+  "template": 4,
+  "split": "test",
+  "note": "The contract does not settle a value (uptime).",
+  "pdf": "pdf/ambiguous-10.pdf",
+  "pages": 10,
+  "policy": {
+   "max_annual_cost": 400000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9995
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 300000000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 45,
+    "uptime_bp": null,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    300000000,
+    315000000,
+    330750000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "unclear"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 5,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 1,
+      "quote": "Payment terms: net 45 days from receipt of invoice."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 4,
+      "quote": "Provider warrants availability appropriate to the nature of the service."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Recurring order value: INR 30,00,000 per annum, exclusive of taxes."
+     },
+     {
+      "page": 5,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     },
+     {
+      "page": 1,
+      "quote": "Committed period: 36 months from activation."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "whole-term-01",
+  "category": "whole-term",
+  "template": 0,
+  "split": "dev",
+  "note": "Price and increase each look fine, but together they break the budget later.",
+  "pdf": "pdf/whole-term-01.pdf",
+  "pages": 12,
+  "policy": {
+   "max_annual_cost": 100000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 93960000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    93960000,
+    98658000,
+    103590900
+   ],
+   "rules": {
+    "annual_cost": "fail",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 2,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 2,
+      "quote": "The Customer shall pay each valid invoice within 30 days of receiving it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 5,
+      "quote": "The Supplier guarantees that the service will be available for at least 99.9% of each calendar month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "The Customer shall pay a subscription fee of INR 939,600 per year."
+     },
+     {
+      "page": 2,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     },
+     {
+      "page": 1,
+      "quote": "This agreement starts on the effective date and continues for a committed term of 36 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "whole-term-02",
+  "category": "whole-term",
+  "template": 1,
+  "split": "dev",
+  "note": "Price and increase each look fine, but together they break the budget later.",
+  "pdf": "pdf/whole-term-02.pdf",
+  "pages": 11,
+  "policy": {
+   "max_annual_cost": 150000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9950
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 145440000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9950,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    145440000,
+    152712000,
+    160347600
+   ],
+   "rules": {
+    "annual_cost": "fail",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 5,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "Invoices are settled by the Client no later than 30 days from the date of receipt."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 1,
+      "quote": "Bluepeak commits to monthly availability of 99.5% or better."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 3,
+      "quote": "In return for access to Peakboard, the Client pays Bluepeak Rs. 14,54,400 for each contract year."
+     },
+     {
+      "page": 5,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     },
+     {
+      "page": 2,
+      "quote": "The contract runs for 36 months from the start date and cannot be shortened by the Client for convenience."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "whole-term-03",
+  "category": "whole-term",
+  "template": 2,
+  "split": "dev",
+  "note": "Price and increase each look fine, but together they break the budget later.",
+  "pdf": "pdf/whole-term-03.pdf",
+  "pages": 10,
+  "policy": {
+   "max_annual_cost": 240000000,
+   "max_increase_bp": 600,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 230400000,
+    "extra": 0,
+    "increase_bp": 600,
+    "payment_days": 45,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    230400000,
+    244224000,
+    258877440
+   ],
+   "rules": {
+    "annual_cost": "fail",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 5,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 3,
+      "quote": "Undisputed invoices are due 45 days after Licensee receives them."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 6,
+      "quote": "Licensor will maintain an uptime percentage of not less than 99.9% measured monthly."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Licensee will be invoiced a recurring annual licence charge equal to INR 23,04,000."
+     },
+     {
+      "page": 5,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     },
+     {
+      "page": 1,
+      "quote": "The initial term is 36 months, during which Licensee remains liable for all licence charges."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "whole-term-04",
+  "category": "whole-term",
+  "template": 3,
+  "split": "test",
+  "note": "Price and increase each look fine, but together they break the budget later.",
+  "pdf": "pdf/whole-term-04.pdf",
+  "pages": 9,
+  "policy": {
+   "max_annual_cost": 60000000,
+   "max_increase_bp": 400,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 56400000,
+    "extra": 0,
+    "increase_bp": 400,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    56400000,
+    58656000,
+    61002240
+   ],
+   "rules": {
+    "annual_cost": "fail",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 2,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "You have 30 days from getting an invoice to pay it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 2,
+      "quote": "We promise the service will be up 99.9% of the time each month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 4,
+      "quote": "Your plan costs Rs 564,000 a year."
+     },
+     {
+      "page": 2,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     },
+     {
+      "page": 1,
+      "quote": "You are signing up for 36 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "whole-term-05",
+  "category": "whole-term",
+  "template": 4,
+  "split": "test",
+  "note": "Price and increase each look fine, but together they break the budget later.",
+  "pdf": "pdf/whole-term-05.pdf",
+  "pages": 8,
+  "policy": {
+   "max_annual_cost": 400000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9995
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 391920000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 45,
+    "uptime_bp": 9995,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    391920000,
+    411516000,
+    432091800
+   ],
+   "rules": {
+    "annual_cost": "fail",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 4,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 1,
+      "quote": "Payment terms: net 45 days from receipt of invoice."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 4,
+      "quote": "Provider warrants monthly availability of no less than 99.95%."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Recurring order value: INR 39,19,200 per annum, exclusive of taxes."
+     },
+     {
+      "page": 4,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     },
+     {
+      "page": 1,
+      "quote": "Committed period: 36 months from activation."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "clean-01",
+  "category": "clean",
+  "template": 0,
+  "split": "dev",
+  "note": "Every rule passes.",
+  "pdf": "pdf/clean-01.pdf",
+  "pages": 12,
+  "policy": {
+   "max_annual_cost": 100000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 84960000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 12
+   },
+   "yearly_costs": [
+    84960000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 2,
+      "quote": "On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 2,
+      "quote": "The Customer shall pay each valid invoice within 30 days of receiving it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 5,
+      "quote": "The Supplier guarantees that the service will be available for at least 99.9% of each calendar month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "The Customer shall pay a subscription fee of INR 849,600 per year."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "clean-02",
+  "category": "clean",
+  "template": 1,
+  "split": "dev",
+  "note": "Every rule passes.",
+  "pdf": "pdf/clean-02.pdf",
+  "pages": 11,
+  "policy": {
+   "max_annual_cost": 150000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9950
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 127440000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 30,
+    "uptime_bp": 9950,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    127440000,
+    133812000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 5,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "Invoices are settled by the Client no later than 30 days from the date of receipt."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 1,
+      "quote": "Bluepeak commits to monthly availability of 99.5% or better."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 3,
+      "quote": "In return for access to Peakboard, the Client pays Bluepeak Rs. 1,06,200 in each month of the contract."
+     },
+     {
+      "page": 5,
+      "quote": "Bluepeak may review the access charges once a year, and any rise is limited to 5% over the preceding year."
+     },
+     {
+      "page": 2,
+      "quote": "The contract runs for 24 months from the start date and cannot be shortened by the Client for convenience."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "clean-03",
+  "category": "clean",
+  "template": 2,
+  "split": "dev",
+  "note": "Every rule passes.",
+  "pdf": "pdf/clean-03.pdf",
+  "pages": 10,
+  "policy": {
+   "max_annual_cost": 240000000,
+   "max_increase_bp": 600,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 204000000,
+    "extra": 0,
+    "increase_bp": 600,
+    "payment_days": 45,
+    "uptime_bp": 9990,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    204000000,
+    216240000,
+    229214400
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 5,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 3,
+      "quote": "Undisputed invoices are due 45 days after Licensee receives them."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 6,
+      "quote": "Licensor will maintain an uptime percentage of not less than 99.9% measured monthly."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Licensee will be invoiced a recurring annual licence charge equal to INR 20,40,000."
+     },
+     {
+      "page": 5,
+      "quote": "The licence charge is indexed yearly. Indexation will not exceed 6% per year, compounding."
+     },
+     {
+      "page": 1,
+      "quote": "The initial term is 36 months, during which Licensee remains liable for all licence charges."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "clean-04",
+  "category": "clean",
+  "template": 3,
+  "split": "test",
+  "note": "Every rule passes.",
+  "pdf": "pdf/clean-04.pdf",
+  "pages": 9,
+  "policy": {
+   "max_annual_cost": 60000000,
+   "max_increase_bp": 400,
+   "min_payment_days": 30,
+   "min_uptime_bp": 9990
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 48000000,
+    "extra": 0,
+    "increase_bp": 400,
+    "payment_days": 30,
+    "uptime_bp": 9990,
+    "term_months": 24
+   },
+   "yearly_costs": [
+    48000000,
+    49920000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 2,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 4,
+      "quote": "You have 30 days from getting an invoice to pay it."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 2,
+      "quote": "We promise the service will be up 99.9% of the time each month."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 4,
+      "quote": "Your plan costs Rs 480,000 a year."
+     },
+     {
+      "page": 2,
+      "quote": "We can put your plan price up once every 12 months, by 4% at most."
+     },
+     {
+      "page": 1,
+      "quote": "You are signing up for 24 months."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "clean-05",
+  "category": "clean",
+  "template": 4,
+  "split": "test",
+  "note": "Every rule passes.",
+  "pdf": "pdf/clean-05.pdf",
+  "pages": 8,
+  "policy": {
+   "max_annual_cost": 400000000,
+   "max_increase_bp": 500,
+   "min_payment_days": 45,
+   "min_uptime_bp": 9995
+  },
+  "agreed": null,
+  "answer": {
+   "facts": {
+    "base": 360000000,
+    "extra": 0,
+    "increase_bp": 500,
+    "payment_days": 45,
+    "uptime_bp": 9995,
+    "term_months": 36
+   },
+   "yearly_costs": [
+    360000000,
+    378000000,
+    396900000
+   ],
+   "rules": {
+    "annual_cost": "pass",
+    "annual_increase": "pass",
+    "payment_days": "pass",
+    "uptime": "pass"
+   },
+   "commitments": null,
+   "evidence": {
+    "annual_increase": [
+     {
+      "page": 4,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     }
+    ],
+    "payment_days": [
+     {
+      "page": 1,
+      "quote": "Payment terms: net 45 days from receipt of invoice."
+     }
+    ],
+    "uptime": [
+     {
+      "page": 4,
+      "quote": "Provider warrants monthly availability of no less than 99.95%."
+     }
+    ],
+    "annual_cost": [
+     {
+      "page": 1,
+      "quote": "Recurring order value: INR 36,00,000 per annum, exclusive of taxes."
+     },
+     {
+      "page": 4,
+      "quote": "The recurring order value may escalate on each anniversary, subject to a ceiling of 5% of the value then in force."
+     },
+     {
+      "page": 1,
+      "quote": "Committed period: 36 months from activation."
+     }
+    ]
+   }
+  }
+ }
+]
