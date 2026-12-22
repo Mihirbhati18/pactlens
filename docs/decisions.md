@@ -1,4 +1,40 @@
-# Stage 1 interview notes
+# Decisions log
+
+What was chosen, what else was considered, and why. Newest stage first.
+
+## Stage 1: benchmark
+
+| Decision | Alternatives | Why |
+|---|---|---|
+| Build the benchmark before the product | Build first, test later | Without a score there is no way to tell whether a change helped |
+| Generate contracts from known facts | Label real contracts by hand | The right answer is certain, and rare traps can be included on purpose. The cost is realism, so CUAD will test extraction on real contracts |
+| Split by template, 3 for development and 2 held out | Split cases at random | Cases from one template share wording, so a random split would leak it |
+| Write each expected verdict by hand and also calculate it | Trust the calculation | Two independent sources have to agree, which catches a wrong label |
+| Keep the answer key's arithmetic apart from the product's | Share one module | A shared bug would score itself as correct |
+| Whole paise and basis points | Floating point | Budget limits are exact, so rounding errors would change verdicts |
+| Report violations caught and false alarms, not accuracy | One accuracy number | Approving everything already gets 122 of 144 development verdicts right |
+| Count missing output as wrong | Skip it | Skipping would reward a method that fails on hard cases |
+
+**What went wrong**
+
+- The pilot's quote check used a plain substring match, so "INR 80" was accepted as a quote from a
+  contract that says "INR 800,000", and "5%" from one that says "15%". It now matches whole tokens.
+- In the first design of the hidden-cost cases, yearly increases alone would have broken the budget. A method could have been right for the wrong reason. The subscription alone now
+  always fits the budget, and a test enforces it.
+- The first keyword baseline split sentences badly and got 87 of 144 verdicts. A weak baseline makes
+  any result look good, so it was repaired and now gets 124.
+
+## Planned, not built
+
+- **PostgreSQL job queue instead of Celery and Redis.** The load is small and it is one less service.
+  Jobs need leases, retries and duplicate prevention so that a crashed worker loses nothing.
+- **Cache keys include related clauses, prompt, model and schema versions.** The same clause can mean
+  something different when a definition elsewhere changes.
+- **Final contracts always get a full analysis.** Rechecking only changed text can miss a definition
+  that changes the meaning of clauses that look the same.
+- **pgvector only if keyword search is not enough,** decided by a measured comparison.
+
+## Extraction pilot
 
 **Why start with one sentence per field?** It isolates retrieval mistakes before policy logic. The trade-off is incomplete evidence when several passages jointly define a term. The Harbor subscription and its maintenance supplement require separate extraction before any total-cost claim.
 
