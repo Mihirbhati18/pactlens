@@ -1,7 +1,8 @@
 # Architecture
 
 Status: the benchmark, extraction, policy engine, final check and negotiation engine are built. The
-held-out contracts are not scored yet. The web app runs on one computer and is not deployed yet.
+held-out contracts are not scored yet. The web app runs in containers on one computer and is not
+deployed yet.
 
 ```mermaid
 flowchart TD

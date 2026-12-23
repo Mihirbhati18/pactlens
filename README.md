@@ -58,12 +58,18 @@ model answered 99.5%, and the check refused a number that is not in the quote.
 
 ## Tech
 
-Python, FastAPI, PostgreSQL, React, TypeScript, pytest, GitHub Actions, Docker for the offline benchmark, and
+Python, FastAPI, PostgreSQL, React, TypeScript, Docker, pytest, GitHub Actions, and
 `gpt-oss-120b` on Groq's free plan.
 
 ## Quick start
 
-Python 3.10 or newer. This part needs no API key.
+With Docker, this starts the whole app at http://localhost:8000. The sample deal needs no API key:
+
+```powershell
+docker compose up --build
+```
+
+To run the tests and the baseline, use Python 3.10 or newer:
 
 ```powershell
 python -m venv .venv
@@ -72,7 +78,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pactlens.benchmark.score
 ```
 
-On Linux or macOS, use `.venv/bin/python`. To run the web app, see [docs/web.md](docs/web.md).
+On Linux or macOS, use `.venv/bin/python`. For settings and running without Docker, see [docs/web.md](docs/web.md).
 
 ## Roadmap
 
