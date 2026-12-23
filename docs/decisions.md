@@ -2,6 +2,26 @@
 
 What was chosen, what else was considered, and why. Newest stage first.
 
+## Stage 5: negotiation
+
+| Decision | Alternatives | Why |
+|---|---|---|
+| Code chooses the offer | Let a language model choose | A model can be talked past a limit. Code cannot offer something outside policy |
+| Pick the offer nearest the vendor's request, at a score the buyer accepts | Move every term a little each round | Gives way only where the vendor asks |
+| Plain saved state for approvals | LangGraph | The flow is one loop with five states. A framework would add a dependency and save no code |
+| Vendors have private limits the engine never receives | Share them | The result would mean nothing otherwise |
+| Report how many deals were possible | Report only the share that agreed | In some scenarios the limits do not overlap, and no deal is the right answer |
+| Fold compulsory charges into the price | Negotiate them separately | A separate fee is the thing that tends to come back |
+
+**What went wrong**
+
+- The first version missed 4 of 167 possible deals. Its last offer could fall just short of the vendor's
+  request, although policy allowed the full amount. It now always considers the exact request.
+- It never offered a flat price, which is the most a vendor can earn within a yearly budget. Adding that found
+  the last missed deal.
+- The baseline lacked the flat price too and looked worse than it should, missing 4 deals. With it, both
+  strategies reach every possible deal, so the engine's advantage is better deals, not more deals.
+
 ## Stage 4: final contract check
 
 | Decision | Alternatives | Why |
