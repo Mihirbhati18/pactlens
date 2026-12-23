@@ -3,4 +3,7 @@
 .venv
 runs
 **/__pycache__
-web/
+web/node_modules
+web/dist
+data/external
+data/pilot

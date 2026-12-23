@@ -58,5 +58,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: docker build -t pactlens .
-      - run: docker run --rm pactlens
+      - run: docker compose up --detach --build --wait
+      - name: Go through the sample deal in the running app
+        run: docker compose exec -T app python -m pactlens.web.smoke
+      - run: docker compose run --rm --no-deps app python -m pactlens.benchmark.score
+      - if: failure()
+        run: docker compose logs

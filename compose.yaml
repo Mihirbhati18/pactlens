@@ -1,0 +1,40 @@
+# The whole app on one computer: docker compose up --build, then open http://localhost:8000
+# The sample deal needs no key. To read your own contracts, set GROQ_API_KEY first.
+name: pactlens
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: pactlens
+      POSTGRES_DB: pactlens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pactlens}  # not reachable from outside the containers
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: pg_isready -U pactlens
+      interval: 2s
+      retries: 30
+  app:
+    build: .
+    image: pactlens
+    environment:
+      DATABASE_URL: &database postgresql://pactlens:${POSTGRES_PASSWORD:-pactlens}@db:5432/pactlens
+      PACTLENS_HOSTS: ${PACTLENS_HOSTS:-}
+      PACTLENS_ACCESS_CODE: ${PACTLENS_ACCESS_CODE:-}
+    ports: ["127.0.0.1:${PACTLENS_PORT:-8000}:8000"]
+    depends_on: {db: {condition: service_healthy}}
+    healthcheck:
+      test: python -c "import urllib.request as u; u.urlopen('http://localhost:8000/api/ready')"
+      interval: 5s
+      retries: 12
+  worker:
+    image: pactlens
+    command: python -m pactlens.web.worker
+    environment:
+      DATABASE_URL: *database
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      PACTLENS_DAILY_TOKENS: ${PACTLENS_DAILY_TOKENS:-100000}
+    volumes: [runs:/app/runs]
+    depends_on: {app: {condition: service_healthy}}
+volumes:
+  db:
+  runs:
