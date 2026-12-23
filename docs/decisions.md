@@ -2,6 +2,28 @@
 
 What was chosen, what else was considered, and why. Newest stage first.
 
+## Stage 2: extraction
+
+| Decision | Alternatives | Why |
+|---|---|---|
+| Send selected clauses, not the whole contract | Whole document, fixed-size chunks | A 40-page contract does not fit the free limit of 8,000 tokens a minute |
+| Model reports the contract's own units, code converts | Let the model convert | Unit conversion is arithmetic, and code can check a number only if it appears in the quote |
+| Failed checks give "unsettled" | Keep the value with a low score | A missing value sends a person to look. A wrong one does not |
+| Cache by the full request | Cache by clause text | The same clause can mean something else beside different clauses |
+| An outage stops the run | Count it as a wrong answer | A dropped connection says nothing about the method |
+| Screen for hidden instructions in a separate step on another model | Trust the prompt, keyword list, ready-made guard model | See below |
+
+**What went wrong**
+
+- The model copied clauses exactly but garbled their numbers, so good quotes were rejected. Clause numbers
+  are no longer sent.
+- It missed a later clause that replaced the payment period. It now has to list replacements first.
+- It skipped a compulsory service that had no stated price, which made its cost look like zero. The
+  instruction now covers anything the customer has to take, priced or not.
+- Two of three hidden instructions changed the result, although the prompt said to ignore them. The quote
+  check could not help, because the fake sentence really was in the contract. A ready-made guard model
+  (`llama-prompt-guard-2-86m`) flagged only 2 of 9 attack texts at a 0.5 threshold, so it was not used.
+
 ## Stage 1: benchmark
 
 | Decision | Alternatives | Why |
