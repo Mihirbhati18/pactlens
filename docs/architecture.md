@@ -1,7 +1,7 @@
 # Architecture
 
-Status: the benchmark, extraction, policy engine, final check and negotiation engine are built. Scoring of the extraction is not finished.
-The web app runs on one computer and is not deployed yet.
+Status: the benchmark, extraction, policy engine, final check and negotiation engine are built. The
+held-out contracts are not scored yet. The web app runs on one computer and is not deployed yet.
 
 ```mermaid
 flowchart TD
@@ -45,5 +45,6 @@ arithmetic, applies the policy and chooses offers. A person approves.
 | `src/pactlens/benchmark/negotiate.py` | Compares negotiation strategies |
 | `src/pactlens/benchmark/demo.py` | Generates the demo contract |
 | `src/pactlens/benchmark/baseline.py` | Reference methods to beat |
+| `src/pactlens/benchmark/product.py` | Scores the whole product beside the baseline |
 | `src/pactlens/benchmark/score.py` | Scoring |
 | `src/pactlens/pilot/` | Earlier sentence-level extraction pilot, see [pilot.md](pilot.md) |

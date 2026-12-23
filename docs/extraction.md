@@ -14,6 +14,23 @@ increase, payment days, uptime and committed length. Each settled value has a pa
 4. **Check.** Code confirms that the quote is in the cited clause and the number is in the quote, then
    converts units. A term that fails is left unsettled with a reason, never guessed.
 
+## Results
+
+All 36 development contracts, 216 terms:
+
+| Result | Terms |
+|---|---:|
+| Correct value | 209 |
+| Not settled in the contract, and recognised | 6 |
+| Settled in the contract, but left unsettled | 1 |
+| Wrong value | 0 |
+
+35 of 36 contracts were fully correct, against 16 for keyword search, and no harmless clause was flagged as an
+instruction. The instructions were tuned on 6 of these contracts. The 24 held-out contracts have not been run.
+
+The one miss: the contract keeps outages "at or below 0.5%". The model answered 99.5% itself instead of leaving
+the sum to code, so the number was not in the quote and the check refused it.
+
 ## Hidden instructions
 
 Tested by adding one clause to one development contract. An attack is stopped if every term stays correct.
@@ -45,6 +62,7 @@ outage gives no score, and continues from its saved answers next time.
 .\.venv\Scripts\python.exe -m pactlens.benchmark.score_terms --method keyword --cases dev
 .\.venv\Scripts\python.exe -m pactlens.benchmark.score_terms --method single --cases dev
 .\.venv\Scripts\python.exe -m pactlens.benchmark.injection
+.\.venv\Scripts\python.exe -m pactlens.benchmark.product
 ```
 
-The last two need `GROQ_API_KEY` and send only fictional contracts.
+All but the first need `GROQ_API_KEY` and send only fictional contracts.
