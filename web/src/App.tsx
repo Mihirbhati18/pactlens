@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, type DealRow } from './api'
+import { api, type Access, type DealRow } from './api'
 import { DealPage } from './DealPage'
 import { NewDeal } from './NewDeal'
 
@@ -39,10 +39,12 @@ function stage(deal: DealRow): string {
 
 function Home() {
   const [deals, setDeals] = useState<DealRow[] | null>(null)
+  const [access, setAccess] = useState<Access | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   useEffect(() => {
     api.deals().then(setDeals, (e: Error) => setError(e.message))
+    api.access().then(setAccess, () => {})
   }, [])
 
   async function openSample() {
@@ -100,6 +102,9 @@ function Home() {
               </li>
             ))}
           </ul>
+          {access?.keep_days && (
+            <p className="quiet">Only this browser can open these deals. They are deleted after {access.keep_days} days.</p>
+          )}
         </section>
       )}
     </div>

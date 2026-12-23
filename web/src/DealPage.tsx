@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { api, type Assessment, type Contract, type Deal, type Evidence, type Page, type Report, type Step, type Terms } from './api'
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { api, type Access, type Assessment, type Contract, type Deal, type Evidence, type Page, type Report, type Step, type Terms } from './api'
 import { parse, percent, rupees, TERM_NAMES, TERMS } from './units'
 
 type Clause = { contract: string; page: number; quotes: string[] }
@@ -153,6 +153,11 @@ function Reading({ contract }: { contract: Contract }) {
 
 function Upload(props: { label: string; busy: boolean; quiet: boolean; onFile: (file: File) => void; sample?: () => void }) {
   const input = useRef<HTMLInputElement>(null)
+  const [access, setAccess] = useState<Access | null>(null)
+  const [asking, setAsking] = useState(false)
+  useEffect(() => void api.access().then(setAccess, () => {}), [])
+  const locked = access !== null && !access.unlocked
+
   return (
     <div className="upload">
       <input
@@ -168,10 +173,42 @@ function Upload(props: { label: string; busy: boolean; quiet: boolean; onFile: (
       />
       <div className="actions">
         {props.sample && <button className="primary" disabled={props.busy} onClick={props.sample}>Add the sample final contract</button>}
-        <button className={props.sample || props.quiet ? '' : 'primary'} disabled={props.busy} onClick={() => input.current?.click()}>{props.label}</button>
+        <button className={props.sample || props.quiet ? '' : 'primary'} disabled={props.busy || access === null || access.uploads === 'closed'} onClick={() => (locked ? setAsking(true) : input.current?.click())}>{props.label}</button>
       </div>
+      {locked && asking && <CodeForm onOpen={(next) => { setAccess(next); setAsking(false) }} />}
+      {access?.uploads === 'closed' && <p className="quiet">Uploads are turned off on this server. The sample deal still works.</p>}
       <p className="quiet">PDF with selectable text, up to 100 pages. The text is sent to an outside AI service, so use only fictional or public contracts.</p>
     </div>
+  )
+}
+
+function CodeForm({ onOpen }: { onOpen: (access: Access) => void }) {
+  const [code, setCode] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  async function send(event: FormEvent) {
+    event.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      onOpen(await api.enterCode(code))
+    } catch (e) {
+      setError((e as Error).message)
+      setBusy(false)
+    }
+  }
+  return (
+    <form className="code" onSubmit={send}>
+      <p>Uploading needs an access code, because each contract uses a small daily AI limit. The sample deal works without one.</p>
+      <div className="approve">
+        <label className="field">
+          <span>Access code</span>
+          <input autoFocus required autoComplete="off" maxLength={200} value={code} onChange={(e) => setCode(e.target.value)} />
+        </label>
+        <button className="primary" disabled={busy}>Allow uploads</button>
+      </div>
+      {error && <p className="error" role="alert">{error}</p>}
+    </form>
   )
 }
 

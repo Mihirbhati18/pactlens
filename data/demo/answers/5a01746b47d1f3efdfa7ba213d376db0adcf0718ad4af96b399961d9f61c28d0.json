@@ -1,0 +1,19 @@
+{
+ "answer": {
+  "suspicious": []
+ },
+ "model": "openai/gpt-oss-20b",
+ "usage": {
+  "queue_time": 0.367234013,
+  "prompt_tokens": 1006,
+  "prompt_time": 0.062054374,
+  "completion_tokens": 41,
+  "completion_time": 0.042353777,
+  "total_tokens": 1047,
+  "total_time": 0.104408151,
+  "completion_tokens_details": {
+   "reasoning_tokens": 23
+  }
+ },
+ "seconds": 0.74
+}

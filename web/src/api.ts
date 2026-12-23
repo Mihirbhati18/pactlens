@@ -83,6 +83,7 @@ export type DealRow = {
   negotiation: Negotiation['status'] | null
   final: boolean
 }
+export type Access = { uploads: 'open' | 'code' | 'closed'; unlocked: boolean; keep_days: number | null }
 export type Page = { text: string; pages: number; filename: string; number: number }
 
 async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
@@ -108,6 +109,8 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
 
 const deal = (id: string) => `/deals/${id}`
 export const api = {
+  access: () => call<Access>('GET', '/access'),
+  enterCode: (code: string) => call<Access>('POST', '/access', { code }),
   deals: () => call<DealRow[]>('GET', '/deals'),
   deal: (id: string) => call<Deal>('GET', deal(id)),
   create: (body: { name: string; policy: Policy; goals: Goals }) => call<Deal>('POST', '/deals', body),
