@@ -26,10 +26,32 @@ All 36 development contracts, 216 terms:
 | Wrong value | 0 |
 
 35 of 36 contracts were fully correct, against 16 for keyword search, and no harmless clause was flagged as an
-instruction. The instructions were tuned on 6 of these contracts. The 24 held-out contracts have not been run.
+instruction. The instructions were tuned on 6 of these contracts.
 
 The one miss: the contract keeps outages "at or below 0.5%". The model answered 99.5% itself instead of leaving
 the sum to code, so the number was not in the quote and the check refused it.
+
+### Held-out contracts
+
+24 contracts from two templates not used in development, 144 terms, scored once on 2026-12-24 with the method frozen:
+
+| Result | Terms |
+|---|---:|
+| Correct value | 137 |
+| Not settled in the contract, and recognised | 4 |
+| Settled in the contract, but left unsettled | 2 |
+| Wrong value | 1 |
+
+21 of 24 contracts were fully correct.
+
+- **Wrong value** (cross-page-07): section 49 replaces an uptime promise of 99.9% with 99%. The model named that
+  section as the replacement, but quoted the original one. The quote and number matched each other, so the check
+  passed. Code could compare the quoted clause with the listed replacement, and does not do so yet.
+- **Left unsettled** (harmless-rewrite-08 and 09): downtime of at most 0.1% and 0.05%. This is the same mistake as in
+  development.
+- The screen flagged 6 harmless clauses in one contract (ambiguous-08). Its terms were still read correctly.
+
+The method has not been changed because of these results. Any fix needs new contracts to test it.
 
 ## Hidden instructions
 
