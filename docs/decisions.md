@@ -2,6 +2,16 @@
 
 What was chosen, what else was considered, and why. Newest stage first.
 
+## Stage 3: policy and cost
+
+| Decision | Alternatives | Why |
+|---|---|---|
+| Check every contract year, assuming the full increase | Check the first year, or each term alone | A deal can fit in year 1 and break the budget later |
+| Exact fractions, rounded once per year | Floating point, or rounding each year's price before the next increase | Repeated rounding drifts, and a budget limit is exact |
+| Find the highest safe price by search | Rearrange the formula | It reuses the cost function, so the two cannot disagree about rounding or part-years |
+| A missing term gives "unclear", unless known costs already fail | Treat missing as zero, or always unclear | Zero hides costs. Always unclear would hide a certain failure |
+| Write it apart from the answer key | Share the code | A shared mistake would score as correct |
+
 ## Stage 2: extraction
 
 | Decision | Alternatives | Why |

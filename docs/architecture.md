@@ -1,13 +1,14 @@
 # Architecture
 
-Status: stage 1 is built. Everything marked *planned* does not exist yet.
+Status: the benchmark, extraction and policy engine are built. Scoring of the extraction is not finished.
+Everything marked *planned* does not exist yet.
 
 ```mermaid
 flowchart TD
     A[Contract PDF] --> B[Pages and clauses]
-    B --> C[Term extraction, planned]
+    B --> C[Hidden instruction screen, then term extraction]
     C --> D[Evidence check: quote is on the page]
-    D --> E[Policy rules and whole-term cost, planned]
+    D --> E[Policy rules and whole-term cost]
     E --> F[Counteroffer engine, planned]
     F <--> G[Simulated vendor, planned]
     F --> H[Human approval, planned]
@@ -25,6 +26,12 @@ arithmetic, applies the policy and chooses offers. A person approves.
 | Path | Purpose |
 |---|---|
 | `src/pactlens/evidence.py` | Read PDFs and verify quotes |
+| `src/pactlens/clauses.py` | Split a contract and select relevant clauses |
+| `src/pactlens/screen.py` | Keep hidden instructions away from the extraction |
+| `src/pactlens/extraction.py` | Read terms and verify them, see [extraction.md](extraction.md) |
+| `src/pactlens/llm.py` | Cached, capped model client |
+| `src/pactlens/policy.py` | Policy rules and yearly cost, see [policy.md](policy.md) |
+| `src/pactlens/cuad/` | Scoring on real contracts, see [cuad.md](cuad.md) |
 | `src/pactlens/benchmark/facts.py` | Answer-key arithmetic, kept apart from the product |
 | `src/pactlens/benchmark/cases.py` | The 60 case definitions |
 | `src/pactlens/benchmark/wording.py` | Contract language for the 5 templates |
