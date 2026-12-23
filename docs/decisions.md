@@ -2,6 +2,22 @@
 
 What was chosen, what else was considered, and why. Newest stage first.
 
+## Stage 4: final contract check
+
+| Decision | Alternatives | Why |
+|---|---|---|
+| Three separate answers: promises, policy, money | One score or one verdict | Each can go wrong alone. A shorter payment time can break a promise and still meet policy |
+| Compare terms, not wording | Text diff, or ask a model whether two contracts match | A rewrite with the same meaning should not raise an alarm, and a small number on a new page should |
+| Read the whole final contract again | Check only the changed pages | A change on one page can replace a term on another |
+| Cost difference over the months both deals cover, extra months apart | Compare the totals | A longer contract always costs more in total, which would look like a price rise |
+| Terms missing from the agreed deal are shown and need review | Skip them | A new charge could hide in a term nobody wrote down |
+| The best result is "matches the agreed deal", never "approved" | Approve automatically | A person decides |
+
+**What went wrong**
+
+- The first draft skipped terms the agreed deal did not mention, so a new charge there would have gone unreported.
+- Three of nine deliberate mistakes in the code passed the first tests. The tests were made stricter.
+
 ## Stage 3: policy and cost
 
 | Decision | Alternatives | Why |
