@@ -1,11 +1,11 @@
 """Read uploaded contracts. Usage: python -m pactlens.web.worker"""
 import json
-import time
 import traceback
 from collections.abc import Callable
 from contextlib import suppress
 from dataclasses import asdict
 from io import BytesIO
+from threading import Event
 from uuid import uuid4
 
 from psycopg import OperationalError
@@ -15,7 +15,7 @@ from pactlens.evidence import read_pdf
 from pactlens.extraction import Terms, extract
 from pactlens.llm import Client, ModelError, QuotaReached, Unavailable
 from pactlens.screen import SCREEN_MODEL
-from pactlens.web import queue
+from pactlens.web import queue, sample
 from pactlens.web.db import connect
 
 MAX_PAGES = 100
@@ -73,18 +73,34 @@ def work_once(pool: ConnectionPool, read: Callable[[list[str]], Terms] = read_te
     return True
 
 
+def run(pool: ConnectionPool, wake: Event, stop: Event, every: float | None = None,
+        read: Callable[[list[str]], Terms] = read_terms) -> None:
+    """Read contracts until told to stop.
+
+    A separate worker looks for jobs every few seconds. Inside the web server, `every` is None: it sleeps
+    until an upload wakes it or a retry is due, because constant checking keeps a hosted database awake.
+    """
+    while not stop.is_set():
+        wake.clear()
+        try:
+            while not stop.is_set() and work_once(pool, read):
+                pass
+            wait = every
+            if every is None:
+                with pool.connection() as db:
+                    wait = queue.next_due(db)
+        except OperationalError:
+            traceback.print_exc()
+            wait = 30
+        wake.wait(wait)
+
+
 def main() -> None:
     pool = connect()
+    sample.save_answers()
     print('Worker ready', flush=True)
     with suppress(KeyboardInterrupt):
-        while True:
-            try:
-                busy = work_once(pool)
-            except OperationalError:
-                traceback.print_exc()
-                busy = False
-            if not busy:
-                time.sleep(1)
+        run(pool, Event(), Event(), every=1)
 
 
 if __name__ == '__main__':

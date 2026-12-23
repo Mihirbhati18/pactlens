@@ -34,7 +34,7 @@ def pool():
 @pytest.fixture
 def web(pool):
     with pool.connection() as db:
-        db.execute('truncate deals cascade')
+        db.execute('truncate visitors, deals, uses cascade')
     return TestClient(create_app(pool), base_url='http://localhost')
 
 

@@ -10,8 +10,8 @@ policy, negotiate what fails, then verify that the final contract keeps every ag
 
 ![The final check: a compulsory charge agreed as none is now ₹75,000 a year](docs/images/final-check.jpg)
 
-> **Status: stage 6 of 7.** It works on one computer. It is not deployed, and the held-out contracts have not
-> been scored yet.
+> **Status: stage 6 of 7.** The final score is in. It runs on one computer with one Docker command, and is not
+> deployed yet.
 
 ## The problem in one example
 
@@ -39,31 +39,44 @@ Text in a contract that tries to instruct the model is kept away from the extrac
 
 ## Results
 
-Development split: 36 fictional contracts, 7 to 40 pages.
+Final score on 24 held-out contracts. They use templates the method was never tuned on, and were scored once,
+after the method was frozen:
 
 | | PactLens | Keyword search |
 |---|---:|---:|
-| Cases fully correct | 35/36 | 17/36 |
-| Policy violations caught | 15/15 | 6/15 |
-| Passing rules wrongly failed | 0/122 | 3/122 |
-| Unclear terms recognised | 7/7 | 5/7 |
-| Agreed terms that changed, caught | 6/6 | 5/6 |
-| Harmless rewrites wrongly flagged | 1/6 | 5/6 |
+| Cases fully correct | 21/24 | 10/24 |
+| Policy violations caught | 9/10 | 2/10 |
+| Passing rules wrongly failed | 0/81 | 3/81 |
+| Unclear terms recognised | 5/5 | 5/5 |
+| Agreed terms that changed, caught | 6/6 | 2/6 |
+| Harmless rewrites wrongly flagged | 2/4 | 3/4 |
 
-**These are development results, not a final score.** The method was built while looking at some of these
-contracts. The other 24 use different templates and are held out for one final run.
+On the 36 development contracts it got 35 fully correct, against 17 for keyword search.
 
-The one mistake asked for a review instead of giving a wrong value: the contract limits outages to 0.5%, the
-model answered 99.5%, and the check refused a number that is not in the quote.
+**What it got wrong**
+
+- **One violation was missed.** A later section lowered uptime from 99.9% to 99%. The model listed that section as
+  a replacement but still reported the old number, and no check compares the two.
+- **Two harmless rewrites were sent for review.** The contracts limit downtime to 0.1% and 0.05%. The model did the
+  subtraction itself, and the check refused a number that is not in the quote.
+
+These are known problems and are not fixed yet. A fix has to be tested on new contracts, because these 24 have now
+been seen.
 
 ## Tech
 
-Python, FastAPI, PostgreSQL, React, TypeScript, pytest, GitHub Actions, Docker for the offline benchmark, and
+Python, FastAPI, PostgreSQL, React, TypeScript, Docker, pytest, GitHub Actions, and
 `gpt-oss-120b` on Groq's free plan.
 
 ## Quick start
 
-Python 3.10 or newer. This part needs no API key.
+With Docker, this starts the whole app at http://localhost:8000. The sample deal needs no API key:
+
+```powershell
+docker compose up --build
+```
+
+To run the tests and the baseline, use Python 3.10 or newer:
 
 ```powershell
 python -m venv .venv
@@ -72,7 +85,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pactlens.benchmark.score
 ```
 
-On Linux or macOS, use `.venv/bin/python`. To run the web app, see [docs/web.md](docs/web.md).
+On Linux or macOS, use `.venv/bin/python`. For settings and running without Docker, see [docs/web.md](docs/web.md).
 
 ## Roadmap
 

@@ -2,6 +2,23 @@
 
 What was chosen, what else was considered, and why. Newest stage first.
 
+## Stage 7: launch
+
+| Decision | Alternatives | Why |
+|---|---|---|
+| A secret cookie for each browser | Accounts with passwords | Visitors can try it at once, and there are no passwords or emails to protect |
+| Uploads need a code, the sample does not | Open to all, or closed to all | Every upload uses a shared AI limit. The sample must work for anyone |
+| A public server without a code refuses uploads | Allow them | A forgotten setting should fail safe |
+| Upload limits counted in the database | The token log on disk | A free host loses its files on restart, which would reset the limit |
+| Replay saved model answers for the sample | Call the model each time, or save the finished result | Costs no quota, and the PDF reading and evidence checks still run for real |
+| The worker can run inside the web server | A second service | Free hosts run one process. The queue is the same, so a separate worker still works |
+| Sleep until an upload or a due retry | Check every second | Constant checks would keep a hosted database awake and use up its free hours |
+
+**What went wrong**
+
+- The running-server test took 33 seconds on Windows, because `localhost` tries IPv6 first and waits. With
+  `127.0.0.1` it takes 4.
+
 ## Stage 6: web app
 
 | Decision | Alternatives | Why |

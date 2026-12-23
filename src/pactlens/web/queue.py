@@ -38,6 +38,15 @@ def claim(db: Connection, worker: UUID) -> Job | None:
     return Job(row['contract_id'], row['deal_id'], worker, row['attempts']) if row else None
 
 
+def next_due(db: Connection) -> float | None:
+    """Seconds until a waiting job can be tried or a lease runs out. None if there are no open jobs."""
+    seconds = db.execute(
+        """select extract(epoch from
+                  min(case status when 'queued' then run_after else lease_until end) - now()) as seconds
+           from jobs where status in ('queued', 'running')""").fetchone()['seconds']
+    return None if seconds is None else max(float(seconds), 0) + 0.1
+
+
 def finish(db: Connection, job: Job, pages: list[str], terms: str) -> bool:
     """Save the result. Returns False if the lease was lost to another worker, whose result counts instead."""
     with db.transaction():

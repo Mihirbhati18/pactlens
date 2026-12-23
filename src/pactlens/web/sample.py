@@ -2,6 +2,7 @@
 
 Usage: python -m pactlens.web.sample  (writes the first contract PDF)
 """
+import shutil
 from pathlib import Path
 
 from pactlens.benchmark.vendors import Vendor
@@ -11,6 +12,7 @@ from pactlens.policy import Policy
 R = 100  # paise in a rupee
 DEMO = Path('data/demo')
 FIRST, FINAL = DEMO / 'first-contract.pdf', DEMO / 'final-contract.pdf'
+ANSWERS = DEMO / 'answers'  # the model's saved answers for both contracts
 NAME = 'Sample: support desk software'
 ROUNDS = 5
 POLICY = Policy(1_000_000 * R, 500, 30, 9990)
@@ -20,6 +22,17 @@ AGREED = Offer(900_000 * R, 0, 500, 30, 9990, 36)  # what the negotiation should
 
 # The vendor settles in the round before the buyer's last decision, on the deal in the README.
 VENDOR = Vendor(OPENING, AGREED, (5, 2, 2, 1), 'even', ROUNDS - 1)
+
+
+def save_answers(cache: Path = Path('runs') / 'cache') -> None:
+    """Put the saved answers in the cache, so opening the sample never uses the AI limit.
+
+    Only the model call is replayed. Reading the PDF and checking the evidence still run every time.
+    """
+    cache.mkdir(parents=True, exist_ok=True)
+    for answer in ANSWERS.glob('*.json'):
+        if not (cache / answer.name).exists():
+            shutil.copyfile(answer, cache / answer.name)
 
 
 def main() -> None:

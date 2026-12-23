@@ -1,0 +1,70 @@
+{
+ "answer": {
+  "replacements": [],
+  "subscription": {
+   "status": "stated",
+   "amount": 900000,
+   "per": "year",
+   "clause": "c5",
+   "quote": "Subscription fee The Customer shall pay a subscription fee of INR 900,000 per year."
+  },
+  "other_charges": [
+   {
+    "name": "Optional training",
+    "compulsory": false,
+    "amount": 20000,
+    "per": "once",
+    "clause": "c16",
+    "quote": "Optional training Training workshops are optional and cost INR 20,000 per session if ordered."
+   },
+   {
+    "name": "Maintenance programme",
+    "compulsory": true,
+    "amount": 75000,
+    "per": "year",
+    "clause": "c60",
+    "quote": "Maintenance programme Every Customer must enrol in the maintenance programme at INR 75,000 per year, and this amount does not change during the term."
+   }
+  ],
+  "increase": {
+   "status": "stated",
+   "percent": 5,
+   "clause": "c8",
+   "quote": "Annual adjustment On each anniversary the Supplier may raise the subscription fee by no more than 5% of the fee for the previous year."
+  },
+  "payment": {
+   "status": "stated",
+   "days": 30,
+   "clause": "c10",
+   "quote": "Payment The Customer shall pay each valid invoice within 30 days of receiving it. Page 1 of 8"
+  },
+  "uptime": {
+   "status": "stated",
+   "percent": 99.9,
+   "measures": "available",
+   "clause": "c27",
+   "quote": "Service availability The Supplier guarantees that the service will be available for at least 99.9% of each calendar month."
+  },
+  "length": {
+   "status": "stated",
+   "number": 36,
+   "unit": "months",
+   "clause": "c3",
+   "quote": "Term This agreement starts on the effective date and continues for a committed term of 36 months."
+  }
+ },
+ "model": "openai/gpt-oss-120b",
+ "usage": {
+  "queue_time": 0.377377969,
+  "prompt_tokens": 1669,
+  "prompt_time": 0.04183387,
+  "completion_tokens": 693,
+  "completion_time": 0.843942491,
+  "total_tokens": 2362,
+  "total_time": 0.885776361,
+  "completion_tokens_details": {
+   "reasoning_tokens": 202
+  }
+ },
+ "seconds": 1.45
+}

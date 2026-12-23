@@ -7,6 +7,22 @@ create table if not exists deals (
     created_at timestamptz not null default now()
 );
 
+-- One browser. The id is a hash of the secret in its cookie, so the table cannot be used to open deals.
+create table if not exists visitors (
+    id text primary key,
+    code_hash text,
+    created_at timestamptz not null default now()
+);
+alter table deals add column if not exists visitor text references visitors on delete cascade;
+create index if not exists deals_visitor on deals (visitor, created_at desc);
+
+-- Uploads and wrong access codes, for the limits. Kept here because a free host loses its files on restart.
+create table if not exists uses (
+    kind text not null check (kind in ('upload', 'wrong_code')),
+    at timestamptz not null default now()
+);
+create index if not exists uses_recent on uses (kind, at);
+
 create table if not exists contracts (
     id uuid primary key default gen_random_uuid(),
     deal_id uuid not null references deals on delete cascade,
