@@ -2,6 +2,24 @@
 
 What was chosen, what else was considered, and why. Newest stage first.
 
+## Stage 6: web app
+
+| Decision | Alternatives | Why |
+|---|---|---|
+| Job queue in PostgreSQL with leases | Celery and Redis, or reading inside the request | Reading can take minutes. One small table gives retries and recovery without another service |
+| Waiting for quota does not count as a failed attempt | Give up after three tries | The daily limit is normal on a free plan, not a fault |
+| Version number on each negotiation | Last write wins | A double click or a second tab cannot approve twice |
+| Save terms, work out reports when asked | Save reports | A saved report could disagree with the current rules |
+| Show the page text with the quoted clause marked | Show the PDF itself | The reader sees at once what the result is based on |
+| Server also serves the built site | A separate web server | One address, so no cross-site access has to be allowed |
+
+**What went wrong**
+
+- Windows blocked the driver's bundled library. On Windows the app uses the library that comes with PostgreSQL.
+- Error text from a failed read was lost before it was saved, because Python clears the exception variable. The
+  linter found it before the first run.
+- The first layout put the negotiation above the findings it depends on.
+
 ## Stage 5: negotiation
 
 | Decision | Alternatives | Why |

@@ -1,7 +1,7 @@
 # Architecture
 
-Status: the benchmark, extraction, policy engine, final check and negotiation engine are built. Scoring of the extraction is not finished.
-There is no web app or database yet.
+Status: the benchmark, extraction, policy engine, final check and negotiation engine are built. The
+held-out contracts are not scored yet. The web app runs on one computer and is not deployed yet.
 
 ```mermaid
 flowchart TD
@@ -33,6 +33,8 @@ arithmetic, applies the policy and chooses offers. A person approves.
 | `src/pactlens/policy.py` | Policy rules and yearly cost, see [policy.md](policy.md) |
 | `src/pactlens/final_check.py` | Compare the final contract with the agreed deal, see [final-check.md](final-check.md) |
 | `src/pactlens/negotiation.py` | Counteroffers and approvals, see [negotiation.md](negotiation.md) |
+| `src/pactlens/web/` | API, job queue, worker and sample deal, see [web.md](web.md) |
+| `web/` | React site |
 | `src/pactlens/check.py` | Command that checks a contract PDF |
 | `src/pactlens/cuad/` | Scoring on real contracts, see [cuad.md](cuad.md) |
 | `src/pactlens/benchmark/facts.py` | Answer-key arithmetic, kept apart from the product |
@@ -43,5 +45,6 @@ arithmetic, applies the policy and chooses offers. A person approves.
 | `src/pactlens/benchmark/negotiate.py` | Compares negotiation strategies |
 | `src/pactlens/benchmark/demo.py` | Generates the demo contract |
 | `src/pactlens/benchmark/baseline.py` | Reference methods to beat |
+| `src/pactlens/benchmark/product.py` | Scores the whole product beside the baseline |
 | `src/pactlens/benchmark/score.py` | Scoring |
 | `src/pactlens/pilot/` | Earlier sentence-level extraction pilot, see [pilot.md](pilot.md) |
