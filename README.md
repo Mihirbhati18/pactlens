@@ -5,13 +5,16 @@
 
 **Vendors can agree to one thing and send a contract that says another. PactLens catches it and shows what it costs.**
 
+**[Try the live demo](https://pactlens-demo.onrender.com)**: open the sample deal, no sign-up. It runs on a free host, so
+the first visit can take about a minute.
+
 It is for small companies that buy software without a legal team: check a SaaS contract against company
 policy, negotiate what fails, then verify that the final contract keeps every agreed term.
 
 ![The final check: a compulsory charge agreed as none is now ₹75,000 a year](docs/images/final-check.jpg)
 
-> **Status: stage 6 of 7.** The final score is in. It runs on one computer with one Docker command, and is not
-> deployed yet.
+> **Status: stage 6 of 7.** The final score is in and the demo is live, with the sample deal only. Uploads are off
+> there. To check other contracts, run it yourself with one Docker command.
 
 ## The problem in one example
 
@@ -95,7 +98,7 @@ On Linux or macOS, use `.venv/bin/python`. For settings and running without Dock
 4. ✅ Final contract check
 5. Counteroffer engine and simulated vendors. Still to do: comparison with a model choosing the offers
 6. ✅ Web app
-7. Access control, deployment and demo video
+7. Access control and live demo. Still to do: demo video
 
 ## Limits
 

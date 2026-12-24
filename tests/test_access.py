@@ -105,6 +105,73 @@ def test_deleting_deals_does_not_give_uploads_back(site):
     assert web.post('/api/deals/sample').status_code == 201
 
 
+def test_everyone_can_upload_a_few_contracts_a_day(site):
+    web = site(code=None, limited=True, daily_uploads=3)
+    seen = web.get('/api/access').json()
+    assert (seen['uploads'], seen['unlocked'], seen['left'], seen['max_pages']) == ('limited', True, 2, 15)
+    deal = new_deal(web).json()['id']
+    assert [upload(web, deal).status_code for _ in range(3)] == [201, 201, 429]
+    assert web.get('/api/access').json()['left'] == 0
+    other, third = site(web.app), site(web.app)
+    deal = new_deal(other).json()['id']
+    assert other.get('/api/access').json()['left'] == 1  # one is left of the three for everyone
+    assert [upload(other, deal).status_code for _ in range(2)] == [201, 429]
+    assert upload(third, new_deal(third).json()['id']).status_code == 429
+    assert third.post('/api/deals/sample').status_code == 201
+
+
+def test_uploads_open_again_the_next_day(site, pool):  # noqa: F811
+    web = site(code=None, limited=True)
+    deal = new_deal(web).json()['id']
+    assert [upload(web, deal).status_code for _ in range(3)] == [201, 201, 429]
+    with pool.connection() as db:
+        db.execute("update uses set at = at - interval '25 hours'")
+    assert upload(web, deal).status_code == 201
+
+
+def test_a_refused_file_does_not_use_up_an_upload(site):
+    web = site(code=None, limited=True)
+    deal = new_deal(web).json()['id']
+    file = {'file': ('a.pdf', b'not a pdf')}
+    assert web.post(f'/api/deals/{deal}/contracts/first', files=file).status_code == 415
+    assert web.get('/api/access').json()['left'] == 2
+
+
+def test_open_uploads_need_the_setting_and_a_key(monkeypatch):
+    for name in ('PACTLENS_ACCESS_CODE', 'GROQ_API_KEY', 'PACTLENS_UPLOADS'):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv('PACTLENS_HOSTS', HOST)
+    monkeypatch.setenv('PACTLENS_INLINE_WORKER', '1')
+    assert Settings.from_env().uploads == 'closed'
+    monkeypatch.setenv('PACTLENS_UPLOADS', 'limited')
+    assert Settings.from_env().uploads == 'closed'
+    monkeypatch.setenv('GROQ_API_KEY', 'not-a-real-key')
+    assert Settings.from_env().uploads == 'limited' and Settings.from_env().max_pages == 15
+    monkeypatch.setenv('PACTLENS_ACCESS_CODE', CODE)
+    assert Settings.from_env().uploads == 'code' and Settings.from_env().max_pages == 100
+
+
+def test_a_long_contract_is_refused_before_the_model_is_asked(site, pool):  # noqa: F811
+    web = site(code=None, limited=True)
+    deal = new_deal(web).json()['id']
+    upload(web, deal)
+    pages = len(read_pdf(sample.FIRST))
+
+    def never(_):
+        raise AssertionError('the model was asked')
+    assert worker.work_once(pool, never, max_pages=pages - 1)
+    first = web.get(f'/api/deals/{deal}').json()['first']
+    assert first['status'] == 'failed' and f'The limit is {pages - 1}' in first['note']
+
+
+def test_the_test_contract_can_be_downloaded_and_read(site):
+    reply = site().get('/api/test-contract')
+    assert reply.headers['content-type'] == 'application/pdf'
+    assert 'attachment' in reply.headers['content-disposition']
+    pages = worker.read_file(reply.content, 15)
+    assert 'INR 9,60,000' in pages[0] and any('INR 72,000' in p for p in pages)
+
+
 def test_guessing_codes_is_stopped(site):
     web = site()
     assert {unlock(web, f'guess {i}').status_code for i in range(WRONG_CODES_PER_HOUR)} == {403}

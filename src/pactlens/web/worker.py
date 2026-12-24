@@ -10,15 +10,15 @@ from uuid import uuid4
 
 from psycopg import OperationalError
 from psycopg_pool import ConnectionPool
+from pypdf import PdfReader
 
 from pactlens.evidence import read_pdf
 from pactlens.extraction import Terms, extract
 from pactlens.llm import Client, ModelError, QuotaReached, Unavailable
 from pactlens.screen import SCREEN_MODEL
 from pactlens.web import queue, sample
+from pactlens.web.access import PAGES, Settings
 from pactlens.web.db import connect
-
-MAX_PAGES = 100
 
 
 class Unreadable(ValueError):
@@ -30,18 +30,20 @@ def read_terms(pages: list[str]) -> Terms:
     return terms
 
 
-def read_file(pdf: bytes) -> list[str]:
+def read_file(pdf: bytes, max_pages: int = PAGES) -> list[str]:
     try:
-        pages = read_pdf(BytesIO(pdf))
+        count = len(PdfReader(BytesIO(pdf)).pages)
+        pages = read_pdf(BytesIO(pdf)) if count <= max_pages else []
     except Exception:
         raise Unreadable('No text could be read from this PDF. Scanned, locked or damaged files, and files '
                          'with empty pages, are not supported.') from None
-    if len(pages) > MAX_PAGES:
-        raise Unreadable(f'This contract has {len(pages)} pages. The limit is {MAX_PAGES}.')
+    if count > max_pages:
+        raise Unreadable(f'This contract has {count} pages. The limit is {max_pages}.')
     return [p.replace('\x00', '') for p in pages]
 
 
-def work_once(pool: ConnectionPool, read: Callable[[list[str]], Terms] = read_terms) -> bool:
+def work_once(pool: ConnectionPool, read: Callable[[list[str]], Terms] = read_terms, *,
+              max_pages: int = PAGES) -> bool:
     """Read one waiting contract. Returns False if there was nothing to do.
 
     No connection is held while the model works.
@@ -52,7 +54,7 @@ def work_once(pool: ConnectionPool, read: Callable[[list[str]], Terms] = read_te
             return False
         pdf = db.execute('select pdf from contracts where id = %s', (job.contract_id,)).fetchone()['pdf']
     try:
-        pages = read_file(pdf)
+        pages = read_file(pdf, max_pages)
         terms = read(pages)
         action, details = queue.finish, (pages, json.dumps(asdict(terms)))
     except Unreadable as error:
@@ -74,7 +76,7 @@ def work_once(pool: ConnectionPool, read: Callable[[list[str]], Terms] = read_te
 
 
 def run(pool: ConnectionPool, wake: Event, stop: Event, every: float | None = None,
-        read: Callable[[list[str]], Terms] = read_terms) -> None:
+        read: Callable[[list[str]], Terms] = read_terms, *, max_pages: int = PAGES) -> None:
     """Read contracts until told to stop.
 
     A separate worker looks for jobs every few seconds. Inside the web server, `every` is None: it sleeps
@@ -83,7 +85,7 @@ def run(pool: ConnectionPool, wake: Event, stop: Event, every: float | None = No
     while not stop.is_set():
         wake.clear()
         try:
-            while not stop.is_set() and work_once(pool, read):
+            while not stop.is_set() and work_once(pool, read, max_pages=max_pages):
                 pass
             wait = every
             if every is None:
@@ -100,7 +102,7 @@ def main() -> None:
     sample.save_answers()
     print('Worker ready', flush=True)
     with suppress(KeyboardInterrupt):
-        run(pool, Event(), Event(), every=1)
+        run(pool, Event(), Event(), every=1, max_pages=Settings.from_env().max_pages)
 
 
 if __name__ == '__main__':

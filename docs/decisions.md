@@ -7,8 +7,9 @@ What was chosen, what else was considered, and why. Newest stage first.
 | Decision | Alternatives | Why |
 |---|---|---|
 | A secret cookie for each browser | Accounts with passwords | Visitors can try it at once, and there are no passwords or emails to protect |
-| Uploads need a code, the sample does not | Open to all, or closed to all | Every upload uses a shared AI limit. The sample must work for anyone |
-| A public server without a code refuses uploads | Allow them | A forgotten setting should fail safe |
+| Let everyone upload 2 short contracts a day, 10 in total | Only the sample, or an access code | With uploads closed the site looked static, and most visitors would not have a code. A code is still possible |
+| A public server refuses uploads unless a setting allows them | Allow them | A forgotten setting should fail safe |
+| Limit visitors by cookie, and everyone by a total | Limit by internet address | Colleges and offices share one address. Clearing cookies gets past the first limit but not the total |
 | Upload limits counted in the database | The token log on disk | A free host loses its files on restart, which would reset the limit |
 | Replay saved model answers for the sample | Call the model each time, or save the finished result | Costs no quota, and the PDF reading and evidence checks still run for real |
 | The worker can run inside the web server | A second service | Free hosts run one process. The queue is the same, so a separate worker still works |

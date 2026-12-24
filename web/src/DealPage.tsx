@@ -60,7 +60,7 @@ export function DealPage({ id }: { id: string }) {
         <p>Add the contract the vendor sent. PactLens finds the terms that cost you money and checks them against your limits.</p>
       )}
       {!negotiation && (!first || first.status === 'done' || first.status === 'failed') && (
-        <Upload label={first ? 'Use a different contract' : 'Add the first contract'} busy={busy} quiet={!!first} onFile={(file) => act(() => api.upload(id, 'first', file))} />
+        <Upload label={first ? 'Use a different contract' : 'Add the first contract'} busy={busy} quiet={!!first} offerTest={!first} onFile={(file) => act(() => api.upload(id, 'first', file))} />
       )}
     </Fold>
   )
@@ -151,11 +151,11 @@ function Reading({ contract }: { contract: Contract }) {
   )
 }
 
-function Upload(props: { label: string; busy: boolean; quiet: boolean; onFile: (file: File) => void; sample?: () => void }) {
+function Upload(props: { label: string; busy: boolean; quiet: boolean; offerTest?: boolean; onFile: (file: File) => void; sample?: () => void }) {
   const input = useRef<HTMLInputElement>(null)
   const [access, setAccess] = useState<Access | null>(null)
   const [asking, setAsking] = useState(false)
-  useEffect(() => void api.access().then(setAccess, () => {}), [])
+  useEffect(() => void (props.busy || api.access().then(setAccess, () => {})), [props.busy])
   const locked = access !== null && !access.unlocked
 
   return (
@@ -173,11 +173,18 @@ function Upload(props: { label: string; busy: boolean; quiet: boolean; onFile: (
       />
       <div className="actions">
         {props.sample && <button className="primary" disabled={props.busy} onClick={props.sample}>Add the sample final contract</button>}
-        <button className={props.sample || props.quiet ? '' : 'primary'} disabled={props.busy || access === null || access.uploads === 'closed'} onClick={() => (locked ? setAsking(true) : input.current?.click())}>{props.label}</button>
+        <button className={props.sample || props.quiet ? '' : 'primary'} disabled={props.busy || access === null || access.uploads === 'closed' || access.left === 0} onClick={() => (locked ? setAsking(true) : input.current?.click())}>{props.label}</button>
       </div>
       {locked && asking && <CodeForm onOpen={(next) => { setAccess(next); setAsking(false) }} />}
       {access?.uploads === 'closed' && <p className="quiet">Uploads are turned off on this server. The sample deal still works.</p>}
-      <p className="quiet">PDF with selectable text, up to 100 pages. The text is sent to an outside AI service, so use only fictional or public contracts.</p>
+      {access?.left === 0 && <p className="quiet">Today’s uploads are used up. Try again tomorrow. The sample deal still works.</p>}
+      {access?.uploads === 'limited' && !!access.left && (
+        <p className="quiet">You can upload {access.left} more {access.left === 1 ? 'contract' : 'contracts'} today.</p>
+      )}
+      {props.offerTest && access?.uploads !== 'closed' && access?.left !== 0 && (
+        <p>No contract to hand? <a href="/api/test-contract" download>Download a fictional one</a>, then add it here.</p>
+      )}
+      <p className="quiet">PDF with selectable text, up to {access?.max_pages ?? 100} pages. The text is sent to an outside AI service, so use only fictional or public contracts.</p>
     </div>
   )
 }
