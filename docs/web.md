@@ -41,6 +41,20 @@ In a second window with the same `DATABASE_URL`, and `GROQ_API_KEY` set, start t
 
 Then open http://localhost:8000. Tables are created on first start.
 
+## The live demo
+
+https://pactlens-demo.onrender.com runs the Docker image as one free Render service in Singapore, with a free Neon
+PostgreSQL database in the same region. Render builds it again when `main` changes.
+
+| Setting | Value |
+|---|---|
+| `DATABASE_URL` | Neon's direct address, without its connection pooler. PactLens has its own pool |
+| `PACTLENS_HOSTS` | `pactlens-demo.onrender.com` |
+| `PACTLENS_INLINE_WORKER` | `1` |
+
+No access code and no AI key are set, so uploads are refused and visitors cannot use the AI limit. The service sleeps
+after 15 minutes without visitors. Check it with `python -m pactlens.web.smoke https://pactlens-demo.onrender.com`.
+
 ## Who can see and do what
 
 There are no accounts. Each browser gets a random secret in a protected cookie, and the database stores only its

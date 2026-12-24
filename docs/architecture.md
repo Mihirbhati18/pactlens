@@ -1,8 +1,8 @@
 # Architecture
 
 Status: the benchmark, extraction, policy engine, final check and negotiation engine are built. The
-held-out contracts are scored, see the README. The web app runs in containers on one computer and is not
-deployed yet.
+held-out contracts are scored, see the README. The web app runs in containers. A
+demo with the sample deal is at https://pactlens-demo.onrender.com.
 
 ```mermaid
 flowchart TD
