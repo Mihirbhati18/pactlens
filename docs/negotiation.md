@@ -30,7 +30,19 @@ its limit by the same share each round, with the same limits, vendors and rule f
 | Average round of agreement | 5.2 | 5.5 |
 
 The engine's deal scored higher in 113 scenarios, lower in 16 and the same in 38. The engine was improved on
-these same scenarios, so they are not a final result. A held-out set exists and has not been run.
+these same scenarios, so they are not a final result.
+
+**Final result.** 200 held-out scenarios, run once on 2026-12-24 with the engine unchanged. A deal was possible in 166.
+
+| | This engine | Fixed concessions |
+|---|---:|---:|
+| Deals reached, of those possible | 166/166 | 166/166 |
+| Deals outside policy | 0 | 0 |
+| Average buyer score, of 100 | 36.4 | 19.1 |
+| Average round of agreement | 5.2 | 5.4 |
+
+The engine's deal scored higher in 103, lower in 13 and the same in 50. The held-out scenarios use the same three
+kinds of simulated vendor with new numbers, so this does not show how it would do against real vendors.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pactlens.benchmark.negotiate
