@@ -1,6 +1,6 @@
 # Test on real contracts
 
-**Status: contracts chosen, answers drafted and waiting for a person to check them, nothing scored yet.** The rules
+**Status: contracts chosen and answers checked, nothing scored yet.** The rules
 below were written before any score.
 
 The 60 benchmark contracts are fictional and written for this project. This test asks how PactLens does on
@@ -22,8 +22,8 @@ By length, the third and seventh are for practice. The other 8 are for the final
 
 ## Answers
 
-The first plan was that a person writes all answers. Instead, an AI tool helped to draft them, and Mihir checks each
-one against the contract before the score. Each answer has the page and the sentence. The six terms are price, compulsory extra charges,
+The first plan was that a person writes all answers. Instead, an AI tool helped with some of them, and Mihir
+checked them. They are in `data/real/answers.json`. Each answer has the page and the sentence. The six terms are price, compulsory extra charges,
 largest yearly increase, days to pay, uptime promise and contract length. Each is a number, "not in contract" or
 "unclear". The answers are settled before PactLens reads a final contract.
 
@@ -35,7 +35,11 @@ largest yearly increase, days to pay, uptime promise and contract length. Each i
 3. A term is correct if both give the same number, or if both say there is no definite number.
 4. A definite number where the answer has none, or a different number, counts as wrong. No number where the answer
    has one counts as missed. These are reported apart, because a wrong number is worse than a missing one.
-5. An answer found to be mistaken may be corrected only by checking the contract, and each correction is listed.
+5. Answers are turned into numbers by fixed rules. No compulsory extra charge in the contract means 0. A charge given
+   as a share of another amount has no definite yearly number. A price without a clear currency is compared by number.
+6. Four answers were questioned before the score and kept as they were: the price of final-2, the extra charges of
+   final-7, and the days to pay of final-7 and final-8. The result says how much depends on them.
+7. An answer found to be mistaken may be corrected only by checking the contract, and each correction is listed.
 
 Amounts are compared in the currency of the contract. In the product, a price in another currency is never compared
 with a rupee budget.
