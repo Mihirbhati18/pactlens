@@ -31,10 +31,12 @@ largest yearly increase, days to pay, uptime promise and contract length. Each i
 
 1. The draft answers were seen during development, so the way PactLens reads contracts stays as it was before they
    arrived (commit `675d462`). The 2 practice contracts only test the scoring.
+   The first practice run showed that the scorer gave up after one unusable answer, while the web app tries three
+   times. The scorer now does the same.
 2. PactLens reads the 8 final contracts once, and the result is published whatever it is.
 3. A term is correct if both give the same number, or if both say there is no definite number.
 4. A definite number where the answer has none, or a different number, counts as wrong. No number where the answer
-   has one counts as missed. These are reported apart, because a wrong number is worse than a missing one.
+   has one counts as missed. If a contract cannot be read at all, its six terms count as not read. These are reported apart, because a wrong number is worse than a missing one.
 5. Answers are turned into numbers by fixed rules. No compulsory extra charge in the contract means 0. A charge given
    as a share of another amount has no definite yearly number. A price without a clear currency is compared by number.
 6. Four answers were questioned before the score and kept as they were: the price of final-2, the extra charges of

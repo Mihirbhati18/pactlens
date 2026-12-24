@@ -4,6 +4,8 @@ import pytest
 
 from pactlens.evidence import read_pdf
 from pactlens.extraction import TERMS
+from pactlens.llm import ModelError
+from pactlens.real import score
 from pactlens.real.build import LONGEST, SIZE, choose, write_pdf
 from pactlens.real.score import ANSWERS, expected, outcome
 
@@ -63,3 +65,22 @@ def test_every_saved_answer_can_be_scored():
 def test_wrong_and_missing_numbers_are_counted_apart():
     assert [outcome(*pair) for pair in ((5, 5), (None, None), (5, None), (5, 6), (None, 6))] == [
         'correct number', 'correctly left open', 'missed', 'wrong number', 'wrong number']
+
+
+@pytest.mark.parametrize('failures, works', [(0, True), (2, True), (3, False)])
+def test_a_contract_is_tried_three_times(monkeypatch, failures, works):
+    calls = []
+
+    def extract(*args, **kwargs):
+        calls.append(kwargs)
+        if len(calls) <= failures:
+            raise ModelError('unusable')
+        return 'terms', []
+
+    monkeypatch.setattr(score, 'extract', extract)
+    if works:
+        assert score.read([], None, None) == 'terms' and len(calls) == failures + 1
+    else:
+        with pytest.raises(ModelError):
+            score.read([], None, None)
+        assert len(calls) == 3

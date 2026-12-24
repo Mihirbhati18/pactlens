@@ -11,13 +11,14 @@ from decimal import Decimal
 from pathlib import Path
 
 from pactlens.evidence import read_pdf
-from pactlens.extraction import TERMS, extract
+from pactlens.extraction import TERMS, Terms, extract
 from pactlens.llm import Client, ModelError, QuotaReached, Unavailable
 from pactlens.real.build import OUT
 from pactlens.screen import SCREEN_MODEL
 
 ANSWERS = Path('data/real/answers.json')
 YEARLY = {'a year': 1, 'a quarter': 4, 'a month': 12}
+TRIES = 3  # as in the web app, which reads a contract again after an unusable answer
 MONTHS = {'months': 1, 'years': 12}
 
 
@@ -50,6 +51,15 @@ def outcome(want: int | None, got: int | None) -> str:
     return 'missed' if got is None else 'wrong number'
 
 
+def read(pages: list[str], client: Client, screener: Client) -> Terms:
+    for left in reversed(range(TRIES)):
+        try:
+            return extract(pages, client, screener, currency='USD')[0]
+        except ModelError:
+            if not left:
+                raise
+
+
 def main() -> None:
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument('--split', choices=['practice', 'final'], default='practice')
@@ -60,14 +70,14 @@ def main() -> None:
     for name, contract in contracts.items():
         problems, got, alarms = {}, None, 0
         try:
-            terms, _ = extract(read_pdf(OUT / f'{name}.pdf'), client, screener, currency='USD')
+            terms = read(read_pdf(OUT / f'{name}.pdf'), client, screener)
             problems, alarms = terms.problems, len(terms.suspicious)
             got = {t: getattr(terms, t) for t in TERMS}
         except (QuotaReached, Unavailable) as error:
             print(f'Incomplete, no score. Stopped at {name}: {error}. Run again later to continue.')
             raise SystemExit(2) from None
         except ModelError as error:
-            problems = {'all': str(error)}
+            problems = {'all': str(error)[:120]}
         for term in TERMS:
             want = expected(term, contract['answers'][term])
             value = got[term] if got else None
