@@ -90,7 +90,7 @@ On Linux or macOS, use `.venv/bin/python`. For settings and running without Dock
 ## Roadmap
 
 1. ✅ Benchmark, scorer and baselines
-2. Term extraction with evidence. Still to do: real contracts from [CUAD](https://www.atticusprojectai.org/cuad/)
+2. Term extraction with evidence. On real contracts from [CUAD](docs/cuad.md) the model does worse than keyword search so far
 3. ✅ Policy rules and whole-term cost
 4. ✅ Final contract check
 5. Counteroffer engine and simulated vendors. Still to do: comparison with a model choosing the offers
