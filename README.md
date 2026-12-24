@@ -102,7 +102,8 @@ On Linux or macOS, use `.venv/bin/python`. For settings and running without Dock
 
 ## Limits
 
-- The contracts are fictional and come from templates, so results will not transfer directly to real ones.
+- The benchmark contracts are fictional, and the results do not carry over to real ones. In a small test on
+  [8 real contracts](docs/real-contracts.md), PactLens found 7 of 11 printed numbers and could not read 2 contracts.
 - Only six commercial terms are checked. Changes to liability, data protection or termination are not.
 - Contract text is sent to an AI provider. Use only fictional or public contracts.
 - Scanned PDFs are not supported.
@@ -111,7 +112,7 @@ On Linux or macOS, use `.venv/bin/python`. For settings and running without Dock
 ## Documentation
 
 [Architecture](docs/architecture.md) · [Decisions log](docs/decisions.md) · [Benchmark](docs/benchmark.md) ·
-[Extraction](docs/extraction.md) · [Policy](docs/policy.md) · [Final check](docs/final-check.md) ·
+[Extraction](docs/extraction.md) · [Real contracts](docs/real-contracts.md) · [Policy](docs/policy.md) · [Final check](docs/final-check.md) ·
 [Negotiation](docs/negotiation.md) · [Web app](docs/web.md) · [CUAD](docs/cuad.md) · [Pilot](docs/pilot.md)
 
 ## Author

@@ -1,7 +1,41 @@
 # Test on real contracts
 
-**Status: contracts chosen and answers checked, nothing scored yet.** The rules
-below were written before any score.
+**Status: scored once, on 2026-12-24.** The rules below were written before the score.
+
+## Result
+
+**PactLens found 7 of the 11 numbers printed in the 8 final contracts, and could not read 2 contracts at all.**
+It is not ready for real contracts.
+
+| What the contract says | Right | Of |
+|---|---:|---:|
+| A printed number | 7 | 11 |
+| No compulsory extra charge, so 0 | 3 | 7 |
+| No definite number | 20 | 30 |
+| **All terms** | **30** | **48** |
+
+The other 18 are 12 terms in the 2 contracts it could not read, 3 wrong numbers and 3 missed. In the 6 contracts it
+did read, 30 of 36 terms are right.
+
+**The total says little.** Most terms are not in these contracts, so a tool that finds nothing and reports no extra
+charges would get 37 of 48. The printed numbers are the fair measure, and there such a tool gets 0 of 11.
+
+What went wrong:
+
+- **final-3 and final-5 were not read.** The provider refused the model's answer three times because it did not match
+  the required format. In practice-2 the same error came from a price without a period, where the format demands one.
+- **"By the 5th day of each month" was read as 5 days to pay** in final-4. The number is in the quote, so the evidence
+  check passed. It proves that a number is in the contract, not that it means what the term asks.
+- **final-8:** a $20,000 yearly maintenance plan, optional according to the answers, was reported as the price.
+- **final-7:** a yearly maintenance fee of 17% of the licence fee was not reported, and extra charges were given as 0.
+  This is the most serious one, because it hides a cost.
+- The other three are a fee for each access and a development fee treated as unsettled extra charges, and a payment
+  period that covers only some repair work.
+
+If the two questioned answers about days to pay were read as "unclear", the total would be between 29 and 31.
+
+In practice, 10 of 12 terms were right after the scorer was corrected. The rows are in `data/real/`. These contracts
+are used up: after any fix, a new result needs new contracts.
 
 The 60 benchmark contracts are fictional and written for this project. This test asks how PactLens does on
 contracts that real companies signed.
