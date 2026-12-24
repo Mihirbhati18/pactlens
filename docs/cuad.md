@@ -91,30 +91,32 @@ missing or malformed outputs.
 ## Language model
 
 `pactlens.cuad.model` splits a contract into passages, keeps the likely ones with loose patterns, and asks
-`gpt-oss-120b` for the numbers of the passages that answer each question. Code copies the quote from the contract, so
-the model cannot invent one. One request per contract, at most about 20,000 characters.
+`gpt-oss-120b` to label each of them. Code copies the quote from the contract, so the model cannot invent one. One
+request per contract, at most about 20,000 characters.
 
-On the same 20 development contracts **it did worse than the keyword baseline**:
+On the same 20 development contracts it finds about as many clauses as the keyword baseline, but **its extra quotes
+make it worse overall**:
 
-| | Model | Keyword |
-|---|---:|---:|
-| Clauses found (of 70) | 45 | 49 |
-| Wrong or extra quotes | 32 | 13 |
-| F1 | 0.61 | 0.74 |
-
-| Category | Model found | Model extra | Model missed |
+| | First version | Current version | Keyword |
 |---|---:|---:|---:|
-| Renewal Term | 6 | 3 | 2 |
-| Notice Period To Terminate Renewal | 3 | 2 | 3 |
-| Termination For Convenience | 3 | 3 | 6 |
-| Cap On Liability | 14 | 19 | 14 |
-| Governing Law | 19 | 5 | 0 |
+| Clauses found (of 70) | 45 | 50 | 49 |
+| Wrong or extra quotes | 32 | 36 | 13 |
+| F1 | 0.61 | 0.64 | 0.74 |
 
-- Most errors are about liability. The model lists clauses that deny a duty, and headings, as limits, and misses
-  "sole remedy" clauses.
-- The keyword rules were tuned on these 20 contracts, which favours them. The model's instructions were revised once,
-  after looking at 6 of the contracts.
+| Category, current version | Found | Extra | Missed |
+|---|---:|---:|---:|
+| Renewal Term | 5 | 3 | 3 |
+| Notice Period To Terminate Renewal | 3 | 2 | 3 |
+| Termination For Convenience | 5 | 6 | 4 |
+| Cap On Liability | 18 | 16 | 10 |
+| Governing Law | 19 | 9 | 0 |
+
+- The first version asked for a list of passage numbers per question. The current one labels every passage in turn,
+  joins sentences cut by page breaks and leaves out headings.
+- Most extra quotes are about liability: the model takes any "is not liable" sentence as a limit on liability.
+- The keyword rules were tuned on these 20 contracts, which favours them. So was the model, more lightly.
 - Some extra quotes look right but are not in the labels, such as a second governing-law clause. They count as errors.
+- Not tried yet: a second request that checks only the chosen passages, to cut the extra quotes.
 - The 30 held-out contracts have not been run with either method.
 
 ```sh
