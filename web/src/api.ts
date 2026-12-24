@@ -83,7 +83,7 @@ export type DealRow = {
   negotiation: Negotiation['status'] | null
   final: boolean
 }
-export type Access = { uploads: 'open' | 'code' | 'closed'; unlocked: boolean; keep_days: number | null }
+export type Access = { uploads: 'open' | 'code' | 'limited' | 'closed'; unlocked: boolean; left: number | null; max_pages: number; keep_days: number | null }
 export type Page = { text: string; pages: number; filename: string; number: number }
 
 async function call<T>(method: string, path: string, body?: unknown): Promise<T> {

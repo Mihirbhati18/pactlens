@@ -12,6 +12,7 @@ from pactlens.policy import Policy
 R = 100  # paise in a rupee
 DEMO = Path('data/demo')
 FIRST, FINAL = DEMO / 'first-contract.pdf', DEMO / 'final-contract.pdf'
+TRY = DEMO / 'payroll-agreement.pdf'  # for visitors who want to try an upload, see payroll.py
 ANSWERS = DEMO / 'answers'  # the model's saved answers for both contracts
 NAME = 'Sample: support desk software'
 ROUNDS = 5

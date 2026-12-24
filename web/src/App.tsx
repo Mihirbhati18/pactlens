@@ -67,7 +67,7 @@ function Home() {
         </p>
         <div className="actions">
           <button className="primary" onClick={openSample} disabled={busy}>Open the sample deal</button>
-          <a className="button" href="#/deals/new">Start your own</a>
+          <a className="button" href="#/deals/new">Check your own contract</a>
         </div>
       </section>
       <figure className="sheet specimen" aria-label="Example of a changed term">

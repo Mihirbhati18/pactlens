@@ -20,6 +20,7 @@ services:
       DATABASE_URL: &database postgresql://pactlens:${POSTGRES_PASSWORD:-pactlens}@db:5432/pactlens
       PACTLENS_HOSTS: ${PACTLENS_HOSTS:-}
       PACTLENS_ACCESS_CODE: ${PACTLENS_ACCESS_CODE:-}
+      PACTLENS_UPLOADS: ${PACTLENS_UPLOADS:-}
     ports: ["127.0.0.1:${PACTLENS_PORT:-8000}:8000"]
     depends_on: {db: {condition: service_healthy}}
     healthcheck:
@@ -31,6 +32,9 @@ services:
     command: python -m pactlens.web.worker
     environment:
       DATABASE_URL: *database
+      PACTLENS_HOSTS: ${PACTLENS_HOSTS:-}
+      PACTLENS_ACCESS_CODE: ${PACTLENS_ACCESS_CODE:-}
+      PACTLENS_UPLOADS: ${PACTLENS_UPLOADS:-}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       PACTLENS_DAILY_TOKENS: ${PACTLENS_DAILY_TOKENS:-100000}
     volumes: [runs:/app/runs]

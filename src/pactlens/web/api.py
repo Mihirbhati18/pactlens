@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from uuid import UUID
 
 from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from psycopg import Connection
 from psycopg_pool import ConnectionPool
@@ -210,7 +210,8 @@ def create_app(pool: ConnectionPool | None = None, settings: Settings | None = N
             access.expire(db, settings)
         if settings.worker:
             sample.save_answers()
-            reader = Thread(target=worker.run, args=(pool, wake, stop), daemon=True)
+            reader = Thread(target=worker.run, args=(pool, wake, stop),
+                            kwargs=dict(max_pages=settings.max_pages), daemon=True)
             reader.start()
         yield
         stop.set()
@@ -265,12 +266,18 @@ def create_app(pool: ConnectionPool | None = None, settings: Settings | None = N
 
     def access_view(db: Connection, who: str) -> dict:
         return dict(uploads=settings.uploads, unlocked=access.unlocked(db, who, settings),
+                    left=access.uploads_left(db, who, settings), max_pages=settings.max_pages,
                     keep_days=settings.keep_days if settings.public else None)
 
     @app.get('/api/access')
     def get_access(who: Visitor) -> dict:
         with pool.connection() as db:
             return access_view(db, who)
+
+    @app.get('/api/test-contract')
+    def test_contract() -> FileResponse:
+        """A fictional contract for visitors who want to try an upload. It is read like any other."""
+        return FileResponse(sample.TRY, media_type='application/pdf', filename=sample.TRY.name)
 
     @app.post('/api/access')
     def enter_code(body: CodeIn, request: Request, response: Response) -> dict:

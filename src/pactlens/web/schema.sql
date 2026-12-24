@@ -21,6 +21,7 @@ create table if not exists uses (
     kind text not null check (kind in ('upload', 'wrong_code')),
     at timestamptz not null default now()
 );
+alter table uses add column if not exists visitor text;
 create index if not exists uses_recent on uses (kind, at);
 
 create table if not exists contracts (
