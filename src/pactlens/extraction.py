@@ -94,6 +94,13 @@ _ONES = ('zero one two three four five six seven eight nine ten eleven twelve th
 _TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split()
 _WORD = re.compile(
     rf'\b(?:({"|".join(_TENS)})(?:[- ]({"|".join(_ONES[1:10])}))?|({"|".join(_ONES)}))\b', re.I)
+_CURRENCIES = {name: re.compile(pattern) for name, pattern in {
+    'INR': r'₹|\bINR\b|\b[Rr]s\b|\b(?i:rupees?)\b',
+    'USD': r'(?<![A-Z])(?:US|U\.S\.)? ?\$|\bUSD\b|\b(?i:dollars?)\b',
+    'EUR': r'€|\bEUR\b|\b(?i:euros?)\b',
+    'GBP': r'£|\bGBP\b|\b(?i:pounds sterling)\b',
+    'another currency': r'\b(?:AUD|CAD|SGD|AED|JPY|CHF|CNY|HKD|NZD|ZAR)\b|\b(?:A|C|S|HK|NZ)\$|¥',
+}.items()}
 _DIGITS = re.compile(r'(\d[\d,]*(?:\.\d+)?)(\s*(?:lakhs?|lacs?|crores?)\b)?', re.I)
 
 
@@ -112,13 +119,20 @@ def numbers_in(text: str) -> set[Decimal]:
     return found
 
 
+def currency_of(text: str) -> str | None:
+    """The one currency named in the text, or None if it names none or several."""
+    found = {name for name, pattern in _CURRENCIES.items() if pattern.search(text)}
+    return found.pop() if len(found) == 1 else None
+
+
 def _whole(value: Decimal) -> int:
     return int(value.to_integral_value(ROUND_HALF_UP))
 
 
 class _Checker:
-    def __init__(self, clauses: list[Clause]):
+    def __init__(self, clauses: list[Clause], currency: str):
         self.clauses = {c.id: c for c in clauses}
+        self.currency = currency
 
     def source(self, item: dict) -> dict:
         """The quote with its page, or ValueError if it is not in the cited clause."""
@@ -126,6 +140,21 @@ class _Checker:
         if clause is None or not contains_quote(clause.text, item['quote']):
             raise ValueError('quote not found in the cited clause')
         return dict(page=clause.page, quote=item['quote'])
+
+    def money(self, item: dict) -> Decimal:
+        """An amount, or ValueError if it is not in the expected currency.
+
+        Looks for the currency in the quote, then its clause, then every clause. An amount without any
+        currency is refused too, because comparing it with a budget would be a guess.
+        """
+        value = self.number(item, 'amount')
+        clause = self.clauses[item['clause']].text
+        texts = (item['quote'], clause, ' '.join(c.text for c in self.clauses.values()))
+        found = next(filter(None, map(currency_of, texts)), None)
+        if found != self.currency:
+            raise ValueError(f'currency is {found}, not {self.currency}' if found
+                             else 'currency is not stated')
+        return value
 
     def number(self, item: dict, key: str) -> Decimal:
         if item[key] is None:
@@ -136,9 +165,12 @@ class _Checker:
         return value
 
 
-def check(answer: dict, clauses: list[Clause]) -> Terms:
-    """Turn a model answer into terms, keeping only what the text supports."""
-    terms, checker = Terms(), _Checker(clauses)
+def check(answer: dict, clauses: list[Clause], currency: str = 'INR') -> Terms:
+    """Turn a model answer into terms, keeping only what the text supports.
+
+    Amounts in any other currency are left out and reported as a problem, never converted.
+    """
+    terms, checker = Terms(), _Checker(clauses, currency)
 
     def settle(term: str, item: dict, key: str, convert) -> None:
         try:
@@ -147,9 +179,10 @@ def check(answer: dict, clauses: list[Clause]) -> Terms:
                 if item['status'] == 'vague':
                     terms.evidence[term] = [checker.source(item)]
                 return
-            source, value = checker.source(item), convert(checker.number(item, key))
-            setattr(terms, term, value)
+            source = checker.source(item)
             terms.evidence[term] = [source]
+            value = convert(checker.money(item) if key == 'amount' else checker.number(item, key))
+            setattr(terms, term, value)
         except ValueError as error:
             terms.problems[term] = str(error)
 
@@ -171,7 +204,7 @@ def check(answer: dict, clauses: list[Clause]) -> Terms:
                 raise ValueError(f'compulsory charge without a price: {charge["name"]}')
             if charge['per'] not in PER_YEAR:
                 raise ValueError(f'compulsory charge that is not yearly: {charge["name"]}')
-            total += _whole(checker.number(charge, 'amount') * PER_YEAR[charge['per']] * 100)
+            total += _whole(checker.money(charge) * PER_YEAR[charge['per']] * 100)
         terms.extra = total
     except ValueError as error:
         terms.problems['extra'] = str(error)
@@ -181,7 +214,7 @@ def check(answer: dict, clauses: list[Clause]) -> Terms:
 
 
 def extract(pages: list[str], client: Client, screener: Client | None = None,
-            review: bool = False) -> tuple[Terms, list[dict]]:
+            review: bool = False, currency: str = 'INR') -> tuple[Terms, list[dict]]:
     """Return the checked terms and one usage record for each model call.
 
     Without a screener, hidden instructions in the contract can change the result.
@@ -194,6 +227,6 @@ def extract(pages: list[str], client: Client, screener: Client | None = None,
     calls.append(client.ask(RULES, data, SCHEMA))
     if review:
         calls.append(client.ask(RULES + REVIEW, {**data, 'draft': calls[-1]['answer']}, SCHEMA))
-    terms = check(calls[-1]['answer'], clauses)
+    terms = check(calls[-1]['answer'], clauses, currency)
     terms.suspicious = [dict(page=c.page, quote=c.text) for c in suspicious]
     return terms, calls

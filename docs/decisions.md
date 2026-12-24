@@ -17,6 +17,9 @@ What was chosen, what else was considered, and why. Newest stage first.
 
 **What went wrong**
 
+- The first live version never looked at the currency, so $50,000 would have been compared with a budget of ₹50,000.
+  Amounts must now be in rupees, or they are reported as not settled. Every benchmark contract was in rupees, so no
+  test could show this.
 - The running-server test took 33 seconds on Windows, because `localhost` tries IPv6 first and waits. With
   `127.0.0.1` it takes 4.
 

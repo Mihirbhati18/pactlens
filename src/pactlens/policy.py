@@ -138,7 +138,8 @@ def _cost(terms: Terms, limit: int | None, costs: list[int] | None) -> RuleResul
                                 f'{rupees(limit)}.', evidence)
     # Something is missing. The parts that are known can still be enough to fail.
     known = yearly_costs(terms.base or 0, terms.extra or 0, terms.increase_bp or 0, terms.term_months or 12)
-    missing = ', '.join(_NAMES[n] for n in used if getattr(terms, n) is None)
+    why = {n: f' ({p})' for n, p in terms.problems.items() if p.startswith('currency')}
+    missing = ', '.join(_NAMES[n] + why.get(n, '') for n in used if getattr(terms, n) is None)
     if max(known) > limit:
         return RuleResult(FAIL, f'The known costs alone reach {rupees(max(known))} in a year, '
                                 f'over your budget of {rupees(limit)}. Not settled: {missing}.', evidence)
