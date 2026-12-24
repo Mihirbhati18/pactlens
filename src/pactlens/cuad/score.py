@@ -7,6 +7,8 @@ from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass
 from importlib import import_module
 
+from pactlens.llm import QuotaReached, Unavailable
+
 from .dataset import CATEGORIES, SPLITS, Contract, load_split
 
 Predictor = Callable[[str], dict[str, list[str]]]
@@ -119,6 +121,8 @@ def evaluate(contracts: Iterable[Contract], predict: Predictor, *, details: bool
         count += 1
         try:
             output = predict(contract.text)
+        except (QuotaReached, Unavailable):
+            raise  # says nothing about the method, so there is no score
         except Exception:
             # A failed call is wrong for every category. Continue scoring the other contracts.
             output = None
@@ -174,7 +178,10 @@ def main() -> None:
         if not callable(predict):
             parser.error(f"{args.method} is not callable")
 
-    report = evaluate(load_split(args.split), predict, details=args.details)
+    try:
+        report = evaluate(load_split(args.split), predict, details=args.details)
+    except (QuotaReached, Unavailable) as stop:
+        raise SystemExit(f"Incomplete, no score. {stop}") from None
     print(json.dumps({"method": args.method, "split": args.split, **report}, indent=2))
 
 

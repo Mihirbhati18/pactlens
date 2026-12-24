@@ -88,6 +88,39 @@ Keyword precision is 49/62, recall is 49/70, and F1 is 98/132. Always-empty prec
 recall is 0/70, and F1 is 0/70. Both methods had zero quotes absent from the source and zero
 missing or malformed outputs.
 
+## Language model
+
+`pactlens.cuad.model` splits a contract into passages, keeps the likely ones with loose patterns, and asks
+`gpt-oss-120b` for the numbers of the passages that answer each question. Code copies the quote from the contract, so
+the model cannot invent one. One request per contract, at most about 20,000 characters.
+
+On the same 20 development contracts **it did worse than the keyword baseline**:
+
+| | Model | Keyword |
+|---|---:|---:|
+| Clauses found (of 70) | 45 | 49 |
+| Wrong or extra quotes | 32 | 13 |
+| F1 | 0.61 | 0.74 |
+
+| Category | Model found | Model extra | Model missed |
+|---|---:|---:|---:|
+| Renewal Term | 6 | 3 | 2 |
+| Notice Period To Terminate Renewal | 3 | 2 | 3 |
+| Termination For Convenience | 3 | 3 | 6 |
+| Cap On Liability | 14 | 19 | 14 |
+| Governing Law | 19 | 5 | 0 |
+
+- Most errors are about liability. The model lists clauses that deny a duty, and headings, as limits, and misses
+  "sole remedy" clauses.
+- The keyword rules were tuned on these 20 contracts, which favours them. The model's instructions were revised once,
+  after looking at 6 of the contracts.
+- Some extra quotes look right but are not in the labels, such as a second governing-law clause. They count as errors.
+- The 30 held-out contracts have not been run with either method.
+
+```sh
+python -m pactlens.cuad.score --method pactlens.cuad.model:predict --split dev
+```
+
 ## Limits
 
 - Development scores reflect a small sample used to tune the rules. Length coverage balances
