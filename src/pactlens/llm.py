@@ -86,14 +86,15 @@ class Client:
         key = os.environ.get('GROQ_API_KEY')
         if not key:
             raise ModelError('GROQ_API_KEY is not set')
-        self._reserve(len(body) // 4 + min(max_tokens, TYPICAL_ANSWER))
-        record = self._attempt(body, key)
+        need = len(body) // 4 + min(max_tokens, TYPICAL_ANSWER)
+        self._reserve(need)
+        record = self._attempt(body, key, need)
         temporary = path.with_suffix('.tmp')
         temporary.write_text(json.dumps(record, indent=1), encoding='utf8')
         temporary.replace(path)
         return {**record, 'cached': False}
 
-    def _attempt(self, body: bytes, key: str, tries: int = 3) -> dict:
+    def _attempt(self, body: bytes, key: str, need: int, tries: int = 3) -> dict:
         problem = ''
         for attempt in range(tries):
             started = time.monotonic()
@@ -108,7 +109,10 @@ class Client:
                 elif error.code >= 500:
                     wait = 2 ** (attempt + 1)
                 else:
-                    raise ModelError(f'{problem}: {error.read().decode(errors="replace")[:300]}') from None
+                    details = error.read().decode(errors='replace')
+                    if 'failed_generation' in details:  # the model did answer, but no usage is reported
+                        self._record({'total_tokens': need})
+                    raise ModelError(f'{problem}: {details[:600]}') from None
                 self.sleep(wait)
                 continue
             except (URLError, TimeoutError) as error:
