@@ -55,19 +55,16 @@
  },
  "model": "openai/gpt-oss-120b",
  "usage": {
-  "queue_time": 0.056821575,
-  "prompt_tokens": 1933,
-  "prompt_time": 0.022144154,
-  "completion_tokens": 643,
-  "completion_time": 0.867439749,
-  "total_tokens": 2576,
-  "total_time": 0.889583903,
-  "prompt_tokens_details": {
-   "cached_tokens": 1024
-  },
+  "queue_time": 0.291428807,
+  "prompt_tokens": 1946,
+  "prompt_time": 0.047331164,
+  "completion_tokens": 736,
+  "completion_time": 0.847316193,
+  "total_tokens": 2682,
+  "total_time": 0.894647357,
   "completion_tokens_details": {
-   "reasoning_tokens": 153
+   "reasoning_tokens": 246
   }
  },
- "seconds": 1.27
+ "seconds": 1.7
 }

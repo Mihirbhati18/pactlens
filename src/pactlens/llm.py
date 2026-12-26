@@ -29,6 +29,10 @@ class ModelError(RuntimeError):
     """The request was refused or the answer was unusable. This is the method's own failure."""
 
 
+class RefusedAnswer(ModelError):
+    """The model answered, but the provider refused the answer because it did not fit the schema."""
+
+
 class Unavailable(RuntimeError):
     """The network or provider is down. It says nothing about the method, so it must not be scored."""
 
@@ -112,6 +116,7 @@ class Client:
                     details = error.read().decode(errors='replace')
                     if 'failed_generation' in details:  # the model did answer, but no usage is reported
                         self._record({'total_tokens': need})
+                        raise RefusedAnswer(f'{problem}: {details[:600]}') from None
                     raise ModelError(f'{problem}: {details[:600]}') from None
                 self.sleep(wait)
                 continue

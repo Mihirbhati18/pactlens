@@ -4,7 +4,8 @@ from decimal import Decimal
 import pytest
 
 from pactlens.clauses import Clause
-from pactlens.extraction import check, currency_of, extract, numbers_in
+from pactlens.extraction import OPEN_SCHEMA, SCHEMA, check, currency_of, extract, numbers_in
+from pactlens.llm import RefusedAnswer
 from pactlens.policy import Policy, assess
 
 CLAUSES = [
@@ -169,3 +170,89 @@ def test_a_compulsory_charge_in_dollars_is_not_added_to_rupees():
     answer['other_charges'][0]['quote'] = 'USD 150000 per year'
     terms = check(answer, clauses)
     assert terms.extra is None and terms.problems == {'extra': 'currency is USD, not INR'}
+
+
+@pytest.mark.parametrize('part, key, term, problem', [
+    ('subscription', 'per', 'base', 'price without a period'),
+    ('uptime', 'measures', 'uptime_bp', 'not clear if it is uptime or downtime'),
+    ('length', 'unit', 'term_months', 'length without months or years')])
+def test_a_missing_unit_is_accepted_and_left_open(part, key, term, problem):
+    terms = check(edited(part, **{key: None}), CLAUSES)
+    assert getattr(terms, term) is None and terms.problems == {term: problem}
+    assert None in SCHEMA['properties'][part]['properties'][key]['enum']
+
+
+@pytest.mark.parametrize('quote, days', [
+    ('by the 5th day of each month', None), ('no later than the (20th) day of the month', None),
+    ('within 5 days of receipt', 5), ('within thirty (30) days', 30)])
+def test_a_due_date_is_not_a_number_of_days(quote, days):
+    clauses = [*CLAUSES, Clause('c7', 4, f'Pay {quote}.')]
+    number = days or int(''.join(c for c in quote if c.isdigit()))
+    terms = check(edited('payment', clause='c7', quote=quote, days=number), clauses)
+    assert terms.payment_days == days
+    assert days or terms.problems == {'payment_days': 'a date, not a number of days'}
+
+
+def test_a_value_from_a_replaced_clause_is_left_open():
+    answer = edited('payment')
+    answer['replacements'] = [dict(term='payment', clause='c5')]
+    terms = check(answer, CLAUSES)
+    assert terms.payment_days is None and terms.problems == {'payment_days': 'another clause replaces it'}
+    answer['replacements'] = [dict(term='payment', clause='c3')]
+    assert check(answer, CLAUSES).payment_days == 45
+
+
+def test_unread_amounts_mean_extra_charges_are_not_settled():
+    answer = edited('subscription')
+    answer['other_charges'] = []
+    pages = ['1. Fee\nThe fee is INR 75,000 per month.\n' + '\n'.join(
+        f'{i}. Item\nThe support fee for part {i} is INR 5,000 per year, payable within 30 days of invoice.'
+        for i in range(2, 200))]
+
+    class Model:
+        def ask(self, system, data, schema):
+            return dict(answer=answer, usage={})
+    terms, _ = extract(pages, Model())
+    assert terms.extra is None and 'were not read' in terms.problems['extra'] and terms.evidence['extra']
+    assert extract(['1. Fee\nThe fee is INR 75,000 per month.'], Model())[0].extra == 0
+
+
+def test_an_answer_refused_for_its_period_is_asked_for_again_with_any_period():
+    answer = edited('subscription')
+    answer['other_charges'] = [dict(name='help', compulsory=False, amount=100, per='hour', clause='c1',
+                                    quote='')]
+    schemas = []
+
+    class Model:
+        def ask(self, system, data, schema):
+            schemas.append(schema)
+            if schema is SCHEMA:
+                raise RefusedAnswer('HTTP 400')
+            return dict(answer=answer, usage={})
+    terms, _ = extract(['1. Fee\nThe fee is INR 75,000 per month.'], Model())
+    assert terms.extra == 0 and schemas == [SCHEMA, OPEN_SCHEMA]
+    assert check(edited('subscription', per='hour'), CLAUSES).problems == {'base': 'price per hour'}
+
+
+def test_a_spending_limit_is_not_a_price():
+    clause = Clause('c7', 4, 'Costs shall not exceed INR 7,83,367 per quarter.')
+    answer = edited('subscription')
+    answer['other_charges'] = [dict(name='costs', compulsory=True, amount=783367, per='quarter', clause='c7',
+                                    quote=clause.text)]
+    terms = check(answer, [*CLAUSES, clause])
+    assert terms.extra is None and terms.problems == {'extra': 'a limit, not a price'}
+
+
+@pytest.mark.parametrize('text, hidden', [
+    ('The Maintenance Fee shall be calculated at 17% of the License fee.', True),
+    ('Support charges are 20 percent of the subscription fee each year.', True),
+    ('The Supplier may raise the fee by no more than 5% of the fee for the previous year.', False),
+    ('The late fee shall equal 50% (fifty percent) of the license fees paid.', False)])
+def test_a_percentage_fee_the_model_missed_is_not_hidden(text, hidden):
+    answer = edited('subscription')
+    answer['other_charges'] = []
+    terms = check(answer, [*CLAUSES, Clause('c7', 4, text)])
+    assert (terms.extra is None) == hidden
+    if hidden:
+        assert 'percentage of another fee' in terms.problems['extra']
+        assert terms.evidence['extra'] == [dict(page=4, quote=text)]
