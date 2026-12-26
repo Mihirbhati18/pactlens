@@ -1,0 +1,386 @@
+[
+ {
+  "contract": "final-1",
+  "term": "base",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-1",
+  "term": "extra",
+  "want": 0,
+  "got": null,
+  "result": "missed",
+  "problem": "compulsory charge that is not yearly: access fee"
+ },
+ {
+  "contract": "final-1",
+  "term": "increase_bp",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-1",
+  "term": "payment_days",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-1",
+  "term": "uptime_bp",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-1",
+  "term": "term_months",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-2",
+  "term": "base",
+  "want": 210000,
+  "got": 210000,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "final-2",
+  "term": "extra",
+  "want": 0,
+  "got": 0,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "final-2",
+  "term": "increase_bp",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-2",
+  "term": "payment_days",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-2",
+  "term": "uptime_bp",
+  "want": 9900,
+  "got": 9900,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "final-2",
+  "term": "term_months",
+  "want": 12,
+  "got": 12,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "final-3",
+  "term": "base",
+  "want": null,
+  "got": null,
+  "result": "not read",
+  "problem": "HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed"
+ },
+ {
+  "contract": "final-3",
+  "term": "extra",
+  "want": 0,
+  "got": null,
+  "result": "not read",
+  "problem": "HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed"
+ },
+ {
+  "contract": "final-3",
+  "term": "increase_bp",
+  "want": null,
+  "got": null,
+  "result": "not read",
+  "problem": "HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed"
+ },
+ {
+  "contract": "final-3",
+  "term": "payment_days",
+  "want": null,
+  "got": null,
+  "result": "not read",
+  "problem": "HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed"
+ },
+ {
+  "contract": "final-3",
+  "term": "uptime_bp",
+  "want": null,
+  "got": null,
+  "result": "not read",
+  "problem": "HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed"
+ },
+ {
+  "contract": "final-3",
+  "term": "term_months",
+  "want": null,
+  "got": null,
+  "result": "not read",
+  "problem": "HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed"
+ },
+ {
+  "contract": "final-4",
+  "term": "base",
+  "want": 540000,
+  "got": 540000,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "final-4",
+  "term": "extra",
+  "want": 0,
+  "got": 0,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "final-4",
+  "term": "increase_bp",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-4",
+  "term": "payment_days",
+  "want": null,
+  "got": 5,
+  "result": "wrong number",
+  "problem": null
+ },
+ {
+  "contract": "final-4",
+  "term": "uptime_bp",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "no number given"
+ },
+ {
+  "contract": "final-4",
+  "term": "term_months",
+  "want": 6,
+  "got": 6,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "final-5",
+  "term": "base",
+  "want": 2450200,
+  "got": null,
+  "result": "not read",
+  "problem": "HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed"
+ },
+ {
+  "contract": "final-5",
+  "term": "extra",
+  "want": 0,
+  "got": null,
+  "result": "not read",
+  "problem": "HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed"
+ },
+ {
+  "contract": "final-5",
+  "term": "increase_bp",
+  "want": null,
+  "got": null,
+  "result": "not read",
+  "problem": "HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed"
+ },
+ {
+  "contract": "final-5",
+  "term": "payment_days",
+  "want": 30,
+  "got": null,
+  "result": "not read",
+  "problem": "HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed"
+ },
+ {
+  "contract": "final-5",
+  "term": "uptime_bp",
+  "want": null,
+  "got": null,
+  "result": "not read",
+  "problem": "HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed"
+ },
+ {
+  "contract": "final-5",
+  "term": "term_months",
+  "want": 12,
+  "got": null,
+  "result": "not read",
+  "problem": "HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed"
+ },
+ {
+  "contract": "final-6",
+  "term": "base",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-6",
+  "term": "extra",
+  "want": 0,
+  "got": 0,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "final-6",
+  "term": "increase_bp",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-6",
+  "term": "payment_days",
+  "want": 20,
+  "got": 20,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "final-6",
+  "term": "uptime_bp",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-6",
+  "term": "term_months",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-7",
+  "term": "base",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-7",
+  "term": "extra",
+  "want": null,
+  "got": 0,
+  "result": "wrong number",
+  "problem": null
+ },
+ {
+  "contract": "final-7",
+  "term": "increase_bp",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-7",
+  "term": "payment_days",
+  "want": 7,
+  "got": 7,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "final-7",
+  "term": "uptime_bp",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-7",
+  "term": "term_months",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-8",
+  "term": "base",
+  "want": null,
+  "got": 2000000,
+  "result": "wrong number",
+  "problem": null
+ },
+ {
+  "contract": "final-8",
+  "term": "extra",
+  "want": 0,
+  "got": null,
+  "result": "missed",
+  "problem": "compulsory charge without a price: development license fees"
+ },
+ {
+  "contract": "final-8",
+  "term": "increase_bp",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-8",
+  "term": "payment_days",
+  "want": 30,
+  "got": null,
+  "result": "missed",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-8",
+  "term": "uptime_bp",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "final-8",
+  "term": "term_months",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ }
+]

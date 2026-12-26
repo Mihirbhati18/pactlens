@@ -1,5 +1,5 @@
 from pactlens.benchmark.score import BASE, load
-from pactlens.clauses import select, split_clauses
+from pactlens.clauses import LONGEST, select, split_clauses
 from pactlens.evidence import contains_quote, read_pdf
 
 
@@ -32,3 +32,11 @@ def test_selected_clauses_keep_all_decisive_evidence_in_the_longest_contract():
     for found in row['answer']['evidence'].values():
         for e in found:
             assert any(c.page == e['page'] and contains_quote(c.text, e['quote']) for c in chosen)
+
+
+def test_a_long_clause_is_split_between_sentences():
+    sentences = [f'The customer pays INR {i} per year for part {i}.' for i in range(100)]
+    clauses = split_clauses(['1. Fees\n' + '\n'.join(sentences)])
+    assert len(clauses) > 1 and all(len(c.text) <= LONGEST for c in clauses)
+    assert ' '.join(c.text for c in clauses) == 'Fees ' + ' '.join(sentences)
+    assert all(any(s in c.text for c in clauses) for s in sentences)

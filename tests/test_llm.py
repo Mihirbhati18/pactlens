@@ -13,11 +13,11 @@ def reply(content='{"ok": true}', tokens=100, finish='stop'):
                 choices=[dict(finish_reason=finish, message=dict(content=content))])
 
 
-def http_error(code, retry_after=None):
+def http_error(code, retry_after=None, body=b'details'):
     headers = Message()
     if retry_after is not None:
         headers['Retry-After'] = str(retry_after)
-    return HTTPError('url', code, 'error', headers, BytesIO(b'details'))
+    return HTTPError('url', code, 'error', headers, BytesIO(body))
 
 
 @pytest.fixture
@@ -106,3 +106,14 @@ def test_key_is_never_written_to_disk(make, tmp_path):
     client.ask('one', {}, {})
     assert all('test-key' not in p.read_text() for p in tmp_path.rglob('*') if p.is_file())
     assert json.loads((tmp_path / 'usage.jsonl').read_text())['tokens'] == 100
+
+
+def test_an_answer_refused_by_the_provider_counts_towards_the_cap(make):
+    client, _ = make(http_error(400, body=b'{"error": {"failed_generation": "{}"}}'), http_error(400))
+    with pytest.raises(ModelError, match='failed_generation'):
+        client.ask('one', {}, {})
+    used = client.used()
+    assert used > 0
+    with pytest.raises(ModelError):
+        client.ask('one', {}, {})
+    assert client.used() == used  # a request refused before any answer costs nothing

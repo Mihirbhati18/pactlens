@@ -96,4 +96,5 @@ database name must end in `_test`, because the tests empty it. The reading itsel
 - All visitors share one daily limit, so a few people can use it up for everyone.
 - Contract text is sent to the AI provider. Use only fictional or public contracts.
 - Uploaded files are kept until the deal is deleted, by you or after the days set above.
+- Budgets are in rupees. A price in another currency, or in none, is reported as not settled and never compared.
 - PDFs need selectable text, up to 10 MB and 100 pages, or 15 pages with limited uploads.

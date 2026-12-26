@@ -38,6 +38,7 @@ arithmetic, applies the policy and chooses offers. A person approves.
 | `web/` | React site |
 | `src/pactlens/check.py` | Command that checks a contract PDF |
 | `src/pactlens/cuad/` | Scoring on real contracts, see [cuad.md](cuad.md) |
+| `src/pactlens/real/` | Chooses real contracts for a test, see [real-contracts.md](real-contracts.md) |
 | `src/pactlens/benchmark/facts.py` | Answer-key arithmetic, kept apart from the product |
 | `src/pactlens/benchmark/cases.py` | The 60 case definitions |
 | `src/pactlens/benchmark/wording.py` | Contract language for the 5 templates |

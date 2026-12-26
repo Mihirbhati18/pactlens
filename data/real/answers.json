@@ -1,0 +1,393 @@
+{
+ "practice-1": {
+  "title": "NETZEEINC_11_14_2002-EX-10.3-MAINTENANCE AGREEMENT",
+  "answers": {
+   "base": {
+    "answer": "Stated",
+    "number": 40,
+    "unit": "USD a month",
+    "page": 1,
+    "quote": "Bankers Bank agrees to pay fees equal to $40 per month for all Participating Banks (original or added) for which maintenance is provided.",
+    "note": "The agreement says $40 for all participating banks. It gives no separate rate per bank."
+   },
+   "extra": {
+    "answer": "Not in contract"
+   },
+   "increase_bp": {
+    "answer": "Stated",
+    "number": 5,
+    "unit": "%",
+    "page": 1,
+    "quote": "Following the completion of such maintenance term, Bankers Bank may, at its option, renew maintenance for subsequent periods of one (1) year each, subject to adjustments proposed by Netzee not to exceed 5% at least sixty (60) days in advance of the applicable renewal date.",
+    "note": "The cap applies at each annual renewal. Netzee must propose changes at least 60 days in advance."
+   },
+   "payment_days": {
+    "answer": "Not in contract"
+   },
+   "uptime_bp": {
+    "answer": "Stated",
+    "number": 99,
+    "unit": "%",
+    "page": 1,
+    "quote": "(4) availability of basic Services with at least 99% uptime between 4:00 a.m Monday and 7:00 p.m. Friday and between 8:00 a.m. Saturday and 2:00 p.m. Saturday Eastern Time, exclusive of outages caused by off-peak prescheduled maintenance or causes beyond Netzee's reasonable control (including third-party equipment or communications).",
+    "note": "Only the listed Eastern Time windows count. Scheduled off-peak maintenance and events beyond Netzee’s control are excluded."
+   },
+   "term_months": {
+    "answer": "Stated",
+    "number": 1,
+    "unit": "years",
+    "page": 1,
+    "quote": "The maintenance is for a period of one (1) year commencing upon expiration of the initial one (1) year term of the License/Services Schedule.",
+    "note": "Maintenance starts March 1, 2001. Each further year is optional."
+   }
+  }
+ },
+ "practice-2": {
+  "title": "SFGFINANCIALCORP_05_12_2009-EX-10.1-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+  "answers": {
+   "base": {
+    "answer": "Unclear",
+    "page": 6,
+    "quote": "The Licensee shall calculate the license fee payable to the Licensor for each month based on the Monthly Notional Volume bands for that pay period and shall pay the Licensor accordingly.",
+    "note": "Pages 5–6 set rates from $5 to $7.50 per $1 million traded each way. The $35,000 initial payment is separate."
+   },
+   "extra": {
+    "answer": "Stated",
+    "number": 2500,
+    "unit": "USD a month",
+    "page": 7,
+    "quote": "The Licensor shall provide Technical Support Services relating to the maintenance and support of the Software and the Licensee shall pay the Licensor $2,500 per month for such Technical Support Services.",
+    "note": "Technical support is mandatory. The 33% share applies only to specified third-party earnings."
+   },
+   "increase_bp": {
+    "answer": "Not in contract"
+   },
+   "payment_days": {
+    "answer": "Unclear",
+    "page": 6,
+    "quote": "Each payment for a particular calendar month shall be due no later than the (20th) day of the subsequent calendar month.",
+    "note": "Payment is due by the 20th of the following month. There is no fixed number of days from invoice."
+   },
+   "uptime_bp": {
+    "answer": "Unclear",
+    "page": 3,
+    "quote": "Licensor, specifically and without limiting any of the foregoing assumes neither, responsibility or liability for the availability, timeliness or accuracy of the system or any equipment, regardless of whether or not the equipment was recommended, selected, is contained for, or is located on the Licensor's premises.",
+    "note": "The licensor disclaims responsibility for availability and promises no percentage."
+   },
+   "term_months": {
+    "answer": "Stated",
+    "number": 36,
+    "unit": "months",
+    "page": 5,
+    "quote": "Subject to termination pursuant to this Agreement, the Non Exclusive license granted by Licensor to Licensee shall be for an initial period of 36 months, commencing from the acceptance date, (the \"Initial Period\").",
+    "note": "The term starts on acceptance. The licensor can renew for seven more years."
+   }
+  }
+ },
+ "final-1": {
+  "title": "GALACTICOMMTECHNOLOGIESINC_11_07_1997-EX-10.46-WEB HOSTING AGREEMENT",
+  "answers": {
+   "base": {
+    "answer": "Unclear",
+    "page": 1,
+    "quote": "Horst Entertainment agrees to pay Galactcomm $0.01 (one cent) per access up to 400,000 accesses thereafter payment shall be $0.005 (one-half cent) per access.",
+    "note": "The charge depends on access count. The $15,000 licence purchase is optional if Galacticomm terminates."
+   },
+   "extra": {
+    "answer": "Stated",
+    "number": 0,
+    "unit": "other money",
+    "page": 1,
+    "quote": "There shall be no additional fees of any kind paid to Galaticomm, other than those stated within this agreement for software usage and/or bandwidth usage.",
+    "note": "The agreement excludes other fees. Usage is settled weekly."
+   },
+   "increase_bp": {
+    "answer": "Not in contract"
+   },
+   "payment_days": {
+    "answer": "Unclear",
+    "page": 1,
+    "quote": "Horst Entertainment shall send this amount to Galacticomm by no later than Wednesday for accesses used from the previuos week (Monday thru Sunday).",
+    "note": "Each Wednesday covers the previous week. There is no invoice-based deadline."
+   },
+   "uptime_bp": {
+    "answer": "Not in contract"
+   },
+   "term_months": {
+    "answer": "Not in contract"
+   }
+  }
+ },
+ "final-2": {
+  "title": "BANGIINC_05_25_2005-EX-10-Premium Managed Hosting Agreement",
+  "answers": {
+   "base": {
+    "answer": "Stated",
+    "number": 175,
+    "unit": "other money",
+    "page": 1,
+    "quote": "Managed hosting fees are $175 per month for a period of 12 months.",
+    "note": "The fee is $175 per month. Only the hourly rates specify CAD. Bandwidth above 10 G costs $20 per extra 1 G."
+   },
+   "extra": {
+    "answer": "Not in contract"
+   },
+   "increase_bp": {
+    "answer": "Not in contract"
+   },
+   "payment_days": {
+    "answer": "Unclear",
+    "page": 1,
+    "quote": "The billing cycle is the 1st of each month.",
+    "note": "Billing starts on the first of each month. The agreement gives no payment deadline."
+   },
+   "uptime_bp": {
+    "answer": "Stated",
+    "number": 99,
+    "unit": "%",
+    "page": 1,
+    "quote": "Includes a 99 percent server uptime guarantee."
+   },
+   "term_months": {
+    "answer": "Stated",
+    "number": 12,
+    "unit": "months",
+    "page": 1,
+    "quote": "The effective term is 12 months beginning March 1, 2005 and ending February 28, 2006."
+   }
+  }
+ },
+ "final-3": {
+  "title": "Freecook_20180605_S-1_EX-10.3_11233807_EX-10.3_Hosting Agreement",
+  "answers": {
+   "base": {
+    "answer": "Not in contract"
+   },
+   "extra": {
+    "answer": "Not in contract"
+   },
+   "increase_bp": {
+    "answer": "Not in contract"
+   },
+   "payment_days": {
+    "answer": "Unclear",
+    "page": 1,
+    "quote": "Client shall make a prepayment of $1,900 and pay the remaining $3,100 on completion of the Scope of Work.",
+    "note": "The $5,000 design fee is a one-time charge. The balance falls due on completion, with no invoice period."
+   },
+   "uptime_bp": {
+    "answer": "Not in contract"
+   },
+   "term_months": {
+    "answer": "Unclear",
+    "page": 1,
+    "quote": "Terms of the project: 12 weeks from February 8, 2018 to May 3, 2018.",
+    "note": "The 12 weeks cover the design project. The agreement gives no separate initial hosting term."
+   }
+  }
+ },
+ "final-4": {
+  "title": "CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT",
+  "answers": {
+   "base": {
+    "answer": "Stated",
+    "number": 450,
+    "unit": "USD a month",
+    "page": 2,
+    "quote": "The Customer is responsible for paying i-on the recurring monthly fee in the amount of $450.",
+    "note": "One hour of site administration per month is included. Extra time costs $200 an hour."
+   },
+   "extra": {
+    "answer": "Not in contract"
+   },
+   "increase_bp": {
+    "answer": "Not in contract"
+   },
+   "payment_days": {
+    "answer": "Unclear",
+    "page": 2,
+    "quote": "The Customer is responsible for paying the recurring monthly fees by the 5th day of each month beginning in April 1, 1999.",
+    "note": "The fee is due by the fifth of each month. The clause gives no interval from invoice."
+   },
+   "uptime_bp": {
+    "answer": "Unclear",
+    "page": 1,
+    "quote": "i-on will maintain the operation of the Hosted Site continuously, twenty-four (24) hours per day, seven (7) days per week, including holidays, with the exception of reasonable hardware and software maintenance that must be performed on the Hosting Computer and/or the Hosted Site.",
+    "note": "The site should run around the clock except for reasonable maintenance. No uptime percentage is specified."
+   },
+   "term_months": {
+    "answer": "Stated",
+    "number": 6,
+    "unit": "months",
+    "page": 3,
+    "quote": "The term of this Agreement for the Hosted Site shall commence upon April 1, 1999 and shall continue for a period of six (6) months, unless earlier terminated in accordance with provisions hereof.",
+    "note": "Monthly renewals follow unless either party gives at least 15 days’ notice."
+   }
+  }
+ },
+ "final-5": {
+  "title": "IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT",
+  "answers": {
+   "base": {
+    "answer": "Stated",
+    "number": 24502,
+    "unit": "USD a year",
+    "page": 3,
+    "quote": "The total annual maintenance charge amounts to US $24502 for the first year of maintenance.",
+    "note": "Extra phone support after 40 hours and on-site visits cost more only when used (pages 2 and 4)."
+   },
+   "extra": {
+    "answer": "Not in contract"
+   },
+   "increase_bp": {
+    "answer": "Unclear",
+    "page": 2,
+    "quote": "This Agreement shall automatically renew for consecutive one (1) year terms at XIMAGE's then prevailing rates at the end of each one (1) year term unless either party gives at least sixty (60) days prior written notice of the non-renewal of this Agreement.",
+    "note": "Renewals use XIMAGE’s prevailing rates. There is no stated cap."
+   },
+   "payment_days": {
+    "answer": "Stated",
+    "number": 30,
+    "unit": "days",
+    "page": 3,
+    "quote": "MORPHO shall pay all charges under this Agreement, including the total Annual Maintenance Charge, within thirty (30) days after receipt of a valid invoice from XIMAGE.",
+    "note": "The first year and other invoiced charges have a 30-day deadline. Renewal fees must be paid before the next period begins."
+   },
+   "uptime_bp": {
+    "answer": "Not in contract"
+   },
+   "term_months": {
+    "answer": "Stated",
+    "number": 1,
+    "unit": "years",
+    "page": 2,
+    "quote": "XIMAGE's obligations hereunder shall become effective upon the \"Effective Date\" and, unless sooner terminated as provided herein, shall remain in full force and effect for at least one year thereafter.",
+    "note": "The initial minimum is one year. Renewals are annual unless a party gives 60 days’ written notice."
+   }
+  }
+ },
+ "final-6": {
+  "title": "REGANHOLDINGCORP_03_31_2008-EX-10-LICENSE AND HOSTING AGREEMENT",
+  "answers": {
+   "base": {
+    "answer": "Unclear",
+    "page": 5,
+    "quote": "LMG will invoice TAG monthly for its reasonable estimate of the amount due under Section 4.1 for that month. The first such invoice shall be delivered within five (5) days after the Effective Date and shall cover the period between the Effective Date and October 31, 2007. LMG shall reconcile the actual reimbursable costs incurred by TAG for the applicable month with such estimate in the invoice for the next month.",
+    "note": "Actual costs vary. The $783,367 quarterly cap on page 4 covers salaries and benefits only. Page 5 also covers agreed changes and software costs."
+   },
+   "extra": {
+    "answer": "Stated",
+    "number": 0,
+    "unit": "USD a month",
+    "page": 5,
+    "quote": "Except as otherwise agreed by the parties in writing, there are no other or additional charges under this Agreement.",
+    "note": "No separate recurring fee beyond the monthly reimbursements. Preapproved expenses and written changes can still apply."
+   },
+   "increase_bp": {
+    "answer": "Unclear",
+    "page": 5,
+    "quote": "LMG will advise TAG of any significant (i.e., more than ten percent (10%)) increase in any reimbursable costs, and TAG shall have the opportunity to require replacement or substitution of new or different sources for the items intended to achieve an overall lower cost.",
+    "note": "An increase over 10% triggers notice. The clause sets no annual maximum."
+   },
+   "payment_days": {
+    "answer": "Stated",
+    "number": 20,
+    "unit": "days",
+    "page": 5,
+    "quote": "TAG shall make payment within twenty (20) days after receipt of LMG's invoice.",
+    "note": "Undisputed sums are due within 20 days of receipt. Disputed sums are due within five days of resolution."
+   },
+   "uptime_bp": {
+    "answer": "Unclear",
+    "page": 3,
+    "quote": "Except for downtime for scheduled maintenance, LMG shall make the LMG Tools, CSC Software and Other Third Party Software available to users between 7:00 a.m. to 9:00 p.m. Eastern Time.",
+    "note": "The service window runs from 7 a.m. to 9 p.m. Eastern, excluding scheduled maintenance. There is no percentage."
+   },
+   "term_months": {
+    "answer": "Unclear",
+    "page": 9,
+    "quote": "This Agreement shall become effective as of the Effective Date and, unless terminated under this Article, shall continue in effect until the Conversion Date (the \"Term\"); provided that, with respect to any LMG Tools identified in Exhibit A as having a license term beyond the Conversion Date, TAG's License to, and LMG's obligation to provide LMG Services for, such LMG Tools shall survive for the period specified in Exhibit A.",
+    "note": "Page 1 ties the end date to the transition. Page 5 gives an expected date of October 31, 2009 and allows extensions."
+   }
+  }
+ },
+ "final-7": {
+  "title": "TELKOMSALTD_01_30_2003-EX-10-LICENCE AND MAINTENANCE AGREEMENT",
+  "answers": {
+   "base": {
+    "answer": "Unclear",
+    "page": 5,
+    "quote": "In addition to the Licence Fee, TELKOM shall pay to SAP AFRICA an amount equal to that percentage stipulated in 5. 3 (\"the REVENUE SHARE PERCENTAGE\"), of TELKOM'S total gross revenue that TELKOM earns or derives from commercial exploitation of the SOFTWARE licensed in terms hereof.",
+    "note": "The quarterly amount varies with revenue. Annexure 1 on page 17 sets a 10% share and takes priority over conflicting rates on page 5. The $5 million licence fee is separate and paid once."
+   },
+   "extra": {
+    "answer": "Stated",
+    "number": 17,
+    "unit": "%",
+    "page": 19,
+    "quote": "The Maintenance Fee shall be calculated at 17% of the License fee stipulated in annexure 1 for the license of the SOFTWARE.",
+    "note": "Maintenance costs 17% of the licence fee annually, payable in advance in ZAR (page 9). TELKOM can end maintenance with three months’ notice."
+   },
+   "increase_bp": {
+    "answer": "Unclear",
+    "page": 9,
+    "quote": "SAP AFRICA shall be entitled, upon 3 months written notice, to increase the Maintenance Fee by increasing the percentage upon which the Maintenance Fee is calculated or, on another basis provided that any increase to the Maintenance Fee, caused by a combination of increases arising from: 9. 6. 1 inflation; and/or 9. 6. 2 the percentage at which the Maintenance Fee is calculated; and/or 9. 6. 3 USD/ZAR exchange rate movements, shall not be greater than the annual increase in the South African Consumer Price Index for all areas for the immediately preceding year (\"the CPI\"), as published by the Central Statistics Agency of South Africa, or its successors. However, should the Maintenance Fee not be increased by the full extent of the CPI for any one year then, future increases to the Maintenance Fee shall not exceed the difference between the actual increases to the maintenance fee and the cumulative effect of the annual increases in the CPI, for the immediately preceding thirty six consecutive months period.",
+    "note": "The maintenance cap tracks South African inflation, with a 36-month catch-up rule. Revenue sharing is reviewed annually on page 6. Neither has a fixed annual percentage cap."
+   },
+   "payment_days": {
+    "answer": "Stated",
+    "number": 7,
+    "unit": "days",
+    "page": 17,
+    "quote": "The License Fee expressed in ZAR plus VAT thereon shall be payable by TELKOM within 7 days of the date of invoice.",
+    "note": "For the licence fee, Annexure 1 on page 17 overrides the 30 days on page 5. Revenue sharing is due 45 days after quarter-end (page 5)."
+   },
+   "uptime_bp": {
+    "answer": "Unclear",
+    "page": 11,
+    "quote": "Such acceptance shall be based on market norms for the availability levels of Marketset software similar to or the same as Marketset considered to be mission critical, which can be established via independent market research, which shall be the responsibility and for the account of SAP.",
+    "note": "Page 10 disclaims uninterrupted operation. Page 11 gives a remedy for certain 72-hour outages. Neither sets an uptime percentage."
+   },
+   "term_months": {
+    "answer": "Unclear",
+    "page": 6,
+    "quote": "The licence granted hereunder shall become effective upon execution of this AGREEMENT by both parties and shall endure indefinitely unless terminated under clause 6. 2.",
+    "note": "The licence runs indefinitely. The 30 days refer to termination notice."
+   }
+  }
+ },
+ "final-8": {
+  "title": "SUMMAFOURINC_06_19_1998-EX-10.3-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+  "answers": {
+   "base": {
+    "answer": "Unclear",
+    "page": 28,
+    "quote": "The runtime license fee is based on the number of ports of service that a customer can expect the SRM to provide.",
+    "note": "Quarterly runtime fees depend on shipments, ports and processors (pages 2 and 28). The $1.4 million buyout on page 29 is optional."
+   },
+   "extra": {
+    "answer": "Not in contract"
+   },
+   "increase_bp": {
+    "answer": "Not in contract"
+   },
+   "payment_days": {
+    "answer": "Stated",
+    "number": 30,
+    "unit": "days",
+    "page": 6,
+    "quote": "D2 shall have no obligation to correct problems which are due to modifications to Licensed Technology performed by LICENSEE; provided, that if D2 agrees to correct such problems it shall charge its then current time and materials rates, which shall be payable by LICENSEE within thirty days after invoicing by D2.",
+    "note": "Only corrections to licensee modifications have this invoice deadline. Page 2 gives quarterly runtime payments without a general invoice deadline."
+   },
+   "uptime_bp": {
+    "answer": "Not in contract"
+   },
+   "term_months": {
+    "answer": "Unclear",
+    "page": 9,
+    "quote": "This Agreement shall become effective on the Effective Date and shall continue in effect until terminated in accordance with the provisions of this Article 9.",
+    "note": "The agreement runs until terminated. The $20,000 annual maintenance plan is optional (pages 4 and 28). Its 12-month period applies only to support."
+   }
+  }
+ }
+}

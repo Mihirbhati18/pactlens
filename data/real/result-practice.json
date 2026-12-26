@@ -1,0 +1,98 @@
+[
+ {
+  "contract": "practice-1",
+  "term": "base",
+  "want": 48000,
+  "got": 48000,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "practice-1",
+  "term": "extra",
+  "want": 0,
+  "got": 0,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "practice-1",
+  "term": "increase_bp",
+  "want": 500,
+  "got": 500,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "practice-1",
+  "term": "payment_days",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "practice-1",
+  "term": "uptime_bp",
+  "want": 9900,
+  "got": 9900,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "practice-1",
+  "term": "term_months",
+  "want": 12,
+  "got": 12,
+  "result": "correct number",
+  "problem": null
+ },
+ {
+  "contract": "practice-2",
+  "term": "base",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "practice-2",
+  "term": "extra",
+  "want": 3000000,
+  "got": null,
+  "result": "missed",
+  "problem": "compulsory charge that is not yearly: Initial Payment"
+ },
+ {
+  "contract": "practice-2",
+  "term": "increase_bp",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "practice-2",
+  "term": "payment_days",
+  "want": null,
+  "got": 20,
+  "result": "wrong number",
+  "problem": null
+ },
+ {
+  "contract": "practice-2",
+  "term": "uptime_bp",
+  "want": null,
+  "got": null,
+  "result": "correctly left open",
+  "problem": "absent"
+ },
+ {
+  "contract": "practice-2",
+  "term": "term_months",
+  "want": 36,
+  "got": 36,
+  "result": "correct number",
+  "problem": null
+ }
+]
