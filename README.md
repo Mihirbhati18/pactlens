@@ -104,6 +104,8 @@ On Linux or macOS, use `.venv/bin/python`. For settings and running without Dock
 
 - The benchmark contracts are fictional, and the results do not carry over to real ones. In a small test on
   [8 real contracts](docs/real-contracts.md), PactLens found 7 of 11 printed numbers and could not read 2 contracts.
+  The causes were fixed afterwards, but no new real contracts have been scored since.
+- The 21/24 above was measured before those fixes. On the 36 development contracts the result did not change.
 - Only six commercial terms are checked. Changes to liability, data protection or termination are not.
 - Contract text is sent to an AI provider. Use only fictional or public contracts.
 - Scanned PDFs are not supported.

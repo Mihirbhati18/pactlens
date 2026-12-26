@@ -17,6 +17,12 @@ What was chosen, what else was considered, and why. Newest stage first.
 
 **What went wrong**
 
+- The benchmark contracts are short, so nobody noticed that a long contract was cut to a few clauses. The test on
+  [real contracts](real-contracts.md) showed it.
+- The first repair changed the instructions to the model as well. Development fell from 35 to 30 of 36 contracts, and
+  two missing prices were reported as no charge. It was rejected, the old instructions came back, and the checks were
+  moved into code.
+- The usage log did not count answers the provider refused, so the daily cap was too generous.
 - The first live version never looked at the currency, so $50,000 would have been compared with a budget of ₹50,000.
   Amounts must now be in rupees, or they are reported as not settled. Every benchmark contract was in rupees, so no
   test could show this.

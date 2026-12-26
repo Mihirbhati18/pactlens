@@ -1,6 +1,7 @@
 # Test on real contracts
 
-**Status: scored once, on 2026-12-24.** The rules below were written before the score.
+**Status: scored once, on 2026-12-24.** The rules below were written before the score. The reader was changed
+afterwards, see [after the score](#after-the-score).
 
 ## Result
 
@@ -36,6 +37,32 @@ If the two questioned answers about days to pay were read as "unclear", the tota
 
 In practice, 10 of 12 terms were right after the scorer was corrected. The rows are in `data/real/`. These contracts
 are used up: after any fix, a new result needs new contracts.
+
+## After the score
+
+The reader was then changed, using these contracts to find the causes. Read again on 2026-12-26, they show that the
+fixes work on the cases they were made for. **This is not a test result.**
+
+| | At the score | After the fixes |
+|---|---:|---:|
+| Printed numbers found | 7 of 11 | 9 of 11 |
+| All terms | 30 of 48 | 43 of 48 |
+| Wrong numbers | 3 | 1 |
+| Contracts not read | 2 | 0 |
+
+One of the 8, final-5, was scored from an answer the provider had refused, copied from its error message, because
+the daily limit was used up. The new second request has not yet run on it.
+
+- Long clauses are split and more text is sent, so 23 pages no longer shrink to 5 clauses.
+- If the provider refuses an answer, PactLens asks once more with any charging period allowed. The refused answer for
+  final-5 was good, except that it said "per hour", which the format did not know.
+- Code refuses a due date as a number of days, a spending limit as a price, and a value from a replaced clause.
+- Extra charges are left open if an amount was not read, or if a fee is a percentage of another fee.
+
+Still wrong: final-7 gives 30 days to pay instead of 7, where the contract has both. Four terms are left open that
+the answers settle.
+
+## Why this test
 
 The 60 benchmark contracts are fictional and written for this project. This test asks how PactLens does on
 contracts that real companies signed.

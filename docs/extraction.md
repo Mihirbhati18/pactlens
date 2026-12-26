@@ -51,7 +51,10 @@ the sum to code, so the number was not in the quote and the check refused it.
   development.
 - The screen flagged 6 harmless clauses in one contract (ambiguous-08). Its terms were still read correctly.
 
-The method has not been changed because of these results. Any fix needs new contracts to test it.
+These results belong to the method as it was on 2026-12-24. It was changed on 2026-12-26 after a test on
+[real contracts](real-contracts.md): more text is sent, missing units are accepted, and code refuses more doubtful
+values. The development result is the same, 209 correct values and 35 of 36 contracts. The held-out contracts were not
+run again, because they are used up.
 
 ## Hidden instructions
 
